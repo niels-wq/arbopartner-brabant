@@ -41,6 +41,40 @@ const fields = {
 };
 
 const exitChoices = ["checklist", "terugbel", "gesprek", "besparing"];
+const extraKinds = new Set(["werken", "ad-advies", "chat", "form-token"]);
+const technicalFields = new Set(["form_ts", "form_sig", "company_website", "toestemming"]);
+
+function isKnownKind(kind) {
+  return Object.hasOwn(fields, kind) || extraKinds.has(kind);
+}
+
+function hasFilledValue(value) {
+  if (value == null) return false;
+  if (typeof value === "string") return value.trim().length > 0;
+  if (typeof value === "number") return Number.isFinite(value);
+  if (typeof value === "boolean") return value;
+  if (Array.isArray(value)) return value.some(hasFilledValue);
+  if (typeof value === "object") return Object.values(value).some(hasFilledValue);
+  return false;
+}
+
+/** Geen object, of alleen lege waarden buiten de technische velden. */
+function isEmptyBody(body) {
+  if (body === null || typeof body !== "object" || Array.isArray(body)) return true;
+  for (const [key, value] of Object.entries(body)) {
+    if (technicalFields.has(key)) continue;
+    if (hasFilledValue(value)) return false;
+  }
+  return true;
+}
+
+function unknownForm() {
+  return { status: 404, payload: { ok: false, errors: ["Onbekend formulier."] } };
+}
+
+function emptyMessage() {
+  return { status: 400, payload: { ok: false, errors: ["Leeg bericht."] } };
+}
 
 export function validate(kind, body) {
   const errors = [];
@@ -117,6 +151,8 @@ export async function sendPlainMail(mail, options = {}) {
 }
 
 export async function processSubmission(kind, body, ip, now = Date.now(), options = {}) {
+  if (!isKnownKind(kind)) return unknownForm();
+  if (isEmptyBody(body)) return emptyMessage();
   if (!options.skipGuards && spamSignal(body, now)) return dropped();
   const errors = validate(kind, body);
   if (errors.length) return { status: 400, payload: { ok: false, errors } };
@@ -203,7 +239,7 @@ export async function readJson(req) {
   return JSON.parse(raw);
 }
 
-export async function handleApi(req, res) {
+export async function handleApi(req, res, options = {}) {
   const host = req.headers.host || "localhost";
   const url = new URL(req.url || "/", `http://${host}`);
   if (!url.pathname.startsWith("/api/")) return false;
@@ -246,9 +282,17 @@ export async function handleApi(req, res) {
     }
     return true;
   }
+  if (!isKnownKind(kind)) {
+    const result = unknownForm();
+    res.writeHead(result.status, { "content-type": "application/json; charset=utf-8" });
+    res.end(JSON.stringify(result.payload));
+    return true;
+  }
   try {
     const body = await readJson(req);
-    const result = await processSubmission(kind, body, clientIp(req));
+    const result = isEmptyBody(body)
+      ? emptyMessage()
+      : await processSubmission(kind, body, clientIp(req), Date.now(), options);
     res.writeHead(result.status, { "content-type": "application/json; charset=utf-8" });
     res.end(JSON.stringify(result.payload));
   } catch {

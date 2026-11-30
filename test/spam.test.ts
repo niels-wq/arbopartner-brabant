@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { processSubmission } from "../server/forms.mjs";
+import { handleApi, processSubmission } from "../server/forms.mjs";
 import { handleWerken } from "../server/werken.mjs";
 import { MAX_AGE_MS, MAX_PER_WINDOW, MIN_MS, resetRateLimit, signStamp, spamSignal } from "../server/spam.mjs";
 
@@ -61,7 +61,8 @@ describe("spambescherming", () => {
     assert.equal(spamSignal(broken, now), "invalid");
 
     const missing = await processSubmission("contact", { naam: "H. Jansen", toestemming: "ja", ...signStamp(now - MIN_MS) }, "203.0.113.15", now, { sendMail });
-    assert.equal(missing.status, 400);
+    assert.equal(missing.status, 404);
+    assert.deepEqual(missing.payload.errors, ["Onbekend formulier."]);
     assert.equal(sent.length, 1);
   });
 
@@ -103,6 +104,83 @@ describe("spambescherming", () => {
     const other = await processSubmission("terugbel", lead(10_000), "198.51.100.41", now, { sendMail });
     assert.equal(other.payload.delivered, true);
     assert.equal(sent.length, MAX_PER_WINDOW + 1);
+  });
+
+  it("weigert een onbekend of leeg formulier zonder mail, en een onvolledige bekende soort ook", async () => {
+    resetRateLimit();
+    const sent: unknown[] = [];
+    const sendMail = async () => {
+      sent.push(1);
+    };
+
+    function jsonRequest(url: string, payload: unknown) {
+      const raw = Buffer.from(JSON.stringify(payload));
+      return {
+        method: "POST",
+        url,
+        headers: { host: "localhost" },
+        socket: { remoteAddress: "203.0.113.90" },
+        async *[Symbol.asyncIterator]() {
+          yield raw;
+        },
+      };
+    }
+
+    function jsonResponse() {
+      return {
+        statusCode: 0,
+        body: "",
+        writeHead(status: number) {
+          this.statusCode = status;
+        },
+        end(body: string) {
+          this.body = body;
+        },
+      };
+    }
+
+    const leads = jsonResponse();
+    await handleApi(jsonRequest("/api/leads", {}), leads, { sendMail });
+    assert.equal(leads.statusCode, 404);
+    assert.deepEqual(JSON.parse(leads.body), { ok: false, errors: ["Onbekend formulier."] });
+
+    const offerte = jsonResponse();
+    await handleApi(jsonRequest("/api/offerte", {}), offerte, { sendMail });
+    assert.equal(offerte.statusCode, 400);
+    assert.deepEqual(JSON.parse(offerte.body), { ok: false, errors: ["Leeg bericht."] });
+    assert.equal(sent.length, 0);
+
+    const leadsDirect = await processSubmission("leads", { naam: "Bot", company_website: "https://spam.test" }, "203.0.113.91", now, { sendMail });
+    assert.equal(leadsDirect.status, 404);
+    assert.deepEqual(leadsDirect.payload, { ok: false, errors: ["Onbekend formulier."] });
+
+    const leeg = await processSubmission("offerte", { toestemming: "ja", company_website: "https://spam.test", ...signStamp(now - MIN_MS) }, "203.0.113.92", now, { sendMail });
+    assert.equal(leeg.status, 400);
+    assert.deepEqual(leeg.payload, { ok: false, errors: ["Leeg bericht."] });
+
+    const geenObject = await processSubmission("offerte", null, "203.0.113.93", now, { sendMail });
+    assert.equal(geenObject.status, 400);
+    assert.deepEqual(geenObject.payload.errors, ["Leeg bericht."]);
+
+    const onvolledig = await processSubmission("offerte", {
+      naam: "H. Jansen",
+      toestemming: "ja",
+      ...signStamp(now - MIN_MS),
+    }, "203.0.113.94", now, { sendMail });
+    assert.equal(onvolledig.status, 400);
+    assert.equal(onvolledig.payload.ok, false);
+    assert.ok(onvolledig.payload.errors.some((error: string) => error.startsWith("Veld ontbreekt:")));
+    assert.equal(sent.length, 0);
+
+    const zonderStempel = await processSubmission("offerte", {
+      naam: "H. Jansen",
+      email: "h@example.com",
+      toestemming: "ja",
+    }, "203.0.113.95", now, { sendMail });
+    assert.equal(zonderStempel.status, 200);
+    assert.equal(zonderStempel.payload.ok, true);
+    assert.equal(zonderStempel.payload.delivered, true);
+    assert.equal(sent.length, 0);
   });
 
   it("gooit een sollicitatie met honeypot weg zonder het bestand te eisen", async () => {
