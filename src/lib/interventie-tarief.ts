@@ -9,25 +9,23 @@ import { euro } from "./format.ts";
 export const spoor2BandTot = 2600;
 
 /**
- * Richttarieven uit CALC_CONFIG van de referentie (werkhervattingskas.nl).
- * Te controleren tegen de tarieven 2027. Niet onze eigen prijslijst.
- * De tarievenpagina van de referentie noemt andere bedragen; die gebruiken we niet.
+ * Lage set van de tarievenpagina van de referentie, bevestigd voor deze site.
+ * Niet onze eigen prijslijst. AD en tweede spoor staan hier niet bij.
  */
 export const marktRichttarieven = {
-  psycholoog: 1800,
-  coaching: 1500,
-  loopbaan: 2000,
-  outplacement: 4500,
-  consultancyPerUur: 165,
+  psycholoog: 850,
+  coaching: 950,
+  loopbaan: 1450,
+  outplacement: 2950,
+  consultancyPerUur: 105,
 } as const;
 
 /** Vink “bulkafname” in de vergelijking: circa 10% van het richttarief. Indicatief. */
 export const bulkVinkPercentage = 10;
 
 /**
- * Staffel uit de rekenlogica van de referentie (bulk_drempel 5 / 10 / 20).
- * De begeleidende tekst daar noemt bij de derde trede soms 25 medewerkers.
- * Percentages zijn indicatief en horen gecontroleerd te worden.
+ * Staffel, bevestigd: 10% vanaf 5, 15% vanaf 10, 20% vanaf 20 medewerkers.
+ * Percentages blijven indicatief. De definitieve korting hangt af van de groep.
  */
 export const staffel = [
   { vanaf: 5, percentage: 10 },

@@ -29,12 +29,12 @@ test("arbeidsdeskundig onderzoek en tweede spoor gebruiken de vanaf-tarieven van
   assert.match(lees("src/lib/calc.ts"), /vanaf €999/);
 });
 
-test("overige richttarieven komen uit de referentie en wijken van de tarievenpagina daar af", () => {
-  assert.equal(marktRichttarieven.psycholoog, 1800);
-  assert.equal(marktRichttarieven.coaching, 1500);
-  assert.equal(marktRichttarieven.loopbaan, 2000);
-  assert.equal(marktRichttarieven.outplacement, 4500);
-  assert.equal(marktRichttarieven.consultancyPerUur, 165);
+test("overige richttarieven zijn de lage set van de tarievenpagina", () => {
+  assert.equal(marktRichttarieven.psycholoog, 850);
+  assert.equal(marktRichttarieven.coaching, 950);
+  assert.equal(marktRichttarieven.loopbaan, 1450);
+  assert.equal(marktRichttarieven.outplacement, 2950);
+  assert.equal(marktRichttarieven.consultancyPerUur, 105);
   assert.equal(dienstOpId("consultancy")?.perUur, true);
   assert.equal(dienstOpId("coaching")?.perUur, false);
 });
@@ -80,7 +80,7 @@ test("de vergelijking zet het totaalbedrag naast het richttarief", () => {
   });
   assert.equal(onder.ok, true);
   if (!onder.ok) return;
-  assert.equal(onder.uitkomst.richttarief, 1500);
+  assert.equal(onder.uitkomst.richttarief, 950);
   assert.equal(onder.uitkomst.stand, "op-of-onder");
   assert.match(onder.uitkomst.context, /gangbare tarieven in de markt/);
 
@@ -94,7 +94,7 @@ test("de vergelijking zet het totaalbedrag naast het richttarief", () => {
   });
   assert.equal(uren.ok, true);
   if (!uren.ok) return;
-  assert.equal(uren.uitkomst.richttarief, 1188);
+  assert.equal(uren.uitkomst.richttarief, 756);
   assert.match(uren.uitkomst.tekst, /8 adviesuren/);
 
   const spoor = vergelijk({
@@ -140,9 +140,9 @@ test("de staffel volgt de rekenlogica: 5, 10 en 20, indicatief", () => {
   assert.equal(tien.ok, true);
   if (!tien.ok) return;
   assert.equal(tien.uitkomst.percentage, 15);
-  assert.equal(tien.uitkomst.losTotaal, 15000);
-  assert.equal(tien.uitkomst.besparing, 2250);
-  assert.equal(tien.uitkomst.bulkTotaal, 12750);
+  assert.equal(tien.uitkomst.losTotaal, 9500);
+  assert.equal(tien.uitkomst.besparing, 1425);
+  assert.equal(tien.uitkomst.bulkTotaal, 8075);
 
   const klein = bulkVoordeel("ad", 4);
   assert.equal(klein.ok, true);
