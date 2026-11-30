@@ -17,6 +17,12 @@ test("de toolknop staat op elke pagina, rechts, en dekt de andere knoppen niet",
   assert.match(tab, /Aanbieders vergelijken/);
   assert.match(tab, /Arbodiensten en verzuimsystemen naast elkaar/);
   assert.match(tab, /href="\/vergelijken"/);
+  const menu = tab.slice(tab.indexOf('id="ap-tools-menu"'));
+  const check = menu.indexOf('href="/tools/interventie-check"');
+  const vergelijk = menu.indexOf('href="/vergelijken"');
+  const advies = menu.indexOf('href="/ad-advies-generator"');
+  assert.ok(check !== -1 && check < vergelijk && vergelijk < advies);
+  assert.match(tab, /ap-tools-lead/);
   assert.match(tab, /aria-expanded/);
   assert.match(tab, /aria-controls="ap-tools-menu"/);
   assert.match(tab, /aria-label="Gratis tools openen"/);
