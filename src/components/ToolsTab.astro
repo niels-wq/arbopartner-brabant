@@ -1,0 +1,123 @@
+---
+/** Zwevend tabje rechts, onder de header en boven de chat- en contactknoppen. */
+---
+
+<div class="ap-tools" data-tools>
+  <button
+    class="ap-tools-tab"
+    type="button"
+    aria-expanded="false"
+    aria-controls="ap-tools-menu"
+    aria-label="Tools openen"
+  >
+    Tools
+  </button>
+  <nav id="ap-tools-menu" class="ap-tools-menu" hidden aria-label="Tools">
+    <a href="/ad-advies-generator">AD-advies genereren</a>
+    <a href="/tools/interventie-check">Interventietarief checken</a>
+    <a href="/vergelijken">Aanbieders vergelijken</a>
+  </nav>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-tools]");
+  const button = root?.querySelector<HTMLButtonElement>(".ap-tools-tab");
+  const menu = root?.querySelector<HTMLElement>("#ap-tools-menu");
+
+  function setOpen(open: boolean) {
+    if (!button || !menu) return;
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+    button.setAttribute("aria-label", open ? "Tools sluiten" : "Tools openen");
+    menu.hidden = !open;
+  }
+
+  button?.addEventListener("click", () => {
+    setOpen(button.getAttribute("aria-expanded") !== "true");
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!root || !button) return;
+    if (button.getAttribute("aria-expanded") !== "true") return;
+    const target = event.target;
+    if (target instanceof Node && root.contains(target)) return;
+    setOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !button) return;
+    if (button.getAttribute("aria-expanded") !== "true") return;
+    setOpen(false);
+    button.focus();
+  });
+</script>
+
+<style>
+  .ap-tools {
+    position: fixed;
+    z-index: 40;
+    right: 0;
+    top: 9.5rem;
+  }
+  .ap-tools-tab {
+    writing-mode: vertical-rl;
+    border: 2px solid #f4e2b0;
+    border-right: 0;
+    border-radius: 0.85rem 0 0 0.85rem;
+    background: #12382c;
+    color: #f4f1e8;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    padding: 0.85rem 0.4rem;
+    cursor: pointer;
+    box-shadow: -4px 8px 18px rgb(18 38 28 / 16%);
+  }
+  .ap-tools-tab:hover,
+  .ap-tools-tab:focus-visible {
+    background: #163f32;
+    color: #f4f1e8;
+  }
+  .ap-tools-tab:focus-visible {
+    outline: 3px solid #d8a03d;
+    outline-offset: 2px;
+  }
+  .ap-tools-menu {
+    position: absolute;
+    right: calc(100% + 0.4rem);
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 15.5rem;
+    padding: 0.45rem;
+    border-radius: 1rem;
+    background: #ffffff;
+    border: 1px solid #d9ddd6;
+    box-shadow: 0 12px 28px rgb(18 38 28 / 16%);
+  }
+  .ap-tools-menu[hidden] {
+    display: none;
+  }
+  .ap-tools-menu a {
+    color: #12382c;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 0.7rem;
+    padding: 0.55rem 0.7rem;
+  }
+  .ap-tools-menu a:hover,
+  .ap-tools-menu a:focus-visible {
+    background: #f3f2ec;
+    color: #12382c;
+    outline: 3px solid #d8a03d;
+    outline-offset: 0;
+  }
+  @media (max-width: 767px) {
+    .ap-tools {
+      top: 8.25rem;
+    }
+    .ap-tools-menu {
+      min-width: min(15.5rem, calc(100vw - 3.5rem));
+    }
+  }
+</style>
