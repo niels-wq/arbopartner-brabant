@@ -1,10 +1,25 @@
+import { site } from "../data/site.ts";
+import { MARKET } from "./calc.ts";
 import { euro } from "./format.ts";
+import { spoor2BandTot } from "./interventie-tarief.ts";
 import { levels, type LevelId } from "./rates.ts";
 
-export const PEILDATUM_ISO = "2026-11-28";
-export const PEILDATUM_TEKST = "28 november 2026";
+export const PEILDATUM_ISO = "2026-11-30";
+export const PEILDATUM_TEKST = "30 november 2026";
 
-export type DienstId = "arbodienstverlening" | "casemanagement" | "verzuimsysteem";
+export type DienstId =
+  | "arbodienstverlening"
+  | "casemanagement"
+  | "verzuimsysteem"
+  | "arbeidsdeskundig-onderzoek"
+  | "tweede-spoor"
+  | "derde-spoor"
+  | "coaching"
+  | "loopbaancoaching"
+  | "psychologische-begeleiding"
+  | "outplacement"
+  | "verzuimconsultancy"
+  | "whk-onderzoek";
 export type UurBlok = 10 | 20 | 24;
 export type PakketWeergave = "abonnement" | "verrichtingen" | "alles";
 export type ContractWeergave = "jaar" | "maand" | "alles";
@@ -91,7 +106,23 @@ export type VergelijkInvoer = {
   niveau: LevelId;
 };
 
-const DIENSTEN: DienstId[] = ["arbodienstverlening", "casemanagement", "verzuimsysteem"];
+const DIENSTEN: DienstId[] = [
+  "arbodienstverlening",
+  "casemanagement",
+  "verzuimsysteem",
+  "arbeidsdeskundig-onderzoek",
+  "tweede-spoor",
+  "derde-spoor",
+  "coaching",
+  "loopbaancoaching",
+  "psychologische-begeleiding",
+  "outplacement",
+  "verzuimconsultancy",
+  "whk-onderzoek",
+];
+const INTERVENTIES: DienstId[] = DIENSTEN.filter(
+  (dienst) => dienst !== "arbodienstverlening" && dienst !== "casemanagement" && dienst !== "verzuimsysteem",
+);
 const UREN: UurBlok[] = [10, 20, 24];
 const MAANDEN = [
   "januari",
@@ -121,7 +152,47 @@ const KOP: Record<DienstId, { titel: string; tekst: string }> = {
     titel: "Verzuimsysteem",
     tekst: "Openbare tarieven van systemen voor ziekmeldingen, registratie en dossiers. Hebt u er geen, dan leveren we arbeid.ai bij de begeleiding.",
   },
+  "arbeidsdeskundig-onderzoek": {
+    titel: "Arbeidsdeskundig onderzoek",
+    tekst: "Openbare tarieven voor een onderzoek of voor een uur van de arbeidsdeskundige. Een herbeoordeling, een evaluatie en een consult zijn aparte bedragen.",
+  },
+  "tweede-spoor": {
+    titel: "Tweede spoor",
+    tekst: "Openbare tarieven voor een traject naar werk bij een andere werkgever. De duur staat bij het bedrag. Een vanaf-tarief is de onderkant die de aanbieder noemt.",
+  },
+  "derde-spoor": {
+    titel: "Derde spoor",
+    tekst: "Openbare bedragen voor derde spoor. Waar de pagina alleen monitoring of een dossiercheck noemt, staat dat erbij. Voor actieve bemiddeling zonder bedrag vullen we niets in.",
+  },
+  coaching: {
+    titel: "Coaching",
+    tekst: "Openbare tarieven voor coaching. Een uurtarief en een trajectprijs staan apart.",
+  },
+  loopbaancoaching: {
+    titel: "Loopbaancoaching",
+    tekst: "Openbare tarieven voor loopbaancoaching en loopbaanadvies. De duur en het aantal gesprekken staan bij het bedrag.",
+  },
+  "psychologische-begeleiding": {
+    titel: "Psychologische begeleiding",
+    tekst: "Openbare tarieven voor psychologische begeleiding bij werk en verzuim. Een indicatieve prijs is het bedrag dat de aanbieder zo noemt.",
+  },
+  outplacement: {
+    titel: "Outplacement",
+    tekst: "Openbare tarieven voor outplacement, per persoon. De duur staat bij het pakket.",
+  },
+  verzuimconsultancy: {
+    titel: "Verzuimconsultancy",
+    tekst: "Openbare uurtarieven voor verzuimadvies. De functienaam is die uit de bron.",
+  },
+  "whk-onderzoek": {
+    titel: "WHK-onderzoek",
+    tekst: "Openbare vergoedingen voor een controle van de Whk-beschikking. Het percentage geldt over de gerealiseerde besparing, alleen als die er is.",
+  },
 };
+
+export function isInterventie(dienst: DienstId): boolean {
+  return INTERVENTIES.includes(dienst);
+}
 
 export const standaardInvoer: VergelijkInvoer = {
   dienst: "casemanagement",
@@ -142,7 +213,7 @@ export function dienstTitel(dienst: DienstId): string {
 }
 
 export function disclaimerTekst(): string {
-  return `Peildatum ${PEILDATUM_TEKST}. De gegevens zijn indicatief en komen uit openbare bronnen. Per prijs staat de bron en de datum van raadpleging. Prijzen kunnen afwijken van de actuele tarieven en zijn geen offerte. De getoonde bandbreedte is een steekproef van openbaar gepubliceerde prijzen en geen landelijk marktgemiddelde. Prijs niet openbaar betekent dat de aanbieder op de geraadpleegde pagina's geen prijs noemt. Bedragen zijn exclusief btw, tenzij anders vermeld.`;
+  return `Peildatum ${PEILDATUM_TEKST}. De gegevens zijn indicatief en komen uit openbare bronnen. Per prijs staat de bron en de datum van raadpleging. De prijzen voor arbodienst, casemanagement en verzuimsysteem zijn geraadpleegd op 28 november 2026. Prijzen kunnen afwijken van de actuele tarieven en zijn geen offerte. De getoonde bandbreedte is een steekproef van openbaar gepubliceerde prijzen en geen landelijk marktgemiddelde. Prijs niet openbaar betekent dat de aanbieder op de geraadpleegde pagina's geen prijs noemt. Op aanvraag betekent dat deze site geen eigen tarief voor die interventie publiceert. Bedragen zijn exclusief btw, tenzij anders vermeld.`;
 }
 
 export function vergelijkFaqs(): { q: string; a: string }[] {
@@ -158,7 +229,11 @@ export function vergelijkFaqs(): { q: string; a: string }[] {
     },
     {
       q: "Wat is het tarief van Arbopartner Brabant?",
-      a: `Het basistarief voor casemanagement is ${basis} per uur exclusief btw, voor een medior bij tien uur per week. De andere blokken staan op de tarievenpagina. Een abonnement per medewerker en een tarief voor arbeid.ai publiceren we niet.`,
+      a: `Het basistarief voor casemanagement is ${basis} per uur exclusief btw, voor een medior bij tien uur per week. Arbeidsdeskundig onderzoek staat vanaf ${euro(MARKET.adPrice)} per onderzoek. Tweede spoor staat vanaf ${euro(MARKET.spoor2Price)} per traject. Beide zijn exclusief btw. Voor de andere interventies publiceert deze site geen eigen tarief. Daar staat op aanvraag.`,
+    },
+    {
+      q: "Wat betekent op aanvraag?",
+      a: "Voor die interventie staat op deze site geen eigen bedrag. De vergelijking vult dat niet aan. Het bedrag hoort in de offerte.",
     },
     {
       q: "Rekent de vergelijking met mijn verzuimpercentage?",
@@ -178,7 +253,7 @@ export function vergelijkFaqs(): { q: string; a: string }[] {
 export function controleerMarkt(data: MarktData): string[] {
   const fouten: string[] = [];
   if (data.peildatum !== PEILDATUM_ISO) fouten.push("peildatum");
-  if (data.interventies.length !== 3) fouten.push("aantal diensten");
+  if (data.interventies.length !== DIENSTEN.length) fouten.push("aantal diensten");
   const gezien = new Set<string>();
   for (const iv of data.interventies) {
     if (!DIENSTEN.includes(iv.id)) fouten.push(`dienst ${iv.id}`);
@@ -327,10 +402,10 @@ function bandenHtml(iv: Interventie, data: MarktData): string {
     const balken = rijen
       .map(([naam, waarde]) => {
         const breedte = hoog ? Math.max(4, Math.round((waarde / hoog) * 100)) : 100;
-        return `<div class="mt-1 flex items-center gap-2 text-sm"><span class="w-16">${esc(naam)}</span><span class="h-3 flex-1 rounded-full bg-sand-200"><span class="block h-3 rounded-full bg-green-800" style="width:${breedte}%"></span></span><span class="w-28 text-right">${esc(euro(waarde))}</span></div>`;
+        return `<div class="mt-1 flex items-center gap-2 text-sm"><span class="w-16">${esc(naam)}</span><span class="h-3 flex-1 rounded-full bg-sand-200"><span class="block h-3 rounded-full bg-green-800" style="width:${breedte}%"></span></span><span class="w-28 text-right">${esc(bedragWeergave(waarde, band.eenheid))}</span></div>`;
       })
       .join("");
-    const aria = rijen.map(([naam, waarde]) => `${naam} ${euro(waarde)}`).join(", ");
+    const aria = rijen.map(([naam, waarde]) => `${naam} ${bedragWeergave(waarde, band.eenheid)}`).join(", ");
     const middenZin =
       band.midden == null
         ? `<p class="mt-2 text-sm text-ink-soft">Een middenwaarde staat er niet bij, omdat er minder dan 3 openbare prijzen in dezelfde eenheid zijn.</p>`
@@ -339,7 +414,7 @@ function bandenHtml(iv: Interventie, data: MarktData): string {
       .map((punt) => {
         const naam = data.aanbieders[punt.aanbieder_id]?.naam || punt.aanbieder_id;
         const link = bronLink(data, punt.bron);
-        return `<li>${esc(naam)}: ${esc(euro(punt.waarde))}${link ? `. Bron: ${link}` : ""}</li>`;
+        return `<li>${esc(naam)}: ${esc(bedragWeergave(punt.waarde, band.eenheid))}${link ? `. Bron: ${link}` : ""}</li>`;
       })
       .join("");
     return `<figure class="mt-4">
@@ -354,6 +429,7 @@ function bandenHtml(iv: Interventie, data: MarktData): string {
 }
 
 function eigenHtml(invoer: VergelijkInvoer): string {
+  if (isInterventie(invoer.dienst)) return interventieEigenHtml(invoer);
   const uurBlok = uurBlokHtml(invoer);
   if (invoer.dienst === "verzuimsysteem") {
     return `<article class="mt-4 rounded-[2rem] border border-ochre-500 bg-white p-5">
@@ -375,6 +451,31 @@ function eigenHtml(invoer: VergelijkInvoer): string {
   return `<article class="mt-4 rounded-[2rem] border border-ochre-500 bg-white p-5">
     <h3 class="font-serif text-2xl text-green-950">Arbopartner Brabant</h3>
     ${uurBlok}
+  </article>`;
+}
+
+function interventieEigenHtml(invoer: VergelijkInvoer): string {
+  if (invoer.dienst === "arbeidsdeskundig-onderzoek") {
+    return `<article class="mt-4 rounded-[2rem] border border-ochre-500 bg-white p-5">
+      <h3 class="font-serif text-2xl text-green-950">Arbopartner Brabant</h3>
+      <p class="vgl-eigen-interventie mt-3 font-semibold">Vanaf ${esc(euro(MARKET.adPrice))} per onderzoek, exclusief btw.</p>
+      <p class="mt-2">Bron: <a class="underline" href="/tools/interventie-check">interventiechecker op deze site</a>. Hetzelfde vanaf-bedrag staat bij <a class="underline" href="/diensten/arbeidsdeskundig-onderzoek">arbeidsdeskundig onderzoek</a>.</p>
+      <p class="mt-2">De <a class="underline" href="/tarieven">tarievenpagina</a> noemt tot ${site.discount.arbeidsdeskundige}% korting voor klanten. Die korting zit niet in het vanaf-bedrag. De offerte bevestigt het percentage.</p>
+    </article>`;
+  }
+  if (invoer.dienst === "tweede-spoor") {
+    return `<article class="mt-4 rounded-[2rem] border border-ochre-500 bg-white p-5">
+      <h3 class="font-serif text-2xl text-green-950">Arbopartner Brabant</h3>
+      <p class="vgl-eigen-interventie mt-3 font-semibold">Vanaf ${esc(euro(MARKET.spoor2Price))} per traject, exclusief btw.</p>
+      <p class="mt-2">De band voor een modulair traject loopt tot ${esc(euro(spoor2BandTot))}. Een langer traject kan daarboven liggen. Voor een volledig traject publiceert deze site geen apart vanaf-bedrag.</p>
+      <p class="mt-2">Bron: <a class="underline" href="/tools/interventie-check">interventiechecker op deze site</a>. Tweede spoor loopt via Best Match. Hetzelfde vanaf-bedrag staat bij <a class="underline" href="/diensten/tweede-spoor">tweede spoor</a>.</p>
+      <p class="mt-2">De <a class="underline" href="/tarieven">tarievenpagina</a> noemt tot ${site.discount.tweedeSpoor}% korting bij Best Match. Die korting zit niet in het vanaf-bedrag. De offerte bevestigt het percentage.</p>
+    </article>`;
+  }
+  return `<article class="mt-4 rounded-[2rem] border border-ochre-500 bg-white p-5">
+    <h3 class="font-serif text-2xl text-green-950">Arbopartner Brabant</h3>
+    <p class="vgl-aanvraag mt-3 font-semibold">op aanvraag</p>
+    <p class="mt-2">Deze site publiceert geen eigen tarief voor deze interventie. Het bedrag hoort in de offerte.</p>
   </article>`;
 }
 
@@ -419,7 +520,7 @@ function prijsHtml(prijs: Prijs, invoer: VergelijkInvoer, dienst: DienstId, data
   const totaal = jaarTotaal(prijs, invoer, dienst);
   const vanaf = /vanaf/i.test(prijs.label) ? "Vanaf-tarief. " : "";
   const soort = eenheidSoort(prijs.eenheid);
-  let jaar = "Jaarkosten: niet te berekenen";
+  let jaar = isInterventie(dienst) ? jaarZinInterventie(prijs) : "Jaarkosten: niet te berekenen";
   if (totaal != null && soort === "jaar-mw" && invoer.medewerkers != null) {
     jaar = `${vanaf}${euro(prijs.bedrag)} per medewerker per jaar × ${invoer.medewerkers} medewerkers = ${euro(totaal)} per jaar. Indicatie op basis van openbare tarieven.`;
   } else if (totaal != null && soort === "maand-mw" && invoer.medewerkers != null) {
@@ -430,7 +531,7 @@ function prijsHtml(prijs: Prijs, invoer: VergelijkInvoer, dienst: DienstId, data
   const link = bronLink(data, prijs.bron);
   return `<div class="mt-3 border-t border-line pt-3">
     <p class="font-semibold">${esc(toonLabel(prijs.label))}</p>
-    <p class="font-serif text-3xl text-green-950">${esc(euro(prijs.bedrag))}</p>
+    <p class="font-serif text-3xl text-green-950">${esc(bedragWeergave(prijs.bedrag, prijs.eenheid))}</p>
     <p class="text-sm">${esc(meta)}</p>
     ${link ? `<p class="text-sm">Bron: ${link}</p>` : ""}
     <p class="mt-1 text-sm">${esc(jaar)}</p>
@@ -514,6 +615,7 @@ function sorteer(lijst: AanbiederInzet[], data: MarktData, invoer: VergelijkInvo
         if (soort === "jaar-mw") waarden.push(prijs.bedrag);
         if (soort === "maand-mw") waarden.push(maal(prijs.bedrag, 12));
       } else if (invoer.pakket === "verrichtingen" && soort === "uur") waarden.push(prijs.bedrag);
+      else if (isInterventie(dienst)) waarden.push(prijs.bedrag);
     }
     return waarden.length ? Math.min(...waarden) : null;
   };
@@ -527,6 +629,25 @@ function sorteer(lijst: AanbiederInzet[], data: MarktData, invoer: VergelijkInvo
     if (ka !== kb) return ka - kb;
     return naam(a.id).localeCompare(naam(b.id), "nl");
   });
+}
+
+function isProcent(eenheid: string): boolean {
+  return eenheid.trim().startsWith("%");
+}
+
+function bedragWeergave(bedrag: number, eenheid: string): string {
+  if (isProcent(eenheid)) {
+    const tekst = Number.isInteger(bedrag) ? String(bedrag) : String(bedrag).replace(".", ",");
+    return `${tekst}%`;
+  }
+  return euro(bedrag);
+}
+
+function jaarZinInterventie(prijs: Prijs): string {
+  if (isProcent(prijs.eenheid)) {
+    return "Dit is een percentage van de gerealiseerde besparing. Een jaartotaal rekenen we hier niet uit.";
+  }
+  return "Een jaartotaal rekenen we hier niet uit. Het bedrag staat zoals de bron het noemt.";
 }
 
 function eenheidSoort(eenheid: string): "jaar-mw" | "maand-mw" | "uur" | "onduidelijk" | "anders" {
@@ -568,7 +689,7 @@ function bronLink(data: MarktData, key?: string | null): string {
 function bronUrl(data: MarktData, key?: string | null): string {
   if (!key) return "";
   const url = data.bronnen[key]?.url;
-  return typeof url === "string" && url.startsWith("https://") ? url : "";
+  return typeof url === "string" && /^https?:\/\//.test(url) ? url : "";
 }
 
 function datumTekst(iso: string): string {

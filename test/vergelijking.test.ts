@@ -17,7 +17,7 @@ import {
   type VergelijkInvoer,
 } from "../src/lib/vergelijking.ts";
 
-const markt = JSON.parse(readFileSync("src/data/vergelijking/markt-2026-11-28.json", "utf8")) as MarktData;
+const markt = JSON.parse(readFileSync("src/data/vergelijking/markt-2026-11-30.json", "utf8")) as MarktData;
 
 function invoer(extra: Partial<VergelijkInvoer> = {}): VergelijkInvoer {
   return { ...standaardInvoer, ...extra };
@@ -37,13 +37,14 @@ function prijs(label: string, bedrag: number, eenheid: string): Prijs {
 
 test("de marktgegevens zijn compleet en zonder eigen groepsprijzen", () => {
   assert.deepEqual(controleerMarkt(markt), []);
-  assert.equal(markt.peildatum, "2026-11-28");
+  assert.equal(markt.peildatum, "2026-11-30");
   assert.match(markt.bronvermelding, /28 november 2026/);
+  assert.match(markt.bronvermelding, /30 november 2026/);
   assert.equal(JSON.stringify(markt).includes('"bm"'), false);
   for (const iv of markt.interventies) {
     for (const inzet of iv.aanbieders) {
       for (const regel of inzet.prijzen) {
-        assert.match(markt.bronnen[regel.bron].url, /^https:\/\//, `${inzet.id} ${regel.label}`);
+        assert.match(markt.bronnen[regel.bron].url, /^https?:\/\//, `${inzet.id} ${regel.label}`);
       }
     }
   }
@@ -154,7 +155,7 @@ test("de offerte gebruikt het bestaande formulier en de pagina blijft in het men
   assert.match(pagina, /name="toestemming"/);
   assert.match(pagina, /href="\/privacy"/);
   assert.match(pagina, /Vraag een vrijblijvende offerte aan/);
-  assert.match(pagina, /28 november 2026/);
+  assert.match(pagina, /30 november 2026/);
   assert.match(disclaimerTekst(), /indicatief/);
   assert.match(disclaimerTekst(), /openbare bronnen/);
   assert.match(pagina, /vgl-pagina/);
@@ -169,7 +170,7 @@ test("de offerte gebruikt het bestaande formulier en de pagina blijft in het men
   assert.match(footer, /href="\/vergelijken"/);
   assert.match(tools, /\/vergelijken/);
   assert.match(sticky, /class="ap-sticky"/);
-  assert.equal(vergelijkFaqs().length, 6);
+  assert.equal(vergelijkFaqs().length, 7);
   const formulier = new FormData();
   formulier.set("dienst", "verzuimsysteem");
   formulier.set("medewerkers", "80");
@@ -213,6 +214,104 @@ test("elk getoond marktbedrag heeft een https-bron", () => {
         assert.ok(html.includes(markt.bronnen[regel.bron].url), `${dienst} ${regel.label}`);
       }
       if (!inzet.prijzen.length) assert.match(html, /prijs niet openbaar/);
+    }
+    assert.doesNotMatch(html, /wij zijn geen|niet gevonden|te duur/i);
+  }
+});
+
+function deel(html: string, van: string, tot: string): string {
+  const start = html.indexOf(van);
+  if (start === -1) return "";
+  if (!tot) return html.slice(start);
+  const eind = html.indexOf(tot, start + van.length);
+  return html.slice(start, eind === -1 ? undefined : eind);
+}
+
+function mediaan(waarden: number[]): number | null {
+  if (waarden.length < 3) return null;
+  const sorted = [...waarden].sort((a, b) => a - b);
+  const midden = Math.floor(sorted.length / 2);
+  const raw = sorted.length % 2 ? sorted[midden] : (sorted[midden - 1] + sorted[midden]) / 2;
+  return Math.round(raw * 100) / 100;
+}
+
+test("interventiebanden volgen de openbare basis", () => {
+  const ids = [
+    "arbeidsdeskundig-onderzoek",
+    "tweede-spoor",
+    "derde-spoor",
+    "coaching",
+    "loopbaancoaching",
+    "psychologische-begeleiding",
+    "outplacement",
+    "verzuimconsultancy",
+    "whk-onderzoek",
+  ];
+  assert.deepEqual(
+    markt.interventies.slice(3).map((item) => item.id),
+    ids,
+  );
+  for (const iv of markt.interventies.slice(3)) {
+    for (const band of iv.banden) {
+      const waarden = band.basis.map((punt) => punt.waarde);
+      assert.equal(band.n, waarden.length, band.id);
+      assert.equal(band.laag, Math.min(...waarden), band.id);
+      assert.equal(band.hoog, Math.max(...waarden), band.id);
+      assert.equal(band.midden, mediaan(waarden), band.id);
+      for (const punt of band.basis) {
+        assert.equal(["bm", "mv", "wkk"].includes(punt.aanbieder_id), false);
+      }
+    }
+  }
+});
+
+test("eigen interventietarieven komen alleen van deze site", () => {
+  const onderzoek = renderResultaat(markt, invoer({ dienst: "arbeidsdeskundig-onderzoek" }));
+  const onsOnderzoek = deel(onderzoek, "vgl-ons", "vgl-markt");
+  assert.match(onsOnderzoek, /999,00/);
+  assert.match(onsOnderzoek, /\/tools\/interventie-check/);
+  assert.match(onsOnderzoek, /tot 8%/);
+  assert.equal(deel(onderzoek, "vgl-banden", "vgl-ons").includes("999,00"), false);
+  assert.match(deel(onderzoek, "vgl-markt", ""), /1\.499,00/);
+  assert.match(onderzoek, /https:\/\/www\.flexbedrijfsarts\.nl\/diensten\/arbeidsdeskundig-onderzoek/);
+
+  const spoor = renderResultaat(markt, invoer({ dienst: "tweede-spoor" }));
+  const onsSpoor = deel(spoor, "vgl-ons", "vgl-markt");
+  assert.match(onsSpoor, /1\.250,00/);
+  assert.match(onsSpoor, /2\.600,00/);
+  assert.match(onsSpoor, /tot 10%/);
+  assert.equal(deel(spoor, "vgl-banden", "vgl-ons").includes("1.250,00"), false);
+  assert.match(deel(spoor, "vgl-markt", ""), /2\.850,00/);
+
+  for (const dienst of ["derde-spoor", "coaching", "loopbaancoaching", "psychologische-begeleiding", "outplacement", "verzuimconsultancy", "whk-onderzoek"] as const) {
+    const html = renderResultaat(markt, invoer({ dienst }));
+    const ons = deel(html, "vgl-ons", "vgl-markt");
+    assert.match(ons, /op aanvraag/, dienst);
+    assert.equal(ons.includes("999,00"), false, dienst);
+    assert.equal(ons.includes("1.250,00"), false, dienst);
+    assert.doesNotMatch(ons, /950,00|850,00|1\.450,00|2\.950,00/, dienst);
+  }
+});
+
+test("een percentage blijft een percentage en elke interventieprijs heeft een bron", () => {
+  const whk = renderResultaat(markt, invoer({ dienst: "whk-onderzoek" }));
+  assert.match(whk, /25%/);
+  assert.match(whk, /20%/);
+  assert.match(whk, /30%/);
+  assert.equal(whk.includes("€ 25,00"), false);
+  assert.match(whk, /https:\/\/acture\.nl\/oplossingen\/verzuim\/checks-en-scans\/whk\//);
+  const derde = renderResultaat(markt, invoer({ dienst: "derde-spoor" }));
+  assert.match(deel(derde, "vgl-ons", "vgl-markt"), /op aanvraag/);
+  assert.match(deel(derde, "vgl-markt", ""), /395,00/);
+  assert.match(derde, /http:\/\/www\.derdespoor\.nl\/reintegratie-3de-spoor/);
+  for (const dienst of ["arbeidsdeskundig-onderzoek", "tweede-spoor", "derde-spoor", "coaching", "loopbaancoaching", "psychologische-begeleiding", "outplacement", "verzuimconsultancy", "whk-onderzoek"] as const) {
+    const html = renderResultaat(markt, invoer({ dienst }));
+    const iv = markt.interventies.find((item) => item.id === dienst);
+    assert.ok(iv);
+    for (const inzet of iv.aanbieders) {
+      for (const regel of inzet.prijzen) {
+        assert.ok(html.includes(markt.bronnen[regel.bron].url), `${dienst} ${regel.label}`);
+      }
     }
     assert.doesNotMatch(html, /wij zijn geen|niet gevonden|te duur/i);
   }
