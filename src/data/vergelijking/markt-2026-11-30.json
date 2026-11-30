@@ -1,0 +1,3782 @@
+{
+  "peildatum": "2026-11-30",
+  "peildatum_tekst": "30 november 2026",
+  "bronvermelding": "Openbare tarieven en registergegevens. De prijzen voor arbodienst, casemanagement en verzuimsysteem zijn gecontroleerd op 28 november 2026. De prijzen voor interventies zijn gecontroleerd op 30 november 2026. Elk bedrag heeft een bron-URL en is in die bron aangetroffen. Tarieven van Arbopartner Brabant staan niet in dit bestand. Die komen uit de tarievenpagina en de interventiechecker van deze site.",
+  "btw_regel": "Bedragen zijn excl. btw tenzij per prijs anders staat vermeld ('niet vermeld' betekent: de bron noemt de btw-status niet).",
+  "sbca_bron": "sbca_register",
+  "sbca_toelichting": "Aantal dochtervestigingen, geteld uit het SBCA-register op 28 november 2026.",
+  "sbca_dochtervestigingen": [
+    {
+      "aanbieder_id": "arboned",
+      "naam": "ArboNed",
+      "aantal": 47
+    },
+    {
+      "aanbieder_id": "zvdz",
+      "naam": "Zorg van de Zaak",
+      "aantal": 42
+    },
+    {
+      "aanbieder_id": "perspectief",
+      "naam": "Perspectief Groep",
+      "aantal": 35
+    },
+    {
+      "aanbieder_id": "hcc",
+      "naam": "HumanCapitalCare",
+      "aantal": 33
+    },
+    {
+      "aanbieder_id": "arbounie",
+      "naam": "Arbo Unie (incl. Mkbasics)",
+      "aantal": 33
+    },
+    {
+      "aanbieder_id": "mkbasics",
+      "naam": "Arbo Unie (incl. Mkbasics)",
+      "aantal": 33
+    },
+    {
+      "aanbieder_id": "leuk",
+      "naam": "Leuk Personeel",
+      "aantal": 4
+    },
+    {
+      "aanbieder_id": "arboanders",
+      "naam": "ArboAnders",
+      "aantal": 3
+    }
+  ],
+  "interventies": [
+    {
+      "id": "arbodienstverlening",
+      "naam": "Losse arbodienstverlening (abonnement en verrichtingen)",
+      "prijsbasis": "per medewerker per jaar (abonnement) plus verrichtingen, excl. btw tenzij anders vermeld",
+      "banden": [
+        {
+          "id": "laagste_pakket",
+          "eenheid": "EUR per medewerker per jaar, laagste pakket per aanbieder",
+          "laag": 25,
+          "midden": 39.61,
+          "hoog": 79,
+          "n": 6,
+          "karakter": "steekproef van openbare prijzen, geen landelijk marktgemiddelde",
+          "basis": [
+            {
+              "aanbieder_id": "arboned",
+              "waarde": 25,
+              "bron": "arboned_abo"
+            },
+            {
+              "aanbieder_id": "verzuimportaal",
+              "waarde": 32,
+              "bron": "verzuimportaal"
+            },
+            {
+              "aanbieder_id": "fit",
+              "waarde": 36.56,
+              "bron": "fit_2026"
+            },
+            {
+              "aanbieder_id": "leuk",
+              "waarde": 42.65,
+              "bron": "leuk_2026"
+            },
+            {
+              "aanbieder_id": "arboanders",
+              "waarde": 44.15,
+              "bron": "arboanders_2026"
+            },
+            {
+              "aanbieder_id": "mkbasics",
+              "waarde": 79,
+              "bron": "mkbasics_2026"
+            }
+          ]
+        },
+        {
+          "id": "middelste_pakket",
+          "eenheid": "EUR per medewerker per jaar, middelste pakket per aanbieder",
+          "laag": 47.25,
+          "midden": 117.7,
+          "hoog": 145.25,
+          "n": 6,
+          "karakter": "steekproef van openbare prijzen, geen landelijk marktgemiddelde",
+          "basis": [
+            {
+              "aanbieder_id": "arboned",
+              "waarde": 47.25,
+              "bron": "arboned_abo"
+            },
+            {
+              "aanbieder_id": "arboanders",
+              "waarde": 109.5,
+              "bron": "arboanders_2026"
+            },
+            {
+              "aanbieder_id": "fit",
+              "waarde": 116.61,
+              "bron": "fit_2026"
+            },
+            {
+              "aanbieder_id": "verzuimportaal",
+              "waarde": 118.8,
+              "bron": "verzuimportaal"
+            },
+            {
+              "aanbieder_id": "mkbasics",
+              "waarde": 145,
+              "bron": "mkbasics_2026"
+            },
+            {
+              "aanbieder_id": "leuk",
+              "waarde": 145.25,
+              "bron": "leuk_2026"
+            }
+          ]
+        },
+        {
+          "id": "hoogste_pakket",
+          "eenheid": "EUR per medewerker per jaar, hoogste pakket per aanbieder",
+          "laag": 148,
+          "midden": 181.5,
+          "hoog": 217,
+          "n": 5,
+          "karakter": "steekproef van openbare prijzen, geen landelijk marktgemiddelde",
+          "basis": [
+            {
+              "aanbieder_id": "verzuimportaal",
+              "waarde": 148,
+              "bron": "verzuimportaal"
+            },
+            {
+              "aanbieder_id": "fit",
+              "waarde": 165.24,
+              "bron": "fit_2026"
+            },
+            {
+              "aanbieder_id": "arboned",
+              "waarde": 181.5,
+              "bron": "arboned_abo"
+            },
+            {
+              "aanbieder_id": "mkbasics",
+              "waarde": 213,
+              "bron": "mkbasics_2026"
+            },
+            {
+              "aanbieder_id": "leuk",
+              "waarde": 217,
+              "bron": "leuk_2026"
+            }
+          ]
+        }
+      ],
+      "aanbieders": [
+        {
+          "id": "arboned",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Flex-abonnement",
+              "bedrag": 25,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "arboned_abo"
+            },
+            {
+              "label": "Basis-abonnement (meest gekozen)",
+              "bedrag": 47.25,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "arboned_abo"
+            },
+            {
+              "label": "Extra-abonnement (vanaf)",
+              "bedrag": 181.5,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "arboned_abo"
+            },
+            {
+              "label": "Procesregisseur uurtarief (2025)",
+              "bedrag": 171.5,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2025",
+              "bron": "arboned_2025"
+            },
+            {
+              "label": "Arbeidsdeskundige uurtarief (2025)",
+              "bedrag": 218.5,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2025",
+              "bron": "arboned_2025"
+            }
+          ]
+        },
+        {
+          "id": "arbounie",
+          "prijs_status": "gedeeltelijk openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Regie op Inzetbaarheid (vaste bijdrage, 2024)",
+              "bedrag": 39.5,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2024",
+              "bron": "arbounie_2024"
+            },
+            {
+              "label": "Arbeidsdeskundige uurtarief (2024)",
+              "bedrag": 186.5,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2024",
+              "bron": "arbounie_2024"
+            }
+          ]
+        },
+        {
+          "id": "mkbasics",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Casemanagement Basis",
+              "bedrag": 79,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "mkbasics_2026"
+            },
+            {
+              "label": "Casemanagement Extra",
+              "bedrag": 145,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "mkbasics_2026"
+            },
+            {
+              "label": "Casemanagement Compleet (max 10 medewerkers, zonder lopend verzuim)",
+              "bedrag": 213,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "mkbasics_2026"
+            },
+            {
+              "label": "Bedrijfsarts uurtarief",
+              "bedrag": 266.5,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "mkbasics_2026"
+            }
+          ]
+        },
+        {
+          "id": "hcc",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        },
+        {
+          "id": "zvdz",
+          "prijs_status": "gedeeltelijk openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "NN MKB Uitgebreid (2025)",
+              "bedrag": 153.45,
+              "eenheid": "per medewerker (periode niet expliciet vermeld)",
+              "btw": "excl. btw",
+              "tariefjaar": "2025",
+              "bron": "nn_zvdz_2025"
+            },
+            {
+              "label": "NN MKB Uitgebreid met preventie (2025)",
+              "bedrag": 173.7,
+              "eenheid": "per medewerker (periode niet expliciet vermeld)",
+              "btw": "excl. btw",
+              "tariefjaar": "2025",
+              "bron": "nn_zvdz_2025"
+            }
+          ]
+        },
+        {
+          "id": "perspectief",
+          "prijs_status": "gedeeltelijk openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Comfort (via Turien, 2026)",
+              "bedrag": 155,
+              "eenheid": "per werknemer (periode niet expliciet vermeld)",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "turien_2026"
+            },
+            {
+              "label": "Basis, activiteitenpakket (via Turien, 2026)",
+              "bedrag": 41,
+              "eenheid": "per werknemer (periode niet expliciet vermeld)",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "turien_2026"
+            },
+            {
+              "label": "MKB Verzuim Ontzorg (via Turien, 2026)",
+              "bedrag": 160,
+              "eenheid": "per werknemer (periode niet expliciet vermeld)",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "turien_2026"
+            }
+          ]
+        },
+        {
+          "id": "capability",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Basis",
+              "bedrag": 44.03,
+              "eenheid": "per medewerker (periode niet expliciet vermeld)",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "capability_2026"
+            },
+            {
+              "label": "Plus",
+              "bedrag": 144.68,
+              "eenheid": "per medewerker (periode niet expliciet vermeld)",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "capability_2026"
+            },
+            {
+              "label": "Compleet",
+              "bedrag": 188.27,
+              "eenheid": "per medewerker (periode niet expliciet vermeld)",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "capability_2026"
+            }
+          ]
+        },
+        {
+          "id": "fit",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Basis",
+              "bedrag": 36.56,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "fit_2026"
+            },
+            {
+              "label": "Uitgebreid",
+              "bedrag": 116.61,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "fit_2026"
+            },
+            {
+              "label": "Comfort",
+              "bedrag": 165.24,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "fit_2026"
+            }
+          ]
+        },
+        {
+          "id": "leuk",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Pro-Basis",
+              "bedrag": 42.65,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "leuk_2026"
+            },
+            {
+              "label": "Pro-Actief",
+              "bedrag": 145.25,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "leuk_2026"
+            },
+            {
+              "label": "Pro-Leuk",
+              "bedrag": 217,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "leuk_2026"
+            }
+          ]
+        },
+        {
+          "id": "arboanders",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Verrichtingen",
+              "bedrag": 44.15,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "arboanders_2026"
+            },
+            {
+              "label": "Verzuimbegeleiding",
+              "bedrag": 109.5,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "arboanders_2026"
+            }
+          ]
+        },
+        {
+          "id": "conceptarbo",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Aansluiting Basis",
+              "bedrag": 15,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "conceptarbo_2026"
+            },
+            {
+              "label": "Aansluiting Signalering",
+              "bedrag": 30,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "conceptarbo_2026"
+            },
+            {
+              "label": "Aansluiting Advies (> 50 medewerkers)",
+              "bedrag": 60,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "conceptarbo_2026"
+            },
+            {
+              "label": "Aansluiting Poortwachter (> 50 medewerkers)",
+              "bedrag": 90,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "conceptarbo_2026"
+            }
+          ]
+        },
+        {
+          "id": "verzuimportaal",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Basis pakket",
+              "bedrag": 32,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "verzuimportaal"
+            },
+            {
+              "label": "Poortwachter pakket (vanaf 10 medewerkers)",
+              "bedrag": 118.8,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "verzuimportaal"
+            },
+            {
+              "label": "Verzuimportaal pakket (vanaf 25 medewerkers)",
+              "bedrag": 148,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "verzuimportaal"
+            }
+          ]
+        },
+        {
+          "id": "acture",
+          "prijs_status": "gedeeltelijk openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Acture Arbo: MKB 'deels' verzekerd (label in bron: 2024)",
+              "bedrag": 141.94,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2024",
+              "bron": "acture_2026"
+            }
+          ]
+        },
+        {
+          "id": "assist",
+          "prijs_status": "gedeeltelijk openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "All-in Compleet (label in bron: 2024)",
+              "bedrag": 149.95,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2024",
+              "bron": "acture_2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "casemanagement",
+      "naam": "Casemanagement (verzuimbegeleiding, detachering)",
+      "prijsbasis": "per uur casemanager, excl. btw",
+      "banden": [
+        {
+          "id": "per_uur",
+          "eenheid": "EUR per uur casemanager, excl. btw",
+          "laag": 105,
+          "midden": 153.95,
+          "hoog": 176,
+          "n": 8,
+          "karakter": "steekproef van openbare prijzen, geen landelijk marktgemiddelde",
+          "basis": [
+            {
+              "aanbieder_id": "callo",
+              "waarde": 105,
+              "bron": "callo"
+            },
+            {
+              "aanbieder_id": "arboanders",
+              "waarde": 133,
+              "bron": "arboanders_2026"
+            },
+            {
+              "aanbieder_id": "leuk",
+              "waarde": 133.6,
+              "bron": "leuk_2026"
+            },
+            {
+              "aanbieder_id": "conceptarbo",
+              "waarde": 148,
+              "bron": "conceptarbo_2026"
+            },
+            {
+              "aanbieder_id": "fit",
+              "waarde": 159.9,
+              "bron": "fit_2026"
+            },
+            {
+              "aanbieder_id": "capability",
+              "waarde": 160.45,
+              "bron": "capability_2026"
+            },
+            {
+              "aanbieder_id": "arboned",
+              "waarde": 171.5,
+              "bron": "arboned_2025"
+            },
+            {
+              "aanbieder_id": "mkbasics",
+              "waarde": 176,
+              "bron": "mkbasics_2026"
+            }
+          ]
+        }
+      ],
+      "aanbieders": [
+        {
+          "id": "callo",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Flex casemanagement online",
+              "bedrag": 105,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "callo"
+            }
+          ]
+        },
+        {
+          "id": "leuk",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Casemanager (Pro-Basis en Pro-Actief)",
+              "bedrag": 133.6,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "leuk_2026"
+            }
+          ]
+        },
+        {
+          "id": "arboanders",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Begeleiding adviseur arbeid en verzuim",
+              "bedrag": 133,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "arboanders_2026"
+            }
+          ]
+        },
+        {
+          "id": "conceptarbo",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Casemanager werkzaamheden",
+              "bedrag": 148,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "conceptarbo_2026"
+            }
+          ]
+        },
+        {
+          "id": "fit",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Casemanager",
+              "bedrag": 159.9,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "fit_2026"
+            }
+          ]
+        },
+        {
+          "id": "capability",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Verzuimmanager",
+              "bedrag": 160.45,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "capability_2026"
+            }
+          ]
+        },
+        {
+          "id": "arboned",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Procesregisseur (2025)",
+              "bedrag": 171.5,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2025",
+              "bron": "arboned_2025"
+            }
+          ]
+        },
+        {
+          "id": "mkbasics",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Casemanager",
+              "bedrag": 176,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "mkbasics_2026"
+            },
+            {
+              "label": "Senior casemanager",
+              "bedrag": 234,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "mkbasics_2026"
+            }
+          ]
+        },
+        {
+          "id": "hcc",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        },
+        {
+          "id": "zvdz",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        },
+        {
+          "id": "perspectief",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        }
+      ]
+    },
+    {
+      "id": "verzuimsysteem",
+      "naam": "Verzuimsystemen (software)",
+      "prijsbasis": "per medewerker per maand of per jaar, excl. btw tenzij anders vermeld",
+      "banden": [
+        {
+          "id": "per_mw_maand",
+          "eenheid": "EUR per medewerker per maand",
+          "laag": 1,
+          "midden": null,
+          "hoog": 5.5,
+          "n": 2,
+          "karakter": "steekproef van openbare prijzen, geen landelijk marktgemiddelde",
+          "basis": [
+            {
+              "aanbieder_id": "tiemdo",
+              "waarde": 1,
+              "bron": "tiemdo"
+            },
+            {
+              "aanbieder_id": "nostradamus",
+              "waarde": 5.5,
+              "bron": "nostradamus"
+            }
+          ]
+        }
+      ],
+      "aanbieders": [
+        {
+          "id": "anneke",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Basis (pay as you go) vanaf",
+              "bedrag": 4,
+              "eenheid": "per medewerker per maand (vanaf)",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "anneke"
+            },
+            {
+              "label": "Compleet (verrichtingencontract incl. preventieplatform) vanaf",
+              "bedrag": 6,
+              "eenheid": "per medewerker per maand (vanaf)",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "anneke"
+            },
+            {
+              "label": "Vast (wettelijke BA-momenten onbeperkt) vanaf",
+              "bedrag": 15,
+              "eenheid": "per medewerker per maand (vanaf)",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "anneke"
+            }
+          ]
+        },
+        {
+          "id": "tiemdo",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Verlof- en verzuimbeheer, vanaf",
+              "bedrag": 1,
+              "eenheid": "per actieve medewerker per maand (vanaf)",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "tiemdo"
+            }
+          ]
+        },
+        {
+          "id": "nostradamus",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Pro, jaarabonnement",
+              "bedrag": 5.5,
+              "eenheid": "per medewerker per maand",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "nostradamus"
+            },
+            {
+              "label": "Pro, maandcontract",
+              "bedrag": 6,
+              "eenheid": "per medewerker per maand",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "nostradamus"
+            }
+          ]
+        },
+        {
+          "id": "verzuimportaal",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Basis pakket",
+              "bedrag": 32,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "verzuimportaal"
+            },
+            {
+              "label": "Poortwachter pakket (vanaf 10 medewerkers)",
+              "bedrag": 118.8,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "verzuimportaal"
+            },
+            {
+              "label": "Verzuimportaal pakket (vanaf 25 medewerkers)",
+              "bedrag": 148,
+              "eenheid": "per medewerker per jaar",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "verzuimportaal"
+            }
+          ]
+        },
+        {
+          "id": "verzuimsignaal",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        },
+        {
+          "id": "xpertsuite",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        }
+      ]
+    },
+    {
+      "id": "arbeidsdeskundig-onderzoek",
+      "naam": "Arbeidsdeskundig onderzoek",
+      "prijsbasis": "per onderzoek of per uur, zoals de bron het noemt",
+      "banden": [
+        {
+          "id": "per_onderzoek",
+          "eenheid": "EUR per onderzoek",
+          "laag": 1257,
+          "midden": 1413,
+          "hoog": 1625,
+          "n": 10,
+          "karakter": "Steekproef van openbare prijzen, geen landelijk marktgemiddelde. Het bedrag van Arbo Unie komt uit de tarievenlijst van 2024. Herbeoordelingen, evaluaties en consulten tellen niet mee.",
+          "basis": [
+            {
+              "aanbieder_id": "acture",
+              "waarde": 1257,
+              "bron": "acture_pdf_1130"
+            },
+            {
+              "aanbieder_id": "mkbasics",
+              "waarde": 1299,
+              "bron": "mkbasics_pdf_1130"
+            },
+            {
+              "aanbieder_id": "fit",
+              "waarde": 1336.94,
+              "bron": "fit_pdf_1130"
+            },
+            {
+              "aanbieder_id": "assist",
+              "waarde": 1350,
+              "bron": "acture_pdf_1130"
+            },
+            {
+              "aanbieder_id": "amplooi",
+              "waarde": 1395,
+              "bron": "amplooi_ad_1130"
+            },
+            {
+              "aanbieder_id": "arbounie",
+              "waarde": 1431,
+              "bron": "arbounie_pdf_1130"
+            },
+            {
+              "aanbieder_id": "capability",
+              "waarde": 1445,
+              "bron": "capability_pdf_1130"
+            },
+            {
+              "aanbieder_id": "flexba",
+              "waarde": 1499,
+              "bron": "flexba_ad_1130"
+            },
+            {
+              "aanbieder_id": "tramm",
+              "waarde": 1595,
+              "bron": "hnv_1130"
+            },
+            {
+              "aanbieder_id": "leuk",
+              "waarde": 1625,
+              "bron": "leuk_pdf_1130"
+            }
+          ]
+        },
+        {
+          "id": "per_uur",
+          "eenheid": "EUR per uur arbeidsdeskundige",
+          "laag": 182.53,
+          "midden": 198.75,
+          "hoog": 218.5,
+          "n": 6,
+          "karakter": "Steekproef van openbare prijzen, geen landelijk marktgemiddelde. Het uurtarief van Arbo Unie komt uit de lijst van 2024, dat van ArboNed uit het overzicht van 2025. Bij Concept Arbo noemt de regel ook de veiligheidskundige.",
+          "basis": [
+            {
+              "aanbieder_id": "fit",
+              "waarde": 182.53,
+              "bron": "fit_pdf_1130"
+            },
+            {
+              "aanbieder_id": "arbounie",
+              "waarde": 186.5,
+              "bron": "arbounie_pdf_1130"
+            },
+            {
+              "aanbieder_id": "arboanders",
+              "waarde": 194.25,
+              "bron": "arboanders_pdf_1130"
+            },
+            {
+              "aanbieder_id": "leuk",
+              "waarde": 203.25,
+              "bron": "leuk_pdf_1130"
+            },
+            {
+              "aanbieder_id": "conceptarbo",
+              "waarde": 204,
+              "bron": "conceptarbo_pdf_1130"
+            },
+            {
+              "aanbieder_id": "arboned",
+              "waarde": 218.5,
+              "bron": "arboned_pdf_1130"
+            }
+          ]
+        }
+      ],
+      "aanbieders": [
+        {
+          "id": "flexba",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Arbeidsdeskundig onderzoek met rapportage",
+              "bedrag": 1499,
+              "eenheid": "per onderzoek",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "flexba_ad_1130"
+            },
+            {
+              "label": "Herbeoordeling eerste spoor in het tweede ziektejaar",
+              "bedrag": 595,
+              "eenheid": "per herbeoordeling",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "flexba_ad_1130"
+            },
+            {
+              "label": "Consult met probleemanalyse",
+              "bedrag": 359,
+              "eenheid": "per consult",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "flexba_ad_1130"
+            },
+            {
+              "label": "Eerstejaars- of eindevaluatie",
+              "bedrag": 239,
+              "eenheid": "per evaluatie",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "flexba_ad_1130"
+            }
+          ]
+        },
+        {
+          "id": "fit",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Arbeidsdeskundig onderzoek en rapportage, inclusief reistijd en reiskosten",
+              "bedrag": 1336.94,
+              "eenheid": "per onderzoek",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "fit_pdf_1130"
+            },
+            {
+              "label": "Arbeidsdeskundige",
+              "bedrag": 182.53,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "fit_pdf_1130"
+            }
+          ]
+        },
+        {
+          "id": "mkbasics",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Arbeidsdeskundig onderzoek",
+              "bedrag": 1299,
+              "eenheid": "per onderzoek",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "mkbasics_pdf_1130"
+            }
+          ]
+        },
+        {
+          "id": "assist",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Assist Verzuim: arbeidsdeskundig onderzoek",
+              "bedrag": 1350,
+              "eenheid": "per onderzoek",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "acture_pdf_1130"
+            }
+          ]
+        },
+        {
+          "id": "amplooi",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Vast tarief arbeidsdeskundig onderzoek",
+              "bedrag": 1395,
+              "eenheid": "per onderzoek",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "amplooi_ad_1130"
+            }
+          ]
+        },
+        {
+          "id": "arbounie",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Arbeidsdeskundig onderzoek, op offertebasis",
+              "bedrag": 1431,
+              "eenheid": "per onderzoek",
+              "btw": "excl. btw",
+              "tariefjaar": "2024",
+              "bron": "arbounie_pdf_1130"
+            },
+            {
+              "label": "Arbeidsdeskundige",
+              "bedrag": 186.5,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2024",
+              "bron": "arbounie_pdf_1130"
+            }
+          ]
+        },
+        {
+          "id": "capability",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Arbeidsdeskundig onderzoek",
+              "bedrag": 1445,
+              "eenheid": "per onderzoek",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "capability_pdf_1130"
+            }
+          ]
+        },
+        {
+          "id": "tramm",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Arbeidsdeskundig onderzoek, tarief in de tabel van Het Nieuwe Verzuim",
+              "bedrag": 1595,
+              "eenheid": "per onderzoek",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "hnv_1130"
+            }
+          ]
+        },
+        {
+          "id": "leuk",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Arbeidsdeskundig onderzoek",
+              "bedrag": 1625,
+              "eenheid": "per onderzoek",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "leuk_pdf_1130"
+            },
+            {
+              "label": "Arbeidsdeskundige",
+              "bedrag": 203.25,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "leuk_pdf_1130"
+            }
+          ]
+        },
+        {
+          "id": "acture",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Acture Arbo: arbeidsdeskundig onderzoek",
+              "bedrag": 1257,
+              "eenheid": "per onderzoek",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "acture_pdf_1130"
+            }
+          ]
+        },
+        {
+          "id": "arboanders",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Arbeidsdeskundige",
+              "bedrag": 194.25,
+              "eenheid": "per uur",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "arboanders_pdf_1130"
+            }
+          ]
+        },
+        {
+          "id": "conceptarbo",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Uurtarief arbeidsdeskundige, veiligheidskundige",
+              "bedrag": 204,
+              "eenheid": "per uur",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "conceptarbo_pdf_1130"
+            }
+          ]
+        },
+        {
+          "id": "arboned",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Arbeidsdeskundige",
+              "bedrag": 218.5,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2025",
+              "bron": "arboned_pdf_1130"
+            }
+          ]
+        },
+        {
+          "id": "hcc",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        },
+        {
+          "id": "perspectief",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        },
+        {
+          "id": "zvdz",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        }
+      ]
+    },
+    {
+      "id": "tweede-spoor",
+      "naam": "Tweede spoor",
+      "prijsbasis": "per traject, met de duur die de bron noemt",
+      "banden": [
+        {
+          "id": "drie_maanden",
+          "eenheid": "EUR per traject van 3 maanden",
+          "laag": 1750,
+          "midden": null,
+          "hoog": 2045,
+          "n": 2,
+          "karakter": "Steekproef van openbare prijzen, geen landelijk marktgemiddelde. Alleen trajecten die de bron als 3 maanden of maximaal 3 maanden benoemt. Een haalbaarheidsonderzoek telt niet mee.",
+          "basis": [
+            {
+              "aanbieder_id": "tramm",
+              "waarde": 1750,
+              "bron": "hnv_1130"
+            },
+            {
+              "aanbieder_id": "werksame",
+              "waarde": 2045,
+              "bron": "werksame_1130"
+            }
+          ]
+        },
+        {
+          "id": "zes_maanden",
+          "eenheid": "EUR per traject van 6 maanden",
+          "laag": 2850,
+          "midden": 2995,
+          "hoog": 2995,
+          "n": 4,
+          "karakter": "Steekproef van openbare prijzen, geen landelijk marktgemiddelde. Your Next Arbo noemt tot maximaal 6 maanden. Een vanaf-tarief voor 6 tot 9 maanden telt niet mee.",
+          "basis": [
+            {
+              "aanbieder_id": "yna",
+              "waarde": 2850,
+              "bron": "yna_1130"
+            },
+            {
+              "aanbieder_id": "careeradvisor",
+              "waarde": 2995,
+              "bron": "career_2e_1130"
+            },
+            {
+              "aanbieder_id": "werksame",
+              "waarde": 2995,
+              "bron": "werksame_1130"
+            },
+            {
+              "aanbieder_id": "tramm",
+              "waarde": 2995,
+              "bron": "hnv_1130"
+            }
+          ]
+        },
+        {
+          "id": "negen_maanden",
+          "eenheid": "EUR per traject van 9 maanden",
+          "laag": 3565,
+          "midden": 3750,
+          "hoog": 3870,
+          "n": 5,
+          "karakter": "Steekproef van openbare prijzen, geen landelijk marktgemiddelde. Your Next Arbo noemt tot maximaal 9 maanden. Human2Work is het reguliere traject van 9 maanden.",
+          "basis": [
+            {
+              "aanbieder_id": "werksame",
+              "waarde": 3565,
+              "bron": "werksame_1130"
+            },
+            {
+              "aanbieder_id": "human2work",
+              "waarde": 3595,
+              "bron": "h2w_1130"
+            },
+            {
+              "aanbieder_id": "yna",
+              "waarde": 3750,
+              "bron": "yna_1130"
+            },
+            {
+              "aanbieder_id": "tramm",
+              "waarde": 3750,
+              "bron": "hnv_1130"
+            },
+            {
+              "aanbieder_id": "careeradvisor",
+              "waarde": 3870,
+              "bron": "career_2e_1130"
+            }
+          ]
+        },
+        {
+          "id": "twaalf_maanden",
+          "eenheid": "EUR per traject van 12 maanden",
+          "laag": 4150,
+          "midden": 4350,
+          "hoog": 4745,
+          "n": 3,
+          "karakter": "Steekproef van openbare prijzen, geen landelijk marktgemiddelde. Alleen trajecten die de bron als 12 maanden of maximaal 12 maanden benoemt.",
+          "basis": [
+            {
+              "aanbieder_id": "werksame",
+              "waarde": 4150,
+              "bron": "werksame_1130"
+            },
+            {
+              "aanbieder_id": "tramm",
+              "waarde": 4350,
+              "bron": "hnv_1130"
+            },
+            {
+              "aanbieder_id": "careeradvisor",
+              "waarde": 4745,
+              "bron": "career_2e_1130"
+            }
+          ]
+        }
+      ],
+      "aanbieders": [
+        {
+          "id": "yna",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Traject tot maximaal 6 maanden",
+              "bedrag": 2850,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "yna_1130"
+            },
+            {
+              "label": "Traject tot maximaal 9 maanden",
+              "bedrag": 3750,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "yna_1130"
+            },
+            {
+              "label": "Traject van 9 maanden of langer",
+              "bedrag": 4500,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "yna_1130"
+            }
+          ]
+        },
+        {
+          "id": "careeradvisor",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "6 maanden",
+              "bedrag": 2995,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "career_2e_1130"
+            },
+            {
+              "label": "9 maanden",
+              "bedrag": 3870,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "career_2e_1130"
+            },
+            {
+              "label": "12 maanden",
+              "bedrag": 4745,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "career_2e_1130"
+            },
+            {
+              "label": "Verlenging per 3 maanden",
+              "bedrag": 875,
+              "eenheid": "per 3 maanden",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "career_2e_1130"
+            }
+          ]
+        },
+        {
+          "id": "werksame",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Re-integratie tweede spoor, 3 maanden",
+              "bedrag": 2045,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "werksame_1130"
+            },
+            {
+              "label": "Re-integratie tweede spoor, 6 maanden",
+              "bedrag": 2995,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "werksame_1130"
+            },
+            {
+              "label": "Re-integratie tweede spoor, 9 maanden",
+              "bedrag": 3565,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "werksame_1130"
+            },
+            {
+              "label": "Re-integratie tweede spoor, 12 maanden",
+              "bedrag": 4150,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "werksame_1130"
+            }
+          ]
+        },
+        {
+          "id": "human2work",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Spoor 2 regulier, 9 maanden",
+              "bedrag": 3595,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "h2w_1130"
+            },
+            {
+              "label": "Spoor 2 basis, vanaf, 6 tot 9 maanden",
+              "bedrag": 2695,
+              "eenheid": "per traject (vanaf)",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "h2w_1130"
+            }
+          ]
+        },
+        {
+          "id": "tramm",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Tweede spoor, maximaal 3 maanden, tarief in de tabel van Het Nieuwe Verzuim",
+              "bedrag": 1750,
+              "eenheid": "per traject",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "hnv_1130"
+            },
+            {
+              "label": "Tweede spoor, maximaal 6 maanden, tarief in de tabel van Het Nieuwe Verzuim",
+              "bedrag": 2995,
+              "eenheid": "per traject",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "hnv_1130"
+            },
+            {
+              "label": "Tweede spoor, maximaal 9 maanden, tarief in de tabel van Het Nieuwe Verzuim",
+              "bedrag": 3750,
+              "eenheid": "per traject",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "hnv_1130"
+            },
+            {
+              "label": "Tweede spoor, maximaal 12 maanden, tarief in de tabel van Het Nieuwe Verzuim",
+              "bedrag": 4350,
+              "eenheid": "per traject",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "hnv_1130"
+            },
+            {
+              "label": "Haalbaarheidsonderzoek spoor 2, maximaal 3 maanden",
+              "bedrag": 1750,
+              "eenheid": "per traject",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "hnv_1130"
+            },
+            {
+              "label": "Verlenging tweede spoor, per maand",
+              "bedrag": 395,
+              "eenheid": "per maand",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "hnv_1130"
+            }
+          ]
+        },
+        {
+          "id": "hartman",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Re-integratietraject, vanaf",
+              "bedrag": 995,
+              "eenheid": "per traject (vanaf)",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "hartman_1130"
+            }
+          ]
+        },
+        {
+          "id": "fit",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        },
+        {
+          "id": "leuk",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        },
+        {
+          "id": "acture",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        },
+        {
+          "id": "assist",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        },
+        {
+          "id": "arboned",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        },
+        {
+          "id": "arbounie",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        },
+        {
+          "id": "hcc",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        },
+        {
+          "id": "perspectief",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        },
+        {
+          "id": "zvdz",
+          "prijs_status": "niet openbaar",
+          "prijs_tekst": "prijs niet openbaar",
+          "prijzen": []
+        }
+      ]
+    },
+    {
+      "id": "derde-spoor",
+      "naam": "Derde spoor",
+      "prijsbasis": "zoals de bron het noemt: per jaar per dossier, of een eenmalige fee",
+      "banden": [],
+      "aanbieders": [
+        {
+          "id": "derdespoor",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Eenmalige fee als het dossier administratief uit de WGA gaat",
+              "bedrag": 999,
+              "eenheid": "per dossier",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "derdespoor_1130"
+            },
+            {
+              "label": "WGA-monitoring basis, jaarlijkse check",
+              "bedrag": 395,
+              "eenheid": "per dossier per jaar",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "derdespoor_1130"
+            },
+            {
+              "label": "WGA-monitoring intensief, jaarlijkse check",
+              "bedrag": 745,
+              "eenheid": "per dossier per jaar",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "derdespoor_1130"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coaching",
+      "naam": "Coaching",
+      "prijsbasis": "per uur of per traject, zoals de bron het noemt",
+      "banden": [
+        {
+          "id": "per_uur",
+          "eenheid": "EUR per uur coaching",
+          "laag": 105,
+          "midden": 120,
+          "hoog": 181,
+          "n": 3,
+          "karakter": "Steekproef van openbare prijzen, geen landelijk marktgemiddelde. Het uurtarief van Hartman is het werkgeverstarief. Het particuliere uurtarief telt niet mee. Het bedrag van Werkpsycholoog is preventieve coaching per sessie van maximaal een uur.",
+          "basis": [
+            {
+              "aanbieder_id": "werksame",
+              "waarde": 105,
+              "bron": "werksame_1130"
+            },
+            {
+              "aanbieder_id": "hartman",
+              "waarde": 120,
+              "bron": "hartman_1130"
+            },
+            {
+              "aanbieder_id": "werkpsy",
+              "waarde": 181,
+              "bron": "werkpsy_1130"
+            }
+          ]
+        }
+      ],
+      "aanbieders": [
+        {
+          "id": "werksame",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Individuele coachingssessie",
+              "bedrag": 105,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "werksame_1130"
+            }
+          ]
+        },
+        {
+          "id": "hartman",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Coaching en counseling, werkgevers",
+              "bedrag": 120,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "hartman_1130"
+            },
+            {
+              "label": "Coaching en counseling, particulieren",
+              "bedrag": 95,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "hartman_1130"
+            }
+          ]
+        },
+        {
+          "id": "werkpsy",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Preventieve stresscoaching, sessie van maximaal 1 uur",
+              "bedrag": 181,
+              "eenheid": "per sessie",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "werkpsy_1130"
+            }
+          ]
+        },
+        {
+          "id": "tramm",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Empowerment, wekelijkse gesprekken, maximaal 2 maanden",
+              "bedrag": 1250,
+              "eenheid": "per traject",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "hnv_1130"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loopbaancoaching",
+      "naam": "Loopbaancoaching",
+      "prijsbasis": "per traject, per consult of per uur, zoals de bron het noemt",
+      "banden": [
+        {
+          "id": "kort",
+          "eenheid": "EUR per kort loopbaantraject",
+          "laag": 495,
+          "midden": null,
+          "hoog": 995,
+          "n": 2,
+          "karakter": "Steekproef van openbare prijzen, geen landelijk marktgemiddelde. Human Grow noemt 2 gesprekken. Loopbaancoach Leeuwarden noemt 6 weken, tarief bij loopbaanbudget van de werkgever.",
+          "basis": [
+            {
+              "aanbieder_id": "humangrow",
+              "waarde": 495,
+              "bron": "humangrow_1130"
+            },
+            {
+              "aanbieder_id": "leeuwarden",
+              "waarde": 995,
+              "bron": "leeuwarden_1130"
+            }
+          ]
+        },
+        {
+          "id": "traject",
+          "eenheid": "EUR per loopbaantraject van ongeveer 5 gesprekken tot 12 weken",
+          "laag": 1195,
+          "midden": 1295,
+          "hoog": 1595,
+          "n": 5,
+          "karakter": "Steekproef van openbare prijzen, geen landelijk marktgemiddelde. De duur is niet bij iedereen gelijk. Een los consult, een uurtarief en een vanaf-tarief tellen niet mee.",
+          "basis": [
+            {
+              "aanbieder_id": "humangrow",
+              "waarde": 1195,
+              "bron": "humangrow_1130"
+            },
+            {
+              "aanbieder_id": "tramm",
+              "waarde": 1250,
+              "bron": "hnv_1130"
+            },
+            {
+              "aanbieder_id": "human2work",
+              "waarde": 1295,
+              "bron": "h2w_1130"
+            },
+            {
+              "aanbieder_id": "tevelde",
+              "waarde": 1499,
+              "bron": "tevelde_1130"
+            },
+            {
+              "aanbieder_id": "leeuwarden",
+              "waarde": 1595,
+              "bron": "leeuwarden_1130"
+            }
+          ]
+        }
+      ],
+      "aanbieders": [
+        {
+          "id": "humangrow",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Instaptraject, 2 gesprekken",
+              "bedrag": 495,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "humangrow_1130"
+            },
+            {
+              "label": "Uitgebreider traject, 5 gesprekken",
+              "bedrag": 1195,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "humangrow_1130"
+            }
+          ]
+        },
+        {
+          "id": "leeuwarden",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Oriënterend quick, 6 weken, tarief bij loopbaanbudget van de werkgever",
+              "bedrag": 995,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "leeuwarden_1130"
+            },
+            {
+              "label": "Oriënterend volledig, 10 weken, tarief bij loopbaanbudget van de werkgever",
+              "bedrag": 1595,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "leeuwarden_1130"
+            },
+            {
+              "label": "Van werk naar werk, tarief bij loopbaanbudget van de werkgever",
+              "bedrag": 2550,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "leeuwarden_1130"
+            }
+          ]
+        },
+        {
+          "id": "tramm",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Loopbaancoaching, 12 weken, tarief in de tabel van Het Nieuwe Verzuim",
+              "bedrag": 1250,
+              "eenheid": "per traject",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "hnv_1130"
+            },
+            {
+              "label": "Loopbaan-APK, maximaal 3 maanden, tarief in de tabel van Het Nieuwe Verzuim",
+              "bedrag": 1250,
+              "eenheid": "per traject",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "hnv_1130"
+            }
+          ]
+        },
+        {
+          "id": "human2work",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Loopbaanadvies, maximaal 3 maanden",
+              "bedrag": 1295,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "h2w_1130"
+            },
+            {
+              "label": "Drijfverengesprek, ongeveer 1,5 uur, exclusief rapportage",
+              "bedrag": 225,
+              "eenheid": "per gesprek",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "h2w_1130"
+            },
+            {
+              "label": "Persoonlijke drijfverenrapportage",
+              "bedrag": 65,
+              "eenheid": "per rapport",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "h2w_1130"
+            },
+            {
+              "label": "Drijfverenrapportage met ontwikkeladvies",
+              "bedrag": 95,
+              "eenheid": "per rapport",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "h2w_1130"
+            }
+          ]
+        },
+        {
+          "id": "tevelde",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Loopbaantraject, 8 sessies van 1,5 uur",
+              "bedrag": 1499,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "tevelde_1130"
+            }
+          ]
+        },
+        {
+          "id": "focus",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Loopbaanconsult van 1,5 uur",
+              "bedrag": 375,
+              "eenheid": "per consult",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "focus_1130"
+            }
+          ]
+        },
+        {
+          "id": "fit",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Loopbaanbegeleider",
+              "bedrag": 159.9,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "fit_pdf_1130"
+            }
+          ]
+        },
+        {
+          "id": "log",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Individuele loopbaanbegeleiding, vanaf, gemiddeld 4 tot 7 sessies",
+              "bedrag": 920,
+              "eenheid": "per traject (vanaf)",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "log_1130"
+            }
+          ]
+        },
+        {
+          "id": "werkpsy",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Loopbaangesprek inclusief tests, sessie van 1,5 uur",
+              "bedrag": 339,
+              "eenheid": "per sessie",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "werkpsy_1130"
+            }
+          ]
+        },
+        {
+          "id": "hartman",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Loopbaancoaching en outplacement, vanaf",
+              "bedrag": 995,
+              "eenheid": "per traject (vanaf)",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "hartman_1130"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psychologische-begeleiding",
+      "naam": "Psychologische begeleiding",
+      "prijsbasis": "per traject of per uur, zoals de bron het noemt",
+      "banden": [
+        {
+          "id": "per_uur",
+          "eenheid": "EUR per uur psychologische begeleiding",
+          "laag": 181.25,
+          "midden": 195.25,
+          "hoog": 263,
+          "n": 4,
+          "karakter": "Steekproef van openbare prijzen, geen landelijk marktgemiddelde. Alleen het tarief dat de bron per uur of per sessie van maximaal een uur noemt. Een sessie van 1,5 uur telt niet mee.",
+          "basis": [
+            {
+              "aanbieder_id": "arboanders",
+              "waarde": 181.25,
+              "bron": "arboanders_pdf_1130"
+            },
+            {
+              "aanbieder_id": "wim",
+              "waarde": 181.5,
+              "bron": "wim_1130"
+            },
+            {
+              "aanbieder_id": "werkpsy",
+              "waarde": 209,
+              "bron": "werkpsy_1130"
+            },
+            {
+              "aanbieder_id": "conceptarbo",
+              "waarde": 263,
+              "bron": "conceptarbo_pdf_1130"
+            }
+          ]
+        },
+        {
+          "id": "vijf_gesprekken",
+          "eenheid": "EUR per traject van ongeveer 5 gesprekken",
+          "laag": 1250,
+          "midden": null,
+          "hoog": 1550,
+          "n": 2,
+          "karakter": "Steekproef van openbare prijzen, geen landelijk marktgemiddelde. CdKCoaching noemt het bedrag een indicatieve prijs. De trajectprijs is daarna vast.",
+          "basis": [
+            {
+              "aanbieder_id": "mentem",
+              "waarde": 1250,
+              "bron": "mentem_1130"
+            },
+            {
+              "aanbieder_id": "cdk",
+              "waarde": 1550,
+              "bron": "cdk_1130"
+            }
+          ]
+        },
+        {
+          "id": "acht_gesprekken",
+          "eenheid": "EUR per traject van ongeveer 8 gesprekken",
+          "laag": 1850,
+          "midden": null,
+          "hoog": 2050,
+          "n": 2,
+          "karakter": "Steekproef van openbare prijzen, geen landelijk marktgemiddelde. CdKCoaching noemt het bedrag een indicatieve prijs.",
+          "basis": [
+            {
+              "aanbieder_id": "mentem",
+              "waarde": 1850,
+              "bron": "mentem_1130"
+            },
+            {
+              "aanbieder_id": "cdk",
+              "waarde": 2050,
+              "bron": "cdk_1130"
+            }
+          ]
+        },
+        {
+          "id": "twaalf_gesprekken",
+          "eenheid": "EUR per traject van ongeveer 12 gesprekken",
+          "laag": 2400,
+          "midden": null,
+          "hoog": 2700,
+          "n": 2,
+          "karakter": "Steekproef van openbare prijzen, geen landelijk marktgemiddelde. CdKCoaching noemt het bedrag een indicatieve prijs.",
+          "basis": [
+            {
+              "aanbieder_id": "cdk",
+              "waarde": 2400,
+              "bron": "cdk_1130"
+            },
+            {
+              "aanbieder_id": "mentem",
+              "waarde": 2700,
+              "bron": "mentem_1130"
+            }
+          ]
+        }
+      ],
+      "aanbieders": [
+        {
+          "id": "mentem",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Psychologische beoordeling",
+              "bedrag": 675,
+              "eenheid": "per beoordeling",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "mentem_1130"
+            },
+            {
+              "label": "Kortdurend traject, 5 gesprekken",
+              "bedrag": 1250,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "mentem_1130"
+            },
+            {
+              "label": "Verdiepend traject, 8 gesprekken",
+              "bedrag": 1850,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "mentem_1130"
+            },
+            {
+              "label": "Intensief traject, 12 gesprekken",
+              "bedrag": 2700,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "mentem_1130"
+            },
+            {
+              "label": "Uitgebreid traject, 15 gesprekken",
+              "bedrag": 3300,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "mentem_1130"
+            },
+            {
+              "label": "Hulp bij re-integratie",
+              "bedrag": 1350,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "mentem_1130"
+            }
+          ]
+        },
+        {
+          "id": "cdk",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Indicatieve prijs, kort traject, 5 gesprekken",
+              "bedrag": 1550,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "cdk_1130"
+            },
+            {
+              "label": "Indicatieve prijs, middellang traject, 8 gesprekken",
+              "bedrag": 2050,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "cdk_1130"
+            },
+            {
+              "label": "Indicatieve prijs, lang traject, 12 gesprekken",
+              "bedrag": 2400,
+              "eenheid": "per traject",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "cdk_1130"
+            }
+          ]
+        },
+        {
+          "id": "werkpsy",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Intake op locatie of via video",
+              "bedrag": 345,
+              "eenheid": "per intake",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "werkpsy_1130"
+            },
+            {
+              "label": "Psychologische herstelbegeleiding, sessie van maximaal 1 uur",
+              "bedrag": 209,
+              "eenheid": "per sessie",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "werkpsy_1130"
+            },
+            {
+              "label": "Psychologische herstelbegeleiding, sessie van maximaal 1,5 uur",
+              "bedrag": 313.5,
+              "eenheid": "per sessie",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "werkpsy_1130"
+            },
+            {
+              "label": "Herstelkrachtanalyse door arts en werkpsycholoog",
+              "bedrag": 747,
+              "eenheid": "per analyse",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "werkpsy_1130"
+            },
+            {
+              "label": "Driegesprek",
+              "bedrag": 418,
+              "eenheid": "per gesprek",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "werkpsy_1130"
+            },
+            {
+              "label": "EMDR-behandeling, sessie van maximaal 1 uur",
+              "bedrag": 226,
+              "eenheid": "per sessie",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "werkpsy_1130"
+            },
+            {
+              "label": "EMDR-behandeling, sessie van maximaal 1,5 uur",
+              "bedrag": 339,
+              "eenheid": "per sessie",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "werkpsy_1130"
+            }
+          ]
+        },
+        {
+          "id": "belife",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Preventief traject, intake en vier gesprekken",
+              "bedrag": 1500,
+              "eenheid": "per traject",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "belife_1130"
+            }
+          ]
+        },
+        {
+          "id": "coraenco",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Preventieve coaching, vanaf",
+              "bedrag": 1250,
+              "eenheid": "per traject (vanaf)",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "coraenco_1130"
+            },
+            {
+              "label": "Begeleiding bij uitval of dreigende uitval, vanaf",
+              "bedrag": 1750,
+              "eenheid": "per traject (vanaf)",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "coraenco_1130"
+            },
+            {
+              "label": "Kortdurende psychologische begeleiding, vanaf",
+              "bedrag": 950,
+              "eenheid": "per traject (vanaf)",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "coraenco_1130"
+            }
+          ]
+        },
+        {
+          "id": "arboanders",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Psycholoog",
+              "bedrag": 181.25,
+              "eenheid": "per uur",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "arboanders_pdf_1130"
+            }
+          ]
+        },
+        {
+          "id": "wim",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Bedrijfspsycholoog",
+              "bedrag": 181.5,
+              "eenheid": "per uur",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "wim_1130"
+            }
+          ]
+        },
+        {
+          "id": "conceptarbo",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Uurtarief NIP-psycholoog voor persoonlijke coaching",
+              "bedrag": 263,
+              "eenheid": "per uur",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "conceptarbo_pdf_1130"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outplacement",
+      "naam": "Outplacement",
+      "prijsbasis": "per persoon, met de duur die de bron noemt",
+      "banden": [
+        {
+          "id": "drie_vier_maanden",
+          "eenheid": "EUR per persoon, traject van 3 of 4 maanden",
+          "laag": 1650,
+          "midden": null,
+          "hoog": 2235,
+          "n": 2,
+          "karakter": "Steekproef van openbare prijzen, geen landelijk marktgemiddelde. Tramm noemt maximaal 3 maanden. CareerAdvisor noemt 4 maanden. Een gecombineerd product met loopbaancoaching telt niet mee.",
+          "basis": [
+            {
+              "aanbieder_id": "tramm",
+              "waarde": 1650,
+              "bron": "hnv_1130"
+            },
+            {
+              "aanbieder_id": "careeradvisor",
+              "waarde": 2235,
+              "bron": "career_out_1130"
+            }
+          ]
+        },
+        {
+          "id": "zes_maanden",
+          "eenheid": "EUR per persoon, traject van ongeveer 6 maanden",
+          "laag": 2250,
+          "midden": 3595,
+          "hoog": 3618,
+          "n": 3,
+          "karakter": "Steekproef van openbare prijzen, geen landelijk marktgemiddelde. De inhoud verschilt. Het bedrag van Randstad RiseSmart staat op Springest, niet op een eigen prijslijst.",
+          "basis": [
+            {
+              "aanbieder_id": "tramm",
+              "waarde": 2250,
+              "bron": "hnv_1130"
+            },
+            {
+              "aanbieder_id": "human2work",
+              "waarde": 3595,
+              "bron": "h2w_1130"
+            },
+            {
+              "aanbieder_id": "randstad",
+              "waarde": 3618,
+              "bron": "springest_1130"
+            }
+          ]
+        }
+      ],
+      "aanbieders": [
+        {
+          "id": "careeradvisor",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Basis, 4 maanden",
+              "bedrag": 2235,
+              "eenheid": "per persoon",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "career_out_1130"
+            },
+            {
+              "label": "Medium, 4 tot 6 maanden",
+              "bedrag": 2995,
+              "eenheid": "per persoon",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "career_out_1130"
+            },
+            {
+              "label": "Plus, 4 tot 8 maanden",
+              "bedrag": 3995,
+              "eenheid": "per persoon",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "career_out_1130"
+            },
+            {
+              "label": "Premium, 4 tot 12 maanden",
+              "bedrag": 4995,
+              "eenheid": "per persoon",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "career_out_1130"
+            }
+          ]
+        },
+        {
+          "id": "human2work",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Outplacement, maximaal 6 maanden",
+              "bedrag": 3595,
+              "eenheid": "per persoon",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "h2w_1130"
+            }
+          ]
+        },
+        {
+          "id": "tramm",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Outplacement, maximaal 3 maanden, tarief in de tabel van Het Nieuwe Verzuim",
+              "bedrag": 1650,
+              "eenheid": "per persoon",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "hnv_1130"
+            },
+            {
+              "label": "Outplacement, maximaal 6 maanden, tarief in de tabel van Het Nieuwe Verzuim",
+              "bedrag": 2250,
+              "eenheid": "per persoon",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "hnv_1130"
+            },
+            {
+              "label": "Outplacement, maximaal 9 maanden, tarief in de tabel van Het Nieuwe Verzuim",
+              "bedrag": 3500,
+              "eenheid": "per persoon",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "hnv_1130"
+            }
+          ]
+        },
+        {
+          "id": "randstad",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Outplacementtraject, 6 maanden, prijs op Springest",
+              "bedrag": 3618,
+              "eenheid": "per persoon",
+              "btw": "excl. btw",
+              "tariefjaar": "",
+              "bron": "springest_1130"
+            }
+          ]
+        },
+        {
+          "id": "werksame",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Outplacement en loopbaanbegeleiding, 3 maanden",
+              "bedrag": 2045,
+              "eenheid": "per persoon",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "werksame_1130"
+            }
+          ]
+        },
+        {
+          "id": "care4",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Onderkant van de genoemde band voor een individueel traject",
+              "bedrag": 2000,
+              "eenheid": "per persoon",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "care4_1130"
+            },
+            {
+              "label": "Bovenkant van de genoemde band voor een individueel traject",
+              "bedrag": 7500,
+              "eenheid": "per persoon",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "care4_1130"
+            },
+            {
+              "label": "Onderkant van de genoemde band voor een los traject gericht op vacatures",
+              "bedrag": 1000,
+              "eenheid": "per persoon",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "care4_1130"
+            },
+            {
+              "label": "Bovenkant van de genoemde band voor een los traject gericht op vacatures",
+              "bedrag": 2500,
+              "eenheid": "per persoon",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "care4_1130"
+            }
+          ]
+        },
+        {
+          "id": "hartman",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Loopbaancoaching en outplacement, vanaf",
+              "bedrag": 995,
+              "eenheid": "per traject (vanaf)",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "hartman_1130"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verzuimconsultancy",
+      "naam": "Verzuimconsultancy",
+      "prijsbasis": "per uur, met de functienaam uit de bron",
+      "banden": [
+        {
+          "id": "per_uur",
+          "eenheid": "EUR per uur verzuimadvies",
+          "laag": 133,
+          "midden": 152.73,
+          "hoog": 181.25,
+          "n": 4,
+          "karakter": "Steekproef van openbare prijzen, geen landelijk marktgemiddelde. De functienaam verschilt: adviseur arbeid en verzuim, adviseur arbeid en inzetbaarheid, verzuimmanager en verzuimspecialist.",
+          "basis": [
+            {
+              "aanbieder_id": "arboanders",
+              "waarde": 133,
+              "bron": "arboanders_pdf_1130"
+            },
+            {
+              "aanbieder_id": "hnv",
+              "waarde": 145,
+              "bron": "hnv_1130"
+            },
+            {
+              "aanbieder_id": "capability",
+              "waarde": 160.45,
+              "bron": "capability_pdf_1130"
+            },
+            {
+              "aanbieder_id": "arboanders",
+              "waarde": 181.25,
+              "bron": "arboanders_pdf_1130"
+            }
+          ]
+        }
+      ],
+      "aanbieders": [
+        {
+          "id": "arboanders",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Begeleiding adviseur arbeid en verzuim",
+              "bedrag": 133,
+              "eenheid": "per uur",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "arboanders_pdf_1130"
+            },
+            {
+              "label": "Verzuimspecialist",
+              "bedrag": 181.25,
+              "eenheid": "per uur",
+              "btw": "niet vermeld",
+              "tariefjaar": "2026",
+              "bron": "arboanders_pdf_1130"
+            }
+          ]
+        },
+        {
+          "id": "hnv",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Adviseur arbeid en inzetbaarheid",
+              "bedrag": 145,
+              "eenheid": "per uur",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "hnv_1130"
+            }
+          ]
+        },
+        {
+          "id": "capability",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Verzuimmanager",
+              "bedrag": 160.45,
+              "eenheid": "per uur",
+              "btw": "excl. btw",
+              "tariefjaar": "2026",
+              "bron": "capability_pdf_1130"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whk-onderzoek",
+      "naam": "WHK-onderzoek",
+      "prijsbasis": "percentage van de gerealiseerde besparing",
+      "banden": [
+        {
+          "id": "percentage",
+          "eenheid": "% van de gerealiseerde besparing",
+          "laag": 20,
+          "midden": 25,
+          "hoog": 30,
+          "n": 3,
+          "karakter": "Steekproef van openbare prijzen, geen landelijk marktgemiddelde. Het bericht van WENB is uit 2022. 20% geldt voor leden, 30% voor niet-leden. Acture noemt 25% resultaatdeling.",
+          "basis": [
+            {
+              "aanbieder_id": "wenb",
+              "waarde": 20,
+              "bron": "wenb_whk_1130"
+            },
+            {
+              "aanbieder_id": "acture",
+              "waarde": 25,
+              "bron": "acture_whk_1130"
+            },
+            {
+              "aanbieder_id": "wenb",
+              "waarde": 30,
+              "bron": "wenb_whk_1130"
+            }
+          ]
+        }
+      ],
+      "aanbieders": [
+        {
+          "id": "acture",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Resultaatdeling, alleen bij een gerealiseerde besparing",
+              "bedrag": 25,
+              "eenheid": "% van de gerealiseerde besparing",
+              "btw": "niet vermeld",
+              "tariefjaar": "",
+              "bron": "acture_whk_1130"
+            }
+          ]
+        },
+        {
+          "id": "wenb",
+          "prijs_status": "openbaar",
+          "prijs_tekst": null,
+          "prijzen": [
+            {
+              "label": "Leden van WENB, WWb of Vwvw",
+              "bedrag": 20,
+              "eenheid": "% van de gerealiseerde besparing",
+              "btw": "niet vermeld",
+              "tariefjaar": "2022",
+              "bron": "wenb_whk_1130"
+            },
+            {
+              "label": "Niet-leden",
+              "bedrag": 30,
+              "eenheid": "% van de gerealiseerde besparing",
+              "btw": "niet vermeld",
+              "tariefjaar": "2022",
+              "bron": "wenb_whk_1130"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aanbieders": {
+    "acture": {
+      "naam": "Acture (Acture Arbo)",
+      "website": "https://acture.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Site: meer dan 6.500 organisaties; landelijke dekking niet expliciet vastgesteld",
+        "bron": null
+      },
+      "grootte": {
+        "tekst": "Eigen opgave: meer dan 6.500 organisaties",
+        "bron": null,
+        "noot": "homepage acture.nl, niet automatisch gecontroleerd"
+      },
+      "certificeringen": [
+        {
+          "naam": "Acture Arbo in SBCA-register",
+          "status": "aangetroffen in SBCA-register ('Acture Arbo')",
+          "bron": "sbca_register"
+        }
+      ]
+    },
+    "anneke": {
+      "naam": "Anneke",
+      "website": "https://anneke.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet onderzocht",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "arboanders": {
+      "naam": "ArboAnders",
+      "website": "https://arboanders.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "SBCA-register: 3 dochtervestigingen",
+        "bron": "sbca_register"
+      },
+      "grootte": null,
+      "certificeringen": [
+        {
+          "naam": "NEN7510, ISO27001:2023, SBCA, ISO9001:2025",
+          "status": "eigen opgave in tarievenlijst 2026",
+          "bron": "arboanders_2026"
+        }
+      ]
+    },
+    "arboned": {
+      "naam": "ArboNed",
+      "website": "https://www.arboned.nl",
+      "landelijk": {
+        "waarde": "ja",
+        "toelichting": "SBCA-register: 47 dochtervestigingen naast het hoofdkantoor",
+        "bron": "sbca_register"
+      },
+      "grootte": {
+        "tekst": "Eigen opgave: 63.500 werkgevers en ruim 665.000 medewerkers",
+        "bron": "arboned_over"
+      },
+      "certificeringen": [
+        {
+          "naam": "Certificatieschema Arbodiensten (SBCA)",
+          "status": "aangetroffen in SBCA-register",
+          "bron": "sbca_register"
+        },
+        {
+          "naam": "ISO 9001:2015, ISO 27001, NEN 7510",
+          "status": "eigen opgave op arboned.nl",
+          "bron": "arboned_over"
+        }
+      ]
+    },
+    "arbounie": {
+      "naam": "Arbo Unie",
+      "website": "https://www.arbounie.nl",
+      "landelijk": {
+        "waarde": "ja",
+        "toelichting": "SBCA-register: 33 dochtervestigingen (incl. Mkbasics)",
+        "bron": "sbca_register"
+      },
+      "grootte": {
+        "tekst": "Eigen opgave (LinkedIn-bedrijfspagina): ruim 12.000 organisaties, meer dan 1,2 miljoen werkenden",
+        "bron": null,
+        "noot": "Bron is een LinkedIn-bedrijfspagina; niet automatisch gecontroleerd"
+      },
+      "certificeringen": [
+        {
+          "naam": "Certificatieschema Arbodiensten (SBCA)",
+          "status": "aangetroffen in SBCA-register ('Arbo Unie B.V. (incl. Mkbasics BV)')",
+          "bron": "sbca_register"
+        }
+      ]
+    },
+    "assist": {
+      "naam": "Assist Verzuim",
+      "website": "https://www.assistverzuim.nl",
+      "landelijk": {
+        "waarde": "ja",
+        "toelichting": "Site: 'Jouw landelijke, gecertificeerde arbodienst'",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": [
+        {
+          "naam": "Certificatieschema Arbodiensten (SBCA)",
+          "status": "aangetroffen in SBCA-register (5 dochtervestigingen)",
+          "bron": "sbca_register"
+        }
+      ]
+    },
+    "callo": {
+      "naam": "Callo",
+      "website": "https://callo.nl",
+      "landelijk": {
+        "waarde": "ja",
+        "toelichting": "Online inzet; spreekuurlocaties door heel Nederland op aanvraag",
+        "bron": "callo"
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "capability": {
+      "naam": "Capability",
+      "website": "https://capability.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Geen landelijke dekking op site aangetroffen",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": [
+        {
+          "naam": "Certificatieschema Arbodiensten (SBCA)",
+          "status": "aangetroffen in SBCA-register (Capability B.V.)",
+          "bron": "sbca_register"
+        }
+      ]
+    },
+    "conceptarbo": {
+      "naam": "Concept Arbo",
+      "website": "https://www.conceptarbo.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet onderzocht",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "fit": {
+      "naam": "FIT Verzuimbeheer",
+      "website": "https://fitverzuimbeheer.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Geen landelijke dekking op site aangetroffen",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": [
+        {
+          "naam": "Certificatieschema Arbodiensten (SBCA)",
+          "status": "aangetroffen in SBCA-register (Fit Verzuimbeheer B.V.)",
+          "bron": "sbca_register"
+        }
+      ]
+    },
+    "hcc": {
+      "naam": "HumanCapitalCare",
+      "website": "https://www.humancapitalcare.nl",
+      "landelijk": {
+        "waarde": "ja",
+        "toelichting": "SBCA-register: 33 dochtervestigingen",
+        "bron": "sbca_register"
+      },
+      "grootte": {
+        "tekst": "HumanTotalCare (ArboNed, HumanCapitalCare, Mensely, Focus Nederland, IT&Care samen): bijna 65.000 werkgevers, circa 1,4 miljoen werkenden (persbericht a.s.r., 1 okt 2025). Cijfer geldt voor de groep, niet voor het merk HumanCapitalCare alleen",
+        "bron": "humantotalcare_pers"
+      },
+      "certificeringen": [
+        {
+          "naam": "Certificatieschema Arbodiensten (SBCA)",
+          "status": "aangetroffen in SBCA-register",
+          "bron": "sbca_register"
+        }
+      ]
+    },
+    "leuk": {
+      "naam": "Leuk Personeel",
+      "website": "https://leukpersoneel.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "SBCA-register: 4 dochtervestigingen; site niet bereikbaar op 28-11-2026",
+        "bron": "sbca_register"
+      },
+      "grootte": null,
+      "certificeringen": [
+        {
+          "naam": "Certificatieschema Arbodiensten (SBCA)",
+          "status": "aangetroffen in SBCA-register",
+          "bron": "sbca_register"
+        }
+      ]
+    },
+    "mkbasics": {
+      "naam": "Mkbasics (onderdeel van Arbo Unie)",
+      "website": "https://www.mkbasics.nl",
+      "landelijk": {
+        "waarde": "ja",
+        "toelichting": "Site: 'Landelijk actief met 30+ locaties in Nederland'",
+        "bron": "mkbasics_site"
+      },
+      "grootte": null,
+      "certificeringen": [
+        {
+          "naam": "Certificatieschema Arbodiensten, ISO 9001, ISO/IEC 27001",
+          "status": "eigen opgave op prijslijst 2026",
+          "bron": "mkbasics_2026"
+        }
+      ]
+    },
+    "nostradamus": {
+      "naam": "Nostradamus",
+      "website": "https://nostradamus.nl",
+      "landelijk": {
+        "waarde": "niet van toepassing",
+        "toelichting": "Software (online)",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "perspectief": {
+      "naam": "Perspectief",
+      "website": "https://www.perspectief.eu",
+      "landelijk": {
+        "waarde": "ja",
+        "toelichting": "Site: 'landelijke, gecertificeerde arbodienst met 19 vestigingen'; SBCA-register: 35 dochtervestigingen",
+        "bron": "perspectief_home"
+      },
+      "grootte": null,
+      "certificeringen": [
+        {
+          "naam": "Certificatieschema Arbodiensten (SBCA)",
+          "status": "aangetroffen in SBCA-register",
+          "bron": "sbca_register"
+        }
+      ]
+    },
+    "tiemdo": {
+      "naam": "Tiemdo",
+      "website": "https://www.tiemdo.com",
+      "landelijk": {
+        "waarde": "niet van toepassing",
+        "toelichting": "Software (online)",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "verzuimportaal": {
+      "naam": "Verzuimportaal",
+      "website": "https://verzuimportaal.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet onderzocht",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "verzuimsignaal": {
+      "naam": "VerzuimSignaal",
+      "website": "https://verzuimsignaal.com",
+      "landelijk": {
+        "waarde": "niet van toepassing",
+        "toelichting": "Software (online)",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "xpertsuite": {
+      "naam": "Xpert Suite",
+      "website": "https://www.xpertsuite.nl",
+      "landelijk": {
+        "waarde": "niet van toepassing",
+        "toelichting": "Software (online)",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "zvdz": {
+      "naam": "Zorg van de Zaak",
+      "website": "https://www.zorgvandezaak.nl",
+      "landelijk": {
+        "waarde": "ja",
+        "toelichting": "SBCA-register: 42 dochtervestigingen",
+        "bron": "sbca_register"
+      },
+      "grootte": null,
+      "certificeringen": [
+        {
+          "naam": "Certificatieschema Arbodiensten (SBCA)",
+          "status": "aangetroffen in SBCA-register",
+          "bron": "sbca_register"
+        }
+      ]
+    },
+    "flexba": {
+      "naam": "Flexbedrijfsarts",
+      "website": "https://www.flexbedrijfsarts.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "amplooi": {
+      "naam": "Amplooi",
+      "website": "https://amplooi.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "yna": {
+      "naam": "Your Next Arbo",
+      "website": "https://www.yournextarbo.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "careeradvisor": {
+      "naam": "CareerAdvisor",
+      "website": "https://www.careeradvisor.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "werksame": {
+      "naam": "WerkSame",
+      "website": "https://www.werksame.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "human2work": {
+      "naam": "Human2Work",
+      "website": "https://human2work.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "hartman": {
+      "naam": "Hartman Re-integratie",
+      "website": "https://www.hartman-reintegratie.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "focus": {
+      "naam": "Focus Nederland",
+      "website": "https://www.focusnederland.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "tramm": {
+      "naam": "Tramm",
+      "website": null,
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "humangrow": {
+      "naam": "Human Grow",
+      "website": "https://www.humangrow.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "tevelde": {
+      "naam": "Te Velde Training en Coaching",
+      "website": "https://teveldecoaching.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "leeuwarden": {
+      "naam": "Loopbaancoach Leeuwarden",
+      "website": "https://leeuwarden-loopbaancoach.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "log": {
+      "naam": "Loopbaanonderhoudsgroep",
+      "website": "https://www.loopbaanonderhoudsgroep.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "care4": {
+      "naam": "Care4Careers",
+      "website": "https://care4careers.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "randstad": {
+      "naam": "Randstad RiseSmart",
+      "website": "https://www.randstad.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "mentem": {
+      "naam": "Mentem Works",
+      "website": "https://mentem.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "cdk": {
+      "naam": "CdKCoaching",
+      "website": "https://www.cdkcoaching.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "werkpsy": {
+      "naam": "Werkpsycholoog",
+      "website": "https://www.werkpsycholoog.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "belife": {
+      "naam": "belife",
+      "website": "https://www.belife.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "coraenco": {
+      "naam": "CoraenCo",
+      "website": "https://www.coraenco.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "wim": {
+      "naam": "WIM arbo mkb",
+      "website": "https://wimarbo-mkb.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "hnv": {
+      "naam": "Het Nieuwe Verzuim",
+      "website": "https://hetnieuweverzuim.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "wenb": {
+      "naam": "Schouten Zekerheid (via WENB)",
+      "website": "https://www.wenb.nl",
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    },
+    "derdespoor": {
+      "naam": "Derde Spoor",
+      "website": null,
+      "landelijk": {
+        "waarde": "niet vastgesteld",
+        "toelichting": "Niet in dit onderzoek vastgesteld",
+        "bron": null
+      },
+      "grootte": null,
+      "certificeringen": []
+    }
+  },
+  "bronnen": {
+    "acture_2026": {
+      "url": "https://acture.nl/wp-content/uploads/sites/4/Overzicht-tarieven-arbodiensten-2026.pdf",
+      "titel": "Acture: overzicht tarieven arbodiensten 2026",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "anneke": {
+      "url": "https://anneke.nl/prijzen",
+      "titel": "Anneke: prijzen",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "arboanders_2026": {
+      "url": "https://arboanders.nl/wp-content/uploads/2025/09/Tarieven-2026-v2-website.pdf",
+      "titel": "ArboAnders tarieven 2026 (versie 24 september 2025)",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "arboned_2025": {
+      "url": "https://mijnturien.nl/media/m4pao5kx/arboned_activiteiten-en-tariefoverzicht_2025.pdf",
+      "titel": "ArboNed activiteiten- en tarievenoverzicht 2025 (gehost door tussenpersoon Turien)",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "arboned_abo": {
+      "url": "https://www.arboned.nl/diensten/verzuimabonnementen",
+      "titel": "ArboNed: verzuimabonnementen (overzichtspagina)",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "arboned_over": {
+      "url": "https://www.arboned.nl/over-arboned",
+      "titel": "ArboNed: over ArboNed",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "arbounie_2024": {
+      "url": "https://edge.sitecorecloud.io/arbouniebv17df7-arbounie917c-prodfffb-a65a/media/files/downloads-pdf/tarieven/arbo-unie-tarievenlijst-2024.pdf",
+      "titel": "Arbo Unie tarievenlijst 2024 (versie maart 2024)",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "callo": {
+      "url": "https://callo.nl/flex-casemanagement/",
+      "titel": "Callo: flex casemanagement",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "capability_2026": {
+      "url": "https://capability.nl/wp-content/uploads/2025/11/Capability-prijslijst_2026.pdf",
+      "titel": "Capability tarieven 2026",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "conceptarbo_2026": {
+      "url": "https://www.conceptarbo.nl/wp-content/uploads/2026/01/Tarieven-2026.pdf",
+      "titel": "Concept Arbo tarieven 2026",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "fit_2026": {
+      "url": "https://fitverzuimbeheer.nl/wp-content/uploads/2025/11/TARIEVEN-OVERZICHT-2026.pdf",
+      "titel": "FIT Verzuimbeheer tarievenoverzicht 2026",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "humantotalcare_pers": {
+      "url": "https://downloads.asr.nl/files/20251001-persbericht-asr-100-procent-aandeelhouder-humantotalcare.pdf",
+      "titel": "a.s.r. persbericht 1 okt 2025: HumanTotalCare",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "leuk_2026": {
+      "url": "https://leukpersoneel.nl/wp-content/uploads/2026-Tarievenlijst.pdf",
+      "titel": "Leuk Personeel tarievenlijst 2026",
+      "geraadpleegd": "2026-11-28",
+      "http": "pdf-onleesbaar",
+      "inhoud_gecontroleerd": true
+    },
+    "mkbasics_2026": {
+      "url": "https://edge.sitecorecloud.io/arbouniebv17df7-arbounie917c-prodfffb-a65a/media/files/mkbasics/documenten-kennisbank/prijslijst---2026---v8.pdf",
+      "titel": "Mkbasics (onderdeel van Arbo Unie) prijslijst 2026 v8",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "mkbasics_site": {
+      "url": "https://www.mkbasics.nl/",
+      "titel": "mkbasics.nl (onderdeel van Arbo Unie)",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "nn_zvdz_2025": {
+      "url": "https://www.nn.nl/Download/Informatiekaart-Zorg-van-de-Zaak-NN-mkb-uitgebreid-2025.htm",
+      "titel": "NN informatiekaart Zorg van de Zaak NN MKB Uitgebreid 2025 (prijspeil 2025, excl. btw)",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "nostradamus": {
+      "url": "https://nostradamus.nl/tarieven/",
+      "titel": "Nostradamus: tarieven",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "perspectief_home": {
+      "url": "https://www.perspectief.eu/",
+      "titel": "Perspectief homepage",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "sbca_register": {
+      "url": "https://sbca.nl/gecertificeerde-arbodiensten/",
+      "titel": "SBCA: register gecertificeerde externe arbodiensten (download lijst, 28-11-2026)",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "tiemdo": {
+      "url": "https://www.tiemdo.com/nl/verlofregistratie-software",
+      "titel": "Tiemdo: verlof- en verzuimbeheer",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "turien_2026": {
+      "url": "https://mijnturien.nl/media/idnbah4b/tarieven-arbodienst-providerboog-2026-02.pdf",
+      "titel": "Turien & Co: tarieven arbodiensten providerboog 2026 (per 1-1-2026, per werknemer, excl. btw)",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "verzuimportaal": {
+      "url": "https://verzuimportaal.nl/verzuimpakketten/",
+      "titel": "Verzuimportaal: verzuimpakketten",
+      "geraadpleegd": "2026-11-28",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "flexba_ad_1130": {
+      "url": "https://www.flexbedrijfsarts.nl/diensten/arbeidsdeskundig-onderzoek",
+      "titel": "Flexbedrijfsarts: arbeidsdeskundig onderzoek",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "amplooi_ad_1130": {
+      "url": "https://amplooi.nl/artikelen/wat-kost-een-arbeidsdeskundig-onderzoek-2/",
+      "titel": "Amplooi: wat kost een arbeidsdeskundig onderzoek",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "acture_pdf_1130": {
+      "url": "https://acture.nl/wp-content/uploads/sites/4/Overzicht-tarieven-arbodiensten-2026.pdf",
+      "titel": "Acture: overzicht tarieven arbodiensten 2026",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "mkbasics_pdf_1130": {
+      "url": "https://edge.sitecorecloud.io/arbouniebv17df7-arbounie917c-prodfffb-a65a/media/files/mkbasics/documenten-kennisbank/prijslijst---2026---v8.pdf",
+      "titel": "Mkbasics prijslijst 2026 v8",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "fit_pdf_1130": {
+      "url": "https://fitverzuimbeheer.nl/wp-content/uploads/2025/11/TARIEVEN-OVERZICHT-2026.pdf",
+      "titel": "FIT Verzuimbeheer tarievenoverzicht 2026",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "arbounie_pdf_1130": {
+      "url": "https://edge.sitecorecloud.io/arbouniebv17df7-arbounie917c-prodfffb-a65a/media/files/downloads-pdf/tarieven/arbo-unie-tarievenlijst-2024.pdf",
+      "titel": "Arbo Unie tarievenlijst 2024 (versie maart 2024)",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "capability_pdf_1130": {
+      "url": "https://capability.nl/wp-content/uploads/2026/10/20261005-Capability-tarievenlijst_2026.pdf",
+      "titel": "Capability tarievenlijst 2026, bestand van 5 oktober 2026",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "leuk_pdf_1130": {
+      "url": "https://leukpersoneel.nl/wp-content/uploads/2026-Tarievenlijst.pdf",
+      "titel": "Leuk Personeel tarievenlijst 2026",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "arboanders_pdf_1130": {
+      "url": "https://arboanders.nl/wp-content/uploads/2025/09/Tarieven-2026-v2-website.pdf",
+      "titel": "ArboAnders tarieven 2026 (versie 24 september 2025)",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "conceptarbo_pdf_1130": {
+      "url": "https://www.conceptarbo.nl/wp-content/uploads/2026/01/Tarieven-2026.pdf",
+      "titel": "Concept Arbo tarieven 2026",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "arboned_pdf_1130": {
+      "url": "https://mijnturien.nl/media/m4pao5kx/arboned_activiteiten-en-tariefoverzicht_2025.pdf",
+      "titel": "ArboNed activiteiten- en tarievenoverzicht 2025 (gehost door tussenpersoon Turien)",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "yna_1130": {
+      "url": "https://www.yournextarbo.nl/wat-kost-een-spoor-2-traject-kosten-duur-en-wat-je-als-werkgever-moet-weten",
+      "titel": "Your Next Arbo: wat kost een spoor 2 traject",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "career_2e_1130": {
+      "url": "https://www.careeradvisor.nl/blog/wat-kost-een-2e-spoortraject",
+      "titel": "CareerAdvisor: wat kost een 2e spoortraject",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "werksame_1130": {
+      "url": "https://www.werksame.nl/tarieven",
+      "titel": "WerkSame: tarieven 2026",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "h2w_1130": {
+      "url": "https://human2work.nl/kosten-spoor2-traject/",
+      "titel": "Human2Work: kosten spoor 2, loopbaanadvies en outplacement",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "hartman_1130": {
+      "url": "https://www.hartman-reintegratie.nl/tarieven/",
+      "titel": "Hartman Re-integratie: tarieven",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "hnv_1130": {
+      "url": "https://hetnieuweverzuim.nl/abonnement-en-dienstenoverzicht/",
+      "titel": "Het Nieuwe Verzuim: dienstenoverzicht en trajectprijzen 2026 via Tramm",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "focus_1130": {
+      "url": "https://www.focusnederland.nl/",
+      "titel": "Focus Nederland: loopbaanconsult op de homepage",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "humangrow_1130": {
+      "url": "https://www.humangrow.nl/loopbaancoaching-voor-medewerkers/",
+      "titel": "Human Grow: loopbaancoaching voor medewerkers",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "tevelde_1130": {
+      "url": "https://teveldecoaching.nl/loopbaanbegeleiding-werkgevers",
+      "titel": "Te Velde Coaching: loopbaanbegeleiding voor werkgevers",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "leeuwarden_1130": {
+      "url": "https://leeuwarden-loopbaancoach.nl/diensten/",
+      "titel": "Loopbaancoach Leeuwarden: diensten en tarieven",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "log_1130": {
+      "url": "https://www.loopbaanonderhoudsgroep.nl/werkgevers/individuele-loopbaanbegeleiding",
+      "titel": "Loopbaanonderhoudsgroep: individuele loopbaanbegeleiding",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "career_out_1130": {
+      "url": "https://www.careeradvisor.nl/blog/wat-kost-een-outplacementtraject",
+      "titel": "CareerAdvisor: wat kost een outplacementtraject",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "care4_1130": {
+      "url": "https://care4careers.nl/kenniscentrum/outplacement/wat-kost-een-outplacementtraject",
+      "titel": "Care4Careers: wat kost een outplacementtraject",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "springest_1130": {
+      "url": "https://www.springest.nl/randstad-risesmart/outplacement-traject",
+      "titel": "Springest: Randstad RiseSmart outplacementtraject",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "mentem_1130": {
+      "url": "https://mentem.nl/works/onze-tarieven/",
+      "titel": "Mentem Works: tarieven bedrijfspsycholoog",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "cdk_1130": {
+      "url": "https://www.cdkcoaching.nl/omschrijving-drie-trajecten-werkgevers",
+      "titel": "CdKCoaching: drie trajecten voor werkgevers",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "werkpsy_1130": {
+      "url": "https://www.werkpsycholoog.nl/over-ons/tarieven/",
+      "titel": "Werkpsycholoog: tarieven 2026",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "belife_1130": {
+      "url": "https://www.belife.nl/psychologie/werkgevers",
+      "titel": "belife: psychologische begeleiding voor werkgevers",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "coraenco_1130": {
+      "url": "https://www.coraenco.nl/nl/voor-werkgevers/",
+      "titel": "CoraenCo: tarieven voor werkgevers",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "wim_1130": {
+      "url": "https://wimarbo-mkb.nl/pakketten/",
+      "titel": "WIM arbo mkb: pakketten en uurtarieven",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "acture_whk_1130": {
+      "url": "https://acture.nl/oplossingen/verzuim/checks-en-scans/whk/",
+      "titel": "Acture: Whk-check",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "wenb_whk_1130": {
+      "url": "https://www.wenb.nl/nieuws/openbaar/2022/no-cure-no-pay-scan-op-fouten-in-premiebeschikking-uwv",
+      "titel": "WENB: no cure no pay scan op de Whk-beschikking (bericht 2022)",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    },
+    "derdespoor_1130": {
+      "url": "http://www.derdespoor.nl/reintegratie-3de-spoor",
+      "titel": "Derde Spoor: re-integratie derde spoor",
+      "geraadpleegd": "2026-11-30",
+      "http": "200",
+      "inhoud_gecontroleerd": true
+    }
+  }
+}

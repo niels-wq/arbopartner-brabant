@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import FaqList from "../components/FaqList.astro";
-import marktJson from "../data/vergelijking/markt-2026-11-28.json";
+import marktJson from "../data/vergelijking/markt-2026-11-30.json";
 import { places } from "../data/places";
 import { site } from "../data/site";
 import { euro } from "../lib/format";
@@ -32,16 +32,17 @@ const disclaimer = disclaimerTekst();
 ---
 
 <Base
-  title="Arbodienst, casemanagement en verzuimsysteem vergelijken"
-  description="Openbare tarieven van arbodienst, casemanagement en verzuimsystemen, voor Brabantse werkgevers met 35 tot 500 medewerkers. Indicatief, peildatum 28 november 2026."
+  title="Arbodienst, casemanagement, verzuimsysteem en interventies vergelijken"
+  description="Openbare tarieven van arbodienst, casemanagement, verzuimsystemen en interventies, voor Brabantse werkgevers met 35 tot 500 medewerkers. Indicatief, peildatum 30 november 2026."
   jsonLd={[crumbsLd(crumbs), faqLd(faqs)]}
 >
   <Breadcrumbs crumbs={crumbs} />
   <div class="vgl-pagina mx-auto max-w-6xl px-4 pt-6">
-    <h1 class="font-serif text-4xl text-green-950 md:text-5xl">Arbodienst, casemanagement en verzuimsysteem vergelijken</h1>
+    <h1 class="font-serif text-4xl text-green-950 md:text-5xl">Arbodienst, casemanagement, verzuimsysteem en interventies vergelijken</h1>
     <p class="mt-4 max-w-3xl text-lg">
-      Voor werkgevers in Noord-Brabant met 35 tot 500 medewerkers. U zet het aantal medewerkers, het verzuimpercentage en het type dienst erbij.
-      Ons basistarief voor casemanagement is {basis} per uur exclusief btw. De <a class="underline" href="/tarieven">tarievenpagina</a> zet de blokken naast elkaar.
+      Voor werkgevers in Noord-Brabant met 35 tot 500 medewerkers. U kiest een dienst of een interventie, en zet het aantal medewerkers en het verzuimpercentage erbij.
+      Ons basistarief voor casemanagement is {basis} per uur exclusief btw. Arbeidsdeskundig onderzoek en tweede spoor hebben een vanaf-tarief op de <a class="underline" href="/tools/interventie-check">interventiechecker</a>.
+      De <a class="underline" href="/tarieven">tarievenpagina</a> zet de uurblokken naast elkaar.
       Uw percentage naast de CBS-cijfers staat bij <a class="underline" href="/tools/verzuim-vergelijken">verzuim vergelijken</a>.
     </p>
 
@@ -50,10 +51,25 @@ const disclaimer = disclaimerTekst();
         <legend class="px-1 font-serif text-2xl text-green-950">Uw situatie</legend>
         <div class="mt-4 grid gap-4 sm:grid-cols-2">
           <fieldset>
-            <legend class="font-semibold">Type dienst</legend>
-            <label class="mt-2 flex gap-2"><input type="radio" name="dienst" value="arbodienstverlening" /> Losse arbodienstverlening</label>
-            <label class="mt-2 flex gap-2"><input type="radio" name="dienst" value="casemanagement" checked /> Casemanagement</label>
-            <label class="mt-2 flex gap-2"><input type="radio" name="dienst" value="verzuimsysteem" /> Verzuimsysteem</label>
+            <legend class="font-semibold">Wat vergelijkt u</legend>
+            <p class="mt-2 font-semibold">Diensten</p>
+            <div class="mt-2 grid gap-2">
+              <label class="flex gap-2"><input type="radio" name="dienst" value="arbodienstverlening" /> Losse arbodienstverlening</label>
+              <label class="flex gap-2"><input type="radio" name="dienst" value="casemanagement" checked /> Casemanagement</label>
+              <label class="flex gap-2"><input type="radio" name="dienst" value="verzuimsysteem" /> Verzuimsysteem</label>
+            </div>
+            <p class="mt-4 font-semibold">Interventies</p>
+            <div class="mt-2 grid gap-2 sm:grid-cols-2">
+              <label class="flex gap-2"><input type="radio" name="dienst" value="arbeidsdeskundig-onderzoek" /> Arbeidsdeskundig onderzoek</label>
+              <label class="flex gap-2"><input type="radio" name="dienst" value="tweede-spoor" /> Tweede spoor</label>
+              <label class="flex gap-2"><input type="radio" name="dienst" value="derde-spoor" /> Derde spoor</label>
+              <label class="flex gap-2"><input type="radio" name="dienst" value="coaching" /> Coaching</label>
+              <label class="flex gap-2"><input type="radio" name="dienst" value="loopbaancoaching" /> Loopbaancoaching</label>
+              <label class="flex gap-2"><input type="radio" name="dienst" value="psychologische-begeleiding" /> Psychologische begeleiding</label>
+              <label class="flex gap-2"><input type="radio" name="dienst" value="outplacement" /> Outplacement</label>
+              <label class="flex gap-2"><input type="radio" name="dienst" value="verzuimconsultancy" /> Verzuimconsultancy</label>
+              <label class="flex gap-2"><input type="radio" name="dienst" value="whk-onderzoek" /> WHK-onderzoek</label>
+            </div>
           </fieldset>
           <div class="space-y-4">
             <label class="block font-semibold">Aantal medewerkers
@@ -76,7 +92,7 @@ const disclaimer = disclaimerTekst();
               </select>
             </label>
           </div>
-          <label class="block font-semibold">Niveau
+          <label class="block font-semibold" data-niet="interventie">Niveau
             <select class="ap-field" name="niveau">
               <option value="Medior" selected>Medior</option>
               <option value="Medior+">Medior+</option>
@@ -167,6 +183,7 @@ const disclaimer = disclaimerTekst();
   <script>
     import {
       dienstTitel,
+      isInterventie,
       leesInvoer,
       offerteSamenvatting,
       renderResultaat,
@@ -188,7 +205,11 @@ const disclaimer = disclaimerTekst();
         if (pakket) pakket.value = dienstTitel(invoer.dienst);
         document.querySelectorAll<HTMLElement>("[data-alleen]").forEach((veld) => {
           const only = veld.dataset.alleen;
-          veld.hidden = only === "uren" ? invoer.dienst === "verzuimsysteem" : only !== invoer.dienst;
+          const urenWeg = invoer.dienst === "verzuimsysteem" || isInterventie(invoer.dienst);
+          veld.hidden = only === "uren" ? urenWeg : only !== invoer.dienst;
+        });
+        document.querySelectorAll<HTMLElement>("[data-niet]").forEach((veld) => {
+          veld.hidden = veld.dataset.niet === "interventie" && isInterventie(invoer.dienst);
         });
         const medewerkers = form.querySelector<HTMLInputElement>("[name=medewerkers]");
         if (medewerkers) {
