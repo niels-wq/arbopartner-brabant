@@ -20,7 +20,7 @@ const more = [
   { href: "/vergelijken", label: "Vergelijken" },
   { href: "/loonsanctie-risicoscan", label: "Loonsanctie-risicoscan" },
   { href: "/verzuim-tijdlijn", label: "Verzuim-tijdlijn" },
-  { href: "/tools/interventie-check", label: "Interventietarief" },
+  { href: "/ad-advies-generator", label: "AD-advies genereren" },
   { href: "/blog", label: "Kennis" },
   { href: "/team", label: "Team" },
   { href: "/werken-bij", label: "Werken bij" },
@@ -28,7 +28,7 @@ const more = [
 ];
 ---
 
-<div class="sticky top-0 z-40 bg-green-950 text-sand-50">
+<div class="sticky top-0 z-50 bg-green-950 text-sand-50">
   <div class="border-b border-white/15">
     <div class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-2 text-sm sm:flex-row sm:items-center sm:justify-between">
       <p class="m-0">
@@ -72,20 +72,32 @@ const more = [
         <details class="relative">
           <summary class="cursor-pointer list-none">Meer</summary>
           <div class="absolute right-0 z-50 mt-3 w-72 rounded-2xl border border-line bg-sand-50 p-3 text-green-950">
-            <a class="block py-2 font-semibold xl:hidden" href="/ad-advies-generator">Genereer vrijblijvend een AD-advies</a>
+            <a class="ap-menu-check mb-1 xl:hidden" data-cta="meer-interventie" href="/tools/interventie-check">Interventie checken</a>
             {more.map((link) => (
               <a class="block py-2 font-semibold" href={link.href}>{link.label}</a>
             ))}
           </div>
         </details>
-        <a class="hidden whitespace-nowrap text-ochre-200 xl:inline" data-cta="nav-ad-advies" href="/ad-advies-generator">Genereer vrijblijvend een AD-advies</a>
+        <a class="ap-nav-check" data-cta="nav-interventie" href="/tools/interventie-check">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M15.2 15.2 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          Interventie checken
+        </a>
         <Inloggen cta="nav-inloggen" />
         <Button data-cta="nav-advies" href="/adviesgesprek">Adviesgesprek</Button>
       </nav>
       <details class="relative lg:hidden">
         <summary class="cursor-pointer list-none rounded-full border border-sand-100 px-3 py-2 text-sm font-semibold text-sand-50">Menu</summary>
-        <div class="absolute right-0 z-50 mt-2 max-h-[70vh] w-64 overflow-y-auto rounded-2xl border border-line bg-sand-50 p-4 text-green-950">
-          <a class="block py-2 font-semibold" data-cta="menu-ad-advies" href="/ad-advies-generator">Genereer vrijblijvend een AD-advies</a>
+        <div class="absolute -right-4 z-50 mt-2 max-h-[70vh] w-72 overflow-y-auto rounded-2xl border border-line bg-sand-50 p-4 text-green-950">
+          <a class="ap-menu-check" data-cta="menu-interventie" href="/tools/interventie-check">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M15.2 15.2 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            Interventie checken
+          </a>
           <Inloggen class="block" variant="ghost" cta="menu-inloggen" />
           <Button class="block" data-cta="menu-advies" href="/adviesgesprek">Adviesgesprek</Button>
           {links.map((link) => (
@@ -112,3 +124,47 @@ const more = [
     </div>
   </header>
 </div>
+
+<style>
+  .ap-nav-check {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.38rem 0.72rem;
+    border: 1.5px solid #d8a03d;
+    border-radius: 999px;
+    background: rgb(216 160 61 / 18%);
+    color: #f8e7c4;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .ap-nav-check:hover,
+  .ap-nav-check:focus-visible {
+    background: #d8a03d;
+    color: #14261c;
+    text-decoration: none;
+  }
+  .ap-menu-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    background: #d8a03d;
+    color: #14261c;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .ap-menu-check:hover,
+  .ap-menu-check:focus-visible {
+    background: #c4923a;
+    color: #14261c;
+    text-decoration: none;
+  }
+</style>

@@ -23,21 +23,9 @@
     <span class="ap-tools-label">Gratis tools</span>
   </button>
   <nav id="ap-tools-menu" class="ap-tools-menu" hidden aria-label="Gratis tools">
-    <a href="/ad-advies-generator">
+    <a class="ap-tools-lead" href="/tools/interventie-check">
       <span class="ap-tools-icon" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" focusable="false">
-          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 3.5h6.8L19 8.4V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5z"></path>
-          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M13.5 3.8V8.5H19M9 12.5h6M9 16h4"></path>
-        </svg>
-      </span>
-      <span class="ap-tools-copy">
-        <strong>AD-advies genereren</strong>
-        <span>Direct een indicatief arbeidsdeskundig advies, gratis</span>
-      </span>
-    </a>
-    <a href="/tools/interventie-check">
-      <span class="ap-tools-icon" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" focusable="false">
+        <svg width="28" height="28" viewBox="0 0 24 24" focusable="false">
           <circle cx="10.5" cy="10.5" r="5.7" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
           <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M14.8 14.8 20 20"></path>
         </svg>
@@ -57,6 +45,18 @@
       <span class="ap-tools-copy">
         <strong>Aanbieders vergelijken</strong>
         <span>Arbodiensten en verzuimsystemen naast elkaar</span>
+      </span>
+    </a>
+    <a href="/ad-advies-generator">
+      <span class="ap-tools-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 3.5h6.8L19 8.4V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5z"></path>
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M13.5 3.8V8.5H19M9 12.5h6M9 16h4"></path>
+        </svg>
+      </span>
+      <span class="ap-tools-copy">
+        <strong>AD-advies genereren</strong>
+        <span>Direct een indicatief arbeidsdeskundig advies, gratis</span>
       </span>
     </a>
   </nav>
@@ -211,6 +211,21 @@
     background: #f7f6f2;
     color: #14261c;
     text-decoration: none;
+  }
+  .ap-tools-menu a.ap-tools-lead {
+    min-height: 7rem;
+    padding: 1.15rem 1.1rem;
+    border-color: #d8a03d;
+    background: #fffdf8;
+  }
+  .ap-tools-lead .ap-tools-icon {
+    width: 3.25rem;
+    height: 3.25rem;
+    background: #d8a03d;
+    color: #14261c;
+  }
+  .ap-tools-lead .ap-tools-copy strong {
+    font-size: 1.28rem;
   }
   .ap-tools-icon {
     flex: none;

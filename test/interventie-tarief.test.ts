@@ -186,7 +186,10 @@ test("de pagina, het menu, de footer, de tarievenpagina en de disclaimer horen b
   assert.match(lead, /scripts\/forms\.ts/);
   assert.match(lees("src/scripts/forms.ts"), /form-guard/);
   assert.match(script, /name="vraag"/);
+  assert.match(header, /Interventie checken/);
   assert.match(header, /\/tools\/interventie-check/);
+  assert.match(footer, /Interventie checken/);
+  assert.ok(footer.indexOf('href="/tools/interventie-check"') < footer.indexOf('href="/ad-advies-generator"'));
   assert.match(footer, /\/tools\/interventie-check/);
   assert.match(overzicht, /\/tools\/interventie-check/);
   assert.match(tarieven, /InterventieCheck modus="compact"/);

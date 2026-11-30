@@ -178,7 +178,7 @@ describe("AD-adviesgenerator", { concurrency: 1 }, () => {
 });
 
 describe("pagina en verwijzingen", () => {
-  it("zet de generator in de pagina, de navigatie, de hero, de footer en de balk", async () => {
+  it("houdt de generator bereikbaar en zet hero en balk op de checker", async () => {
     const pagina = await readFile("src/pages/ad-advies-generator.astro", "utf8");
     const header = await readFile("src/components/Header.astro", "utf8");
     const footer = await readFile("src/components/Footer.astro", "utf8");
@@ -188,11 +188,20 @@ describe("pagina en verwijzingen", () => {
     assert.match(pagina, /geen medisch advies/);
     assert.match(pagina, /adequaatheid/);
     assert.match(pagina, /Vul geen medische gegevens in/);
+    assert.match(pagina, /Genereer vrijblijvend een AD-advies/);
     assert.equal(pagina.includes("XAI_API_KEY"), false);
     assert.equal(/poortwachter/i.test(pagina), false);
-    for (const bron of [header, footer, home, balk]) {
-      assert.match(bron, /Genereer vrijblijvend een AD-advies/);
-      assert.match(bron, /\/ad-advies-generator/);
-    }
+    assert.match(header, /AD-advies genereren/);
+    assert.match(header, /\/ad-advies-generator/);
+    assert.match(header, /Interventie checken/);
+    assert.match(header, /href="\/tools\/interventie-check"/);
+    assert.match(footer, /Genereer vrijblijvend een AD-advies/);
+    assert.ok(footer.indexOf('href="/tools/interventie-check"') < footer.indexOf('href="/ad-advies-generator"'));
+    assert.match(home, /Check uw interventietarief/);
+    assert.match(home, /href="\/tools\/interventie-check"/);
+    assert.equal(home.includes("Genereer vrijblijvend een AD-advies"), false);
+    assert.match(balk, /Interventie checken/);
+    assert.match(balk, /href="\/tools\/interventie-check"/);
+    assert.equal(balk.includes("/ad-advies-generator"), false);
   });
 });
