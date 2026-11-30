@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Engagement from "../components/Engagement.astro";
+import ToolsTab from "../components/ToolsTab.astro";
 import FaqList from "../components/FaqList.astro";
 import { site, absoluteUrl } from "../data/site";
 import { faqLd, graph, organizationLd, personLd } from "../lib/schema";
@@ -84,6 +85,7 @@ const schema = graph([
     </main>
     <Footer />
     <Engagement />
+    <ToolsTab />
     <script>
       import "../scripts/calendly.ts";
       import "../scripts/motion.ts";
