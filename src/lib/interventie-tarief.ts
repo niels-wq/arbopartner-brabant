@@ -1,5 +1,5 @@
 import { site } from "../data/site.ts";
-import { MARKET, spoor2CombiTekst } from "./calc.ts";
+import { MARKET, adTariefTekst, spoor2CombiTekst } from "./calc.ts";
 import { euro } from "./format.ts";
 
 /**
@@ -191,7 +191,7 @@ function bedragTekst(bedrag: number): string {
 
 export function dienstToelichting(id: DienstId): string {
   if (id === "ad") {
-    return `Het richttarief is ons vanaf-bedrag: ${bedragTekst(MARKET.adPrice)} exclusief btw, de laagste optie (MKB klein). De andere opties staan in de prijsvergelijker. Het onderzoek loopt via Matchvermogen. De casemanager doet dit onderzoek niet. ${spoor2CombiTekst}`;
+    return `${adTariefTekst()} Het richttarief in deze vergelijking is het vanaf-bedrag ${bedragTekst(MARKET.adPrice)}. Toeslagen zitten daar niet in. Het onderzoek loopt via Matchvermogen. De casemanager doet dit onderzoek niet. ${spoor2CombiTekst}`;
   }
   if (id === "spoor2-combi" || id === "spoor2-vol") {
     const langer =

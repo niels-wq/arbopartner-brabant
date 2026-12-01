@@ -9,6 +9,8 @@ import {
   disclaimerTekst,
   jaarTotaal,
   leesInvoer,
+  onderArboDrempel,
+  onderConcurrentDrempel,
   renderResultaat,
   schatbareBanden,
   standaardInvoer,
@@ -57,9 +59,10 @@ test("het basistarief is 112,50 en telt niet mee in de bandbreedte", () => {
   const banden = html.slice(html.indexOf("vgl-banden"), html.indexOf("vgl-ons"));
   assert.match(html, /112,50/);
   assert.equal(banden.includes("112,50"), false);
-  assert.match(banden, /105,00/);
-  assert.match(banden, /153,95/);
+  assert.match(banden, /133,00/);
+  assert.match(banden, /159,90/);
   assert.match(banden, /176,00/);
+  assert.equal(banden.includes("105,00"), false);
   assert.match(html, /58\.500,00/);
   assert.match(html, /Indicatie op basis van de tarieven op deze site/);
   assert.match(html, /U vulde 80 medewerkers in/);
@@ -115,6 +118,8 @@ test("arbodienst toont openbare jaarbedragen en laat onduidelijke periodes met r
   assert.match(html, /Zorg van de Zaak/);
   assert.match(html, /Perspectief/);
   assert.match(html, /153,45/);
+  assert.equal(html.includes("41,00"), false);
+  assert.equal(html.includes("44,03"), false);
   assert.equal(html.includes("12.276,00"), false);
   assert.equal(html.includes("24,50"), false);
   assert.equal(html.includes("89.180,00"), false);
@@ -140,16 +145,16 @@ test("verzuimsysteem toont ons tarief van 10 euro naast de andere systemen", () 
   assert.match(ons, /1\.000,00/);
   assert.equal(ons.includes("prijs niet openbaar"), false);
   assert.ok(html.indexOf("vgl-ons") < html.indexOf("vgl-markt"));
-  assert.match(html, /betalen naar gebruik/);
+  assert.equal(html.includes("Anneke"), false);
+  assert.equal(html.includes("Tiemdo"), false);
+  assert.equal(html.includes("Nostradamus"), false);
   assert.doesNotMatch(html, /pay as you go/i);
   assert.match(html, /VerzuimSignaal/);
   assert.match(html, /Xpert Suite/);
   const jaar = renderResultaat(markt, invoer({ dienst: "verzuimsysteem", contract: "jaar" }));
   const maand = renderResultaat(markt, invoer({ dienst: "verzuimsysteem", contract: "maand" }));
-  assert.match(jaar, /jaarabonnement/);
-  assert.equal(jaar.includes("maandcontract"), false);
-  assert.match(maand, /maandcontract/);
-  assert.equal(maand.includes("jaarabonnement"), false);
+  assert.equal(jaar.includes("jaarabonnement"), false);
+  assert.equal(maand.includes("maandcontract"), false);
 });
 
 function marktDeel(html: string): string {
@@ -160,7 +165,8 @@ function marktDeel(html: string): string {
 test("filters houden prijs niet openbaar en SBCA uit elkaar", () => {
   const openbaar = renderResultaat(markt, invoer({ alleenOpenbaar: true }));
   assert.equal(marktDeel(openbaar).includes("HumanCapitalCare"), false);
-  assert.match(marktDeel(openbaar), /Callo/);
+  assert.equal(marktDeel(openbaar).includes("Callo"), false);
+  assert.match(marktDeel(openbaar), /ArboNed/);
   const sbca = renderResultaat(markt, invoer({ alleenSbca: true }));
   assert.match(marktDeel(sbca), /ArboNed/);
   assert.equal(marktDeel(sbca).includes("Callo"), false);
@@ -300,10 +306,17 @@ test("eigen interventietarieven komen alleen van deze site", () => {
   const onsOnderzoek = deel(onderzoek, "vgl-ons", "vgl-markt");
   assert.match(onsOnderzoek, /1\.095,00/);
   assert.match(onsOnderzoek, /1\.195,00/);
-  assert.match(onsOnderzoek, /1\.191,40/);
-  assert.match(onsOnderzoek, /1\.099,40/);
+  assert.match(onsOnderzoek, /tot 8% korting/);
+  assert.match(onsOnderzoek, /225,00/);
+  assert.match(onsOnderzoek, /195,00/);
   assert.match(onsOnderzoek, /afhankelijk van de trajectprijs/);
-  assert.equal(onsOnderzoek.includes("1.295,00"), false);
+  assert.equal(onsOnderzoek.includes("1.191,40"), false);
+  assert.equal(onsOnderzoek.includes("1.099,40"), false);
+  assert.match(onsOnderzoek, /Overige arbeidsdeskundige diensten/);
+  assert.match(onsOnderzoek, /Loonwaarde- of preventief onderzoek/);
+  const voorOverig = onsOnderzoek.split("Overige arbeidsdeskundige diensten")[0] || "";
+  assert.equal(voorOverig.includes("1.295,00"), false);
+  assert.equal(/stichting/i.test(onsOnderzoek), false);
   assert.match(onsOnderzoek, /\/vergelijken#uw-bedrag/);
   assert.match(onsOnderzoek, /Aanbevolen/);
   assert.match(onsOnderzoek, /Wat wij meer doen/);
@@ -311,7 +324,7 @@ test("eigen interventietarieven komen alleen van deze site", () => {
   assert.match(onsOnderzoek, /Plan een gesprek/);
   assert.match(onderzoek, /Hier moet u echt op letten/);
   assert.ok(onderzoek.indexOf("vgl-ons") < onderzoek.indexOf("vgl-markt"));
-  assert.match(onsOnderzoek, /8% pilotkorting/);
+  assert.equal(onsOnderzoek.includes("8% pilotkorting"), false);
   assert.equal(deel(onderzoek, "vgl-banden", "vgl-ons").includes("1.095,00"), false);
   assert.match(deel(onderzoek, "vgl-markt", ""), /1\.499,00/);
   assert.match(onderzoek, /https:\/\/www\.flexbedrijfsarts\.nl\/diensten\/arbeidsdeskundig-onderzoek/);
@@ -351,6 +364,7 @@ test("een percentage blijft een percentage en elke interventieprijs heeft een br
     assert.ok(iv);
     for (const inzet of iv.aanbieders) {
       for (const regel of inzet.prijzen) {
+        if (onderConcurrentDrempel(regel) || onderArboDrempel(regel, dienst)) continue;
         assert.ok(html.includes(markt.bronnen[regel.bron].url), `${dienst} ${regel.label}`);
       }
     }
@@ -376,22 +390,22 @@ test("een ontbrekende prijs wordt een gelabelde bandbreedte, of blijft niet open
   const casemanagement = markt.interventies.find((item) => item.id === "casemanagement");
   assert.ok(casemanagement);
   assert.equal(schatbareBanden(casemanagement).length, 1);
-  assert.equal(schatbareBanden(casemanagement)[0]?.laag, 105);
+  assert.equal(schatbareBanden(casemanagement)[0]?.laag, 133);
   assert.equal(schatbareBanden(casemanagement)[0]?.hoog, 176);
-  assert.equal(schatbareBanden(casemanagement)[0]?.midden, 153.95);
+  assert.equal(schatbareBanden(casemanagement)[0]?.midden, 159.9);
 
   const html = renderResultaat(markt, invoer({ dienst: "casemanagement" }));
   const hcc = kaartVan(html, "HumanCapitalCare");
   assert.match(hcc, /vgl-badge-geschat/);
   assert.match(hcc, /Geschat/);
-  assert.match(hcc, /105,00/);
+  assert.match(hcc, /133,00/);
   assert.match(hcc, /176,00/);
-  assert.match(hcc, /153,95/);
+  assert.match(hcc, /159,90/);
+  assert.equal(hcc.includes("105,00"), false);
   assert.match(hcc, /30 november 2026/);
   assert.doesNotMatch(hcc, /font-serif text-3xl/);
-  const callo = kaartVan(html, "Callo");
-  assert.match(callo, /font-serif text-3xl/);
-  assert.equal(callo.includes("vgl-badge-geschat"), false);
+  assert.equal(html.includes("Callo"), false);
+  assert.equal(html.includes("callo.nl"), false);
 
   const systeem = markt.interventies.find((item) => item.id === "verzuimsysteem");
   assert.ok(systeem);
@@ -405,9 +419,12 @@ test("een ontbrekende prijs wordt een gelabelde bandbreedte, of blijft niet open
   const ons = deel(onderzoek, "vgl-ons", "vgl-markt");
   assert.match(ons, /1\.095,00/);
   assert.equal(ons.includes("Geschat"), false);
-  const coaching = deel(renderResultaat(markt, invoer({ dienst: "coaching" })), "vgl-ons", "vgl-markt");
+  const coachingHtml = renderResultaat(markt, invoer({ dienst: "coaching" }));
+  const coaching = deel(coachingHtml, "vgl-ons", "vgl-markt");
   assert.match(coaching, /op aanvraag/);
   assert.equal(coaching.includes("Geschat"), false);
+  assert.equal(coachingHtml.includes("WerkSame"), false);
+  assert.equal(coachingHtml.includes("95,00"), false);
   assert.match(onderzoek, /1\.499,00/);
   assert.match(html, /Hoe een schatting|label Geschat is niet de prijs/);
 });

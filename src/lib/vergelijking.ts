@@ -1,5 +1,5 @@
 import { site } from "../data/site.ts";
-import { MARKET, adOpties, spoor2CombiTekst } from "./calc.ts";
+import { MARKET, adOpties, adOverigeDiensten, adTariefTekst, adToeslagen, spoor2CombiTekst } from "./calc.ts";
 import { euro } from "./format.ts";
 import { spoor2BandTot } from "./interventie-tarief.ts";
 import { levels, type LevelId } from "./rates.ts";
@@ -233,7 +233,7 @@ export function vergelijkFaqs(): { q: string; a: string }[] {
     },
     {
       q: "Wat is het tarief van Arbopartner Brabant?",
-      a: `Het basistarief voor casemanagement is ${basis} per uur exclusief btw, voor een medior bij tien uur per week. Arbeidsdeskundig onderzoek staat vanaf ${euro(MARKET.adPrice)} per onderzoek, exclusief btw. Dat is de laagste optie, MKB klein. De andere opties staan in de prijsvergelijker. Tweede spoor staat vanaf ${euro(MARKET.spoor2Price)} per traject. ${spoor2CombiTekst} Voor de andere interventies publiceert deze site geen eigen tarief. Daar staat op aanvraag.`,
+      a: `Het basistarief voor casemanagement is ${basis} per uur exclusief btw, voor een medior bij tien uur per week. ${adTariefTekst()} Tweede spoor staat vanaf ${euro(MARKET.spoor2Price)} per traject. ${spoor2CombiTekst} Voor de andere interventies publiceert deze site geen eigen tarief. Daar staat op aanvraag.`,
     },
     {
       q: "Wat betekent op aanvraag?",
@@ -349,6 +349,8 @@ export const MIN_SCHATTING = 3;
 
 /** Alleen de weergave. De brondata blijven volledig. Eenheid: per medewerker per jaar. */
 export const ARBO_MINIMUM_PER_JAAR = 115;
+/** Geen concurrentprijs onder dit bedrag, ongeacht de eenheid. Percentages vallen erbuiten. */
+export const CONCURRENT_MINIMUM = 112;
 
 /** Door Niels bevestigd. Geen andere bedragen bij dit aanbod. */
 export const ONS_VERZUIMSYSTEEM_PER_JAAR = 10;
@@ -358,6 +360,15 @@ export const INTERVENTIE_VOORDEEL_TOT = 1000;
 
 export function onderArboDrempel(prijs: Prijs, dienst: DienstId): boolean {
   return dienst === "arbodienstverlening" && eenheidSoort(prijs.eenheid) === "jaar-mw" && prijs.bedrag < ARBO_MINIMUM_PER_JAAR;
+}
+
+export function onderConcurrentDrempel(prijs: Prijs): boolean {
+  if (isProcent(prijs.eenheid)) return false;
+  return prijs.bedrag < CONCURRENT_MINIMUM;
+}
+
+function prijsOnderDrempel(prijs: Prijs, dienst: DienstId): boolean {
+  return onderConcurrentDrempel(prijs) || onderArboDrempel(prijs, dienst);
 }
 
 export function schatbareBanden(iv: Interventie): Band[] {
@@ -379,15 +390,20 @@ function mediaanVan(waarden: number[]): number | null {
   return Math.round(raw * 100) / 100;
 }
 
+function bandPuntWeg(iv: Interventie, band: Band, waarde: number): boolean {
+  if (isProcent(band.eenheid)) return false;
+  if (waarde < CONCURRENT_MINIMUM) return true;
+  return iv.id === "arbodienstverlening" && eenheidSoort(band.eenheid) === "jaar-mw" && waarde < ARBO_MINIMUM_PER_JAAR;
+}
+
 function weergaveBanden(iv: Interventie): Band[] {
-  if (iv.id !== "arbodienstverlening") return iv.banden;
   const uit: Band[] = [];
   for (const band of iv.banden) {
-    if (eenheidSoort(band.eenheid) !== "jaar-mw") {
+    if (isProcent(band.eenheid) || !band.basis.some((punt) => bandPuntWeg(iv, band, punt.waarde))) {
       uit.push(band);
       continue;
     }
-    const basis = band.basis.filter((punt) => punt.waarde >= ARBO_MINIMUM_PER_JAAR);
+    const basis = band.basis.filter((punt) => !bandPuntWeg(iv, band, punt.waarde));
     if (!basis.length) continue;
     const waarden = basis.map((punt) => punt.waarde);
     uit.push({
@@ -404,7 +420,7 @@ function weergaveBanden(iv: Interventie): Band[] {
 
 function toonAanbieder(inzet: AanbiederInzet, dienst: DienstId): boolean {
   if (!inzet.prijzen.length) return true;
-  return inzet.prijzen.some((prijs) => !onderArboDrempel(prijs, dienst));
+  return inzet.prijzen.some((prijs) => !prijsOnderDrempel(prijs, dienst));
 }
 
 function meerwaarde(dienst: DienstId): string[] {
@@ -561,7 +577,7 @@ function letOpPunten(dienst: DienstId): { intro: string; punten: LetOpPunt[] } {
   }
   const bijPrijs =
     dienst === "arbeidsdeskundig-onderzoek"
-      ? `Ons tarief is vanaf ${euro(MARKET.adPrice)} per onderzoek, exclusief btw. Dat is de laagste optie, MKB klein. De andere opties staan bij ons tarief.`
+      ? adTariefTekst()
       : dienst === "tweede-spoor"
         ? `Ons tarief is vanaf ${euro(MARKET.spoor2Price)} per traject, exclusief btw. De band voor een modulair traject loopt tot ${euro(spoor2BandTot)}.`
         : "Voor deze interventie publiceert deze site geen eigen tarief. Het bedrag staat in de offerte.";
@@ -654,7 +670,6 @@ export function renderResultaat(data: MarktData, invoer: VergelijkInvoer): strin
       ${verzuimHtml(invoer)}
       ${medewerkersZin(invoer)}
       ${schattingUitleg()}
-      ${iv.id === "arbodienstverlening" ? `<p class="mt-2 max-w-3xl text-sm">Abonnementen onder ${esc(euro(ARBO_MINIMUM_PER_JAAR))} per medewerker per jaar tonen we niet. Een uurtarief en een bedrag zonder expliciete periode blijven staan, in de eenheid van de bron.</p>` : ""}
     </section>
     ${letOpHtml(iv.id)}
     ${bandenHtml(iv, data)}
@@ -795,11 +810,25 @@ function interventieKolomHtml(invoer: VergelijkInvoer): string {
 function interventieTariefHtml(invoer: VergelijkInvoer): string {
   if (invoer.dienst === "arbeidsdeskundig-onderzoek") {
     const opties = adOpties
-      .map((optie) => `<li>${esc(optie.label)}: ${esc(euro(optie.bedrag))}${optie.noot ? `, ${esc(optie.noot)}` : ""}</li>`)
+      .map((optie) => {
+        const prijs = optie.bedrag == null ? "" : esc(euro(optie.bedrag));
+        const noot = optie.noot ? esc(optie.noot) : "";
+        return `<li>${esc(optie.label)}: ${[prijs, noot].filter(Boolean).join(", ")}</li>`;
+      })
+      .join("");
+    const toeslagen = adToeslagen
+      .map((toeslag) => `<li>${esc(toeslag.label)}: +${esc(euro(toeslag.bedrag))}</li>`)
+      .join("");
+    const overig = adOverigeDiensten
+      .map((dienst) => `<li>${esc(dienst.label)}: ${esc(euro(dienst.bedrag))}</li>`)
       .join("");
     return `<p class="vgl-eigen-interventie mt-3 font-serif text-4xl font-semibold text-green-950">Vanaf ${esc(euro(MARKET.adPrice))} per onderzoek, exclusief btw.</p>
       <p class="mt-2">Dat is de laagste optie. Exclusief btw.</p>
       <ul class="mt-2 list-disc space-y-1 pl-5">${opties}</ul>
+      <p class="mt-3 font-semibold">Toeslagen, exclusief btw</p>
+      <ul class="mt-1 list-disc space-y-1 pl-5">${toeslagen}</ul>
+      <p class="mt-3 font-semibold">Overige arbeidsdeskundige diensten</p>
+      <ul class="mt-1 list-disc space-y-1 pl-5">${overig}</ul>
       <p class="mt-2">${esc(spoor2CombiTekst)}</p>
       <p class="mt-2">Bron: <a class="underline" href="/vergelijken#uw-bedrag">prijsvergelijker op deze site</a>. Hetzelfde vanaf-bedrag staat bij <a class="underline" href="/diensten/arbeidsdeskundig-onderzoek">arbeidsdeskundig onderzoek</a>.</p>`;
   }
@@ -831,7 +860,8 @@ function uurBlokHtml(invoer: VergelijkInvoer): string {
 }
 
 function schattingUitleg(): string {
-  return `<p class="vgl-schatting-uitleg mt-3 max-w-3xl text-sm">Een bedrag met het label Geschat is niet de prijs van die aanbieder. Het is de laagste en de hoogste openbare prijs van andere aanbieders voor dezelfde interventie en dezelfde eenheid, peildatum ${esc(PEILDATUM_TEKST)}. De mediaan staat erbij als die er is. Dat doen we alleen bij minstens ${MIN_SCHATTING} openbare prijzen. Bij minder staat er: ${esc(NIET_OPENBAAR)}. Ons eigen tarief schatten we niet.</p>`;
+  return `<p class="vgl-schatting-uitleg mt-3 max-w-3xl text-sm">Een bedrag met het label Geschat is niet de prijs van die aanbieder. Het is de laagste en de hoogste openbare prijs van andere aanbieders voor dezelfde interventie en dezelfde eenheid, peildatum ${esc(PEILDATUM_TEKST)}. De mediaan staat erbij als die er is. Dat doen we alleen bij minstens ${MIN_SCHATTING} openbare prijzen. Bij minder staat er: ${esc(NIET_OPENBAAR)}. Ons eigen tarief schatten we niet.</p>
+    <p class="mt-2 max-w-3xl text-sm">Een concurrentprijs onder ${esc(euro(CONCURRENT_MINIMUM))} tonen we niet. Dat geldt ook voor een uurtarief en een eenmalig bedrag. Die bedragen tellen niet mee in een geschatte bandbreedte of mediaan. Abonnementen onder ${esc(euro(ARBO_MINIMUM_PER_JAAR))} per medewerker per jaar tonen we evenmin.</p>`;
 }
 
 function zonderPrijsHtml(iv: Interventie): string {
@@ -1007,7 +1037,7 @@ function zichtbarePrijzen(inzet: AanbiederInzet, invoer: VergelijkInvoer, dienst
 }
 
 function prijsZichtbaar(prijs: Prijs, invoer: VergelijkInvoer, dienst: DienstId): boolean {
-  if (onderArboDrempel(prijs, dienst)) return false;
+  if (prijsOnderDrempel(prijs, dienst)) return false;
   if (dienst === "arbodienstverlening" && invoer.pakket !== "alles") {
     const soort = eenheidSoort(prijs.eenheid);
     if (invoer.pakket === "abonnement" && soort !== "jaar-mw" && soort !== "maand-mw") return false;

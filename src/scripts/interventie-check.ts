@@ -26,7 +26,7 @@ export function mountInterventieCheck(root: HTMLElement) {
   if (root.dataset.gebonden === "1") return;
   root.dataset.gebonden = "1";
 
-  const dienstVeld = root.querySelector<HTMLSelectElement>("[data-dienst]");
+  const dienstKnoppen = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-dienst-keuze]"));
   const urenBlok = root.querySelector<HTMLElement>("[data-uren]");
   const urenVeld = root.querySelector<HTMLInputElement>("[data-uren-invoer]");
   const bedragVeld = root.querySelector<HTMLInputElement>("[data-bedrag]");
@@ -44,13 +44,25 @@ export function mountInterventieCheck(root: HTMLElement) {
 
   let prioriteit = "";
   let laatsteSamenvatting = "";
+  let dienstId = dienstKnoppen.find((knop) => knop.getAttribute("aria-pressed") === "true")?.dataset.dienstKeuze || dienstKnoppen[0]?.dataset.dienstKeuze || "";
+
+  function markeer(knoppen: HTMLButtonElement[], gekozen: HTMLButtonElement | undefined) {
+    for (const knop of knoppen) {
+      const aan = knop === gekozen;
+      knop.setAttribute("aria-pressed", aan ? "true" : "false");
+      knop.classList.toggle("bg-green-900", aan);
+      knop.classList.toggle("text-sand-50", aan);
+      knop.classList.toggle("text-green-950", !aan);
+    }
+  }
 
   function gekozenDienst() {
-    return dienstOpId(dienstVeld?.value || "");
+    return dienstOpId(dienstId);
   }
 
   function verversDienst() {
     const dienst = gekozenDienst();
+    markeer(dienstKnoppen, dienstKnoppen.find((knop) => knop.dataset.dienstKeuze === dienstId));
     if (urenBlok) urenBlok.hidden = !dienst?.perUur;
     if (toelichting && dienst) toelichting.textContent = dienstToelichting(dienst.id);
   }
@@ -64,7 +76,12 @@ export function mountInterventieCheck(root: HTMLElement) {
     gesprekBlok.querySelector<HTMLInputElement>('input[name="telefoon"]')?.focus();
   }
 
-  dienstVeld?.addEventListener("change", verversDienst);
+  for (const knop of dienstKnoppen) {
+    knop.addEventListener("click", () => {
+      dienstId = knop.dataset.dienstKeuze || "";
+      verversDienst();
+    });
+  }
   verversDienst();
 
   for (const knop of prioriteitKnoppen) {
@@ -82,7 +99,7 @@ export function mountInterventieCheck(root: HTMLElement) {
 
   root.querySelector("[data-bereken]")?.addEventListener("click", () => {
     const resultaat = vergelijk({
-      dienst: dienstVeld?.value || "",
+      dienst: dienstId,
       prioriteit,
       bedrag: bedragVeld?.value === "" ? Number.NaN : Number(bedragVeld?.value),
       uren: urenVeld?.value === "" ? Number.NaN : Number(urenVeld?.value),
@@ -105,7 +122,7 @@ export function mountInterventieCheck(root: HTMLElement) {
     if (context) context.textContent = regel.context;
     if (uitkomst) {
       uitkomst.hidden = false;
-      uitkomst.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      uitkomst.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   });
 
@@ -135,7 +152,7 @@ export function mountInterventieCheck(root: HTMLElement) {
     if (bulkTekst) bulkTekst.textContent = regel.tekst;
     if (bulkUit) {
       bulkUit.hidden = false;
-      bulkUit.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      bulkUit.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   });
 

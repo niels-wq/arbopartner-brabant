@@ -6,7 +6,7 @@ import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Button from "../components/Button.astro";
 import CtaBand from "../components/CtaBand.astro";
 import FaqList from "../components/FaqList.astro";
-import { CBS, CBS_WAGE, MARKET, compareEmployment, costPerNeededHour, costPerProductiveHour, defaultCompareInput } from "../lib/calc";
+import { CBS, CBS_WAGE, MARKET, adOpties, adOverigeDiensten, adToeslagen, compareEmployment, costPerNeededHour, costPerProductiveHour, defaultCompareInput, spoor2CombiTekst } from "../lib/calc";
 import { site } from "../data/site";
 import { euro, pct } from "../lib/format";
 import { levels, type Block } from "../lib/rates";
@@ -54,9 +54,15 @@ const faq = [
         Een casemanager in dienst kost {euro(perNeededHour)} per uur dat u werkelijk nodig heeft.
         Bij Arbopartner betaalt u {euro(mediorTien)}, alleen voor de uren die u afneemt.
       </p>
+      <nav class="ap-snel" aria-label="Op deze pagina">
+        <a href="#vergelijking">Kosten intern vs. extern berekenen</a>
+        <a href="#uurtarieven">Uurtarieven</a>
+        <a href="#arbeidsdeskundig">Arbeidsdeskundige tarieven</a>
+        <a href="#interventietarief">Interventies vergelijken</a>
+      </nav>
     </header>
 
-    <section id="vergelijking" class="mt-14 md:mt-16" aria-labelledby="vergelijking-titel">
+    <section id="vergelijking" class="mt-14 scroll-mt-28 md:mt-16" aria-labelledby="vergelijking-titel">
       <h2 id="vergelijking-titel" class="sr-only">Vergelijking van in dienst en Arbopartner</h2>
       <div class="grid gap-6 md:grid-cols-2 md:gap-8">
         <article class="flex flex-col rounded-[2rem] border border-line bg-white p-6 md:p-8">
@@ -110,7 +116,7 @@ const faq = [
       </ul>
     </section>
 
-    <section class="mt-24 md:mt-32" aria-labelledby="uren-titel">
+    <section id="uurtarieven" class="mt-24 scroll-mt-28 md:mt-32" aria-labelledby="uren-titel">
       <h2 id="uren-titel" class="font-serif text-3xl text-green-950 md:text-4xl">Uurtarieven</h2>
       <div class="ap-rates mt-8">
         <table class="w-full text-left">
@@ -181,7 +187,33 @@ const faq = [
       </div>
     </section>
 
-    <section class="mt-24 md:mt-32" id="interventietarief" aria-labelledby="interventietarief-titel">
+    <section class="mt-24 scroll-mt-28 md:mt-32" id="arbeidsdeskundig" aria-labelledby="ad-tarief-titel">
+      <h2 id="ad-tarief-titel" class="max-w-3xl font-serif text-3xl text-green-950 md:text-4xl">Arbeidsdeskundig onderzoek</h2>
+      <p class="mt-5 max-w-2xl text-lg">Vanaf {euro(MARKET.adPrice, true)} per onderzoek, exclusief btw. Dat is de laagste optie.</p>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-lg">
+        {adOpties.map((optie) => (
+          <li>
+            {optie.label}: {optie.bedrag == null ? optie.noot : `${euro(optie.bedrag, true)}${optie.noot ? `, ${optie.noot}` : ""}`}
+          </li>
+        ))}
+      </ul>
+      <h3 class="mt-8 font-serif text-2xl text-green-950">Toeslagen</h3>
+      <ul class="mt-3 list-disc space-y-2 pl-5">
+        {adToeslagen.map((toeslag) => (
+          <li>{toeslag.label}: +{euro(toeslag.bedrag, true)}</li>
+        ))}
+      </ul>
+      <h3 class="mt-8 font-serif text-2xl text-green-950">Overige arbeidsdeskundige diensten</h3>
+      <p class="mt-3 max-w-2xl">Exclusief btw. Dit is geen offerte en geen aparte dienstpagina.</p>
+      <ul class="mt-3 list-disc space-y-2 pl-5">
+        {adOverigeDiensten.map((dienst) => (
+          <li>{dienst.label}: {euro(dienst.bedrag, true)}</li>
+        ))}
+      </ul>
+      <p class="mt-4 max-w-2xl">{spoor2CombiTekst}</p>
+    </section>
+
+    <section class="mt-24 scroll-mt-28 md:mt-32" id="interventietarief" aria-labelledby="interventietarief-titel">
       <h2 id="interventietarief-titel" class="max-w-3xl font-serif text-3xl text-green-950 md:text-4xl">Vergelijk interventieprijzen</h2>
       <p class="mt-5 max-w-2xl text-lg">
         Arbeidsdeskundig onderzoek loopt via Matchvermogen. Tweede spoor loopt via Best Match. Vul het bedrag in dat u nu betaalt of aangeboden krijgt.

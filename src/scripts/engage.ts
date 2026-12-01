@@ -1,3 +1,4 @@
+import { adTariefTekst, spoor2CombiTekst } from "../lib/calc";
 import { calendlyKennismaking } from "../data/calendly";
 import { site } from "../data/site";
 import { checklistText } from "../lib/checklist";
@@ -68,7 +69,7 @@ if (root && !root.dataset.ready) {
     },
     {
       test: /korting|spoor 2|tweede spoor|arbeidsdeskundig onderzoek/,
-      text: "Arbeidsdeskundig onderzoek staat vanaf €1.095 exclusief btw. Dat is de laagste optie, MKB klein. De andere opties staan op /vergelijken. Combinatievoordeel tweede spoor: tot 10% op de spoor 2-trajectprijs, ofwel €200 à €400 per traject, kan van de AD-prijs af, afhankelijk van de trajectprijs. Tweede spoor zelf staat vanaf €1.250.",
+      text: `${adTariefTekst()} ${spoor2CombiTekst} Tweede spoor zelf staat vanaf €1.250.`,
     },
     {
       test: /arbodienst|bedrijfsarts|arts/,
@@ -253,6 +254,7 @@ if (root && !root.dataset.ready) {
   });
 
   function openExit() {
+    if (location.pathname === "/vergelijken") return;
     if (!exit || seen()) return;
     markSeen();
     exit.hidden = false;
