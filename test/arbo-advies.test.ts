@@ -227,18 +227,18 @@ test("de pagina staat in het menu, de footer en het toolspaneel, onder de interv
   assert.equal(pagina.includes("%"), false);
 
   assert.match(header, /\/tools\/arbo-advies/);
-  assert.match(header, /class="ap-nav-check"[\s\S]*href="\/tools\/interventie-check"/);
+  assert.match(header, /class="ap-nav-check"[\s\S]*href="\/tools\/prijsvergelijker"/);
   const moreStart = header.indexOf("const more");
   const moreBlock = header.slice(moreStart, header.indexOf("];", moreStart));
-  assert.equal(moreBlock.includes("/tools/interventie-check"), false);
+  assert.equal(moreBlock.includes("/tools/prijsvergelijker"), false);
   assert.match(moreBlock, /\/tools\/arbo-advies/);
 
   assert.match(footer, /href="\/tools\/arbo-advies"/);
-  assert.ok(footer.indexOf('href="/tools/interventie-check"') < footer.indexOf('href="/tools/arbo-advies"'));
-  assert.ok(footer.indexOf('href="/tools/interventie-check"') < footer.indexOf('href="/ad-advies-generator"'));
+  assert.ok(footer.indexOf('href="/tools/prijsvergelijker"') < footer.indexOf('href="/tools/arbo-advies"'));
+  assert.ok(footer.indexOf('href="/tools/prijsvergelijker"') < footer.indexOf('href="/ad-advies-generator"'));
 
   const menu = tab.slice(tab.indexOf('id="ap-tools-menu"'));
-  const check = menu.indexOf('href="/tools/interventie-check"');
+  const check = menu.indexOf('href="/tools/prijsvergelijker"');
   const advies = menu.indexOf('href="/ad-advies-generator"');
   const arbo = menu.indexOf('href="/tools/arbo-advies"');
   assert.ok(check !== -1 && check < advies && advies < arbo);
