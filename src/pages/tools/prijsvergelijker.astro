@@ -13,13 +13,13 @@ import { crumbsLd, faqLd } from "../../lib/schema";
 const crumbs = [
   { name: "Home", path: "/" },
   { name: "Tools", path: "/tools" },
-  { name: "Interventietarief", path: "/tools/interventie-check" },
+  { name: "Interventieprijzen", path: "/tools/prijsvergelijker" },
 ];
 
 const faq = [
   {
-    q: "Wat vergelijkt de interventietariefchecker?",
-    a: "Het bedrag dat u nu betaalt of aangeboden krijgt, naast een richttarief. Voor arbeidsdeskundig onderzoek en tweede spoor is dat ons vanaf-tarief. Voor coaching, psychologische begeleiding, loopbaancoaching, outplacement en verzuimconsultancy is dat een gangbaar tarief in de markt. De uitkomst is een indicatie, geen offerte.",
+    q: "Wat vergelijkt de prijsvergelijker?",
+    a: "Het bedrag dat u nu betaalt of aangeboden krijgt, naast een richttarief. Voor arbeidsdeskundig onderzoek en tweede spoor is dat ons vanaf-tarief. Voor coaching, psychologische begeleiding, loopbaancoaching, outplacement en verzuimconsultancy is dat een gangbaar tarief in de markt. De uitkomst is een indicatie, geen offerte. Openbare tarieven van aanbieders staan apart op de pagina Vergelijken.",
   },
   {
     q: "Voor wie is deze vergelijking?",
@@ -38,27 +38,28 @@ const faq = [
     a: "De staffel is indicatief: vanaf 5 medewerkers circa 10%, vanaf 10 circa 15% en vanaf 20 circa 20% op het individuele tarief. De definitieve korting hangt af van de groep en het type traject. De vink bij één traject rekent apart 10% van het richttarief af, ook indicatief.",
   },
   {
-    q: "Vraagt de checker om mijn gegevens?",
+    q: "Vraagt de prijsvergelijker om mijn gegevens?",
     a: "Nee. De vergelijking blijft op deze pagina. Persoonsgegevens vraagt alleen het formulier als u zelf een vrijblijvend gesprek aanvraagt. Dat formulier heeft een vink voor toestemming en een link naar de privacyverklaring.",
   },
 ];
 ---
 
 <Base
-  title="Interventietarief checker"
-  description="Vergelijk uw tarief voor onderzoek, tweede spoor of coaching met het richttarief. Voor werkgevers in Brabant met 35 tot 500 medewerkers. Indicatie, geen offerte."
+  title="Vergelijk interventieprijzen"
+  description="Vergelijk het bedrag dat u nu betaalt voor onderzoek, tweede spoor of coaching met het richttarief. Voor werkgevers in Brabant met 35 tot 500 medewerkers. Indicatie, geen offerte."
   jsonLd={[crumbsLd(crumbs), faqLd(faq)]}
 >
   <Breadcrumbs crumbs={crumbs} />
   <article class="mx-auto max-w-3xl px-4 pb-8 pt-10 md:pt-14">
     <header>
-      <h1 class="font-serif text-4xl text-green-950 md:text-5xl">Betaalt u te veel voor een interventie?</h1>
+      <h1 class="font-serif text-4xl text-green-950 md:text-5xl">Vergelijk interventieprijzen</h1>
       <p class="mt-5 text-lg">
         Voor werkgevers in Noord-Brabant met 35 tot 500 medewerkers. Vul het type traject in en het bedrag dat u nu betaalt of aangeboden krijgt. U ziet hoe dat zich verhoudt tot het richttarief.
       </p>
       <p class="mt-4">
         Arbeidsdeskundig onderzoek loopt via Matchvermogen.
         Tweede spoor loopt via Best Match.
+        Openbare tarieven van aanbieders staan op <a class="underline" href="/vergelijken">Vergelijken</a>.
       </p>
       <p class="mt-4 text-sm">
         <a class="underline" href="/diensten/arbeidsdeskundig-onderzoek">Arbeidsdeskundig onderzoek</a>
@@ -77,7 +78,7 @@ const faq = [
     title="Het richttarief naast uw offerte leggen"
     text="De vergelijking is een indicatie. In het gesprek kijken we welk traject bij uw dossiers past."
     proof={false}
-    cta="interventie-check-onder"
+    cta="prijsvergelijker-onder"
     risk="Het gesprek van 30 minuten verplicht u tot niets. Dit is geen offerte."
   />
 </Base>

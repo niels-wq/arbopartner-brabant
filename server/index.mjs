@@ -5,7 +5,7 @@ import { handleChatMessage } from "./chat-ai.mjs";
 import { publicError } from "./public-error.mjs";
 import { handleApi } from "./forms.mjs";
 import { applySecurityHeaders } from "./headers.mjs";
-import { wwwRedirectLocation } from "./redirect.mjs";
+import { legacyPath, wwwRedirectLocation } from "./redirect.mjs";
 
 const root = path.resolve(process.cwd(), "dist");
 const port = Number(process.env.PORT || 4327);
@@ -77,6 +77,12 @@ const server = createServer(async (req, res) => {
         location: canonical,
         "cache-control": "public, max-age=86400",
       });
+      res.end();
+      return;
+    }
+    const legacy = legacyPath(url.pathname, url.search);
+    if (legacy) {
+      res.writeHead(301, { location: legacy, "cache-control": "public, max-age=86400" });
       res.end();
       return;
     }

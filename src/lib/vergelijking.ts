@@ -339,6 +339,85 @@ export function jaarTotaal(prijs: Prijs, invoer: VergelijkInvoer, dienst: Dienst
   return null;
 }
 
+const ONBEKEND = "niet vermeld – vraag na";
+
+function meerwaarde(dienst: DienstId): string[] {
+  const offerte = site.responsePromise;
+  switch (dienst) {
+    case "arbeidsdeskundig-onderzoek":
+      return [
+        "Een register-arbeidsdeskundige van Matchvermogen doet het onderzoek.",
+        "De onderzoeker is een andere persoon dan de casemanager die het dossier begeleidt.",
+        "U ziet welk werk iemand nog kan, welke aanpassingen realistisch zijn, en of een functie binnen of buiten het bedrijf in beeld komt.",
+        "De casemanager bereidt het onderzoek voor en vertaalt de conclusie naar het plan.",
+        "Matchvermogen publiceert dat een onderzoek vaak binnen twee weken kan worden afgerond. Of dat voor uw dossier geldt, hoort u bij de offerte.",
+      ];
+    case "tweede-spoor":
+      return [
+        "Best Match voert het traject uit. Arbopartner houdt de regie met HR.",
+        "U heeft één aanspreekpunt en een coach voor het dagelijkse traject.",
+        "De casemanager zet tweede spoor op tafel zodra terugkeer bij u niet waarschijnlijk is.",
+        "De casemanager bewaakt de samenhang met het eerste spoor en de bedrijfsarts.",
+        "De coach werkt met online opdrachten en met gesprekken waar de medewerker dat nodig heeft.",
+      ];
+    case "derde-spoor":
+      return ["Best Match voert ook spoor 3 uit.", "De inhoud van het traject leest u bij Best Match.", offerte];
+    case "coaching":
+      return [
+        "Een geregistreerde coach van Matchvermogen kijkt naar de eigen functie of naar ander werk.",
+        "Coaching gaat naar werk dat iemand kan volhouden, ook vóór een lang dossier.",
+        "Ook signalen vóór verzuim horen daarbij.",
+        "De werkgever is opdrachtgever. Duur en bedrag staan in de offerte.",
+      ];
+    case "loopbaancoaching":
+      return ["Voor loopbaancoaching staat het bedrag in de offerte.", "In het gesprek kijken we welk traject bij uw dossiers past.", offerte];
+    case "psychologische-begeleiding":
+      return [
+        "Voor psychologische begeleiding staat het bedrag in de offerte.",
+        "In het gesprek kijken we welk traject bij uw dossiers past.",
+        offerte,
+      ];
+    case "outplacement":
+      return ["Voor outplacement staat het bedrag in de offerte.", "In het gesprek kijken we welk traject bij uw dossiers past.", offerte];
+    case "verzuimconsultancy":
+      return ["Voor verzuimadvies staat het bedrag in de offerte.", "In het gesprek kijken we welk traject bij uw dossiers past.", offerte];
+    case "whk-onderzoek":
+      return [
+        "WHK-vragen lopen via werkhervattingskas.nl: premie, beschikking en bezwaar.",
+        "Arbopartner Brabant is het aanspreekpunt in Brabant.",
+        "Het bezwaar loopt via Matchvermogen.",
+      ];
+    default:
+      return [offerte];
+  }
+}
+
+function letOpHtml(): string {
+  const punten: [string, string][] = [
+    ["Wat valt binnen het tarief", "Lees per bedrag wat de bron noemt. Staat iets er niet bij, dan is dat niet vermeld. Vraag het na."],
+    ["Uurtarief of vaste prijs", "Een bedrag per uur is een ander soort prijs dan een bedrag per traject. Die twee tellen we niet bij elkaar op."],
+    ["Reiskosten", "Vraag of reistijd en reiskosten in het bedrag zitten. Alleen als de bron dat zelf noemt, staat het bij het bedrag."],
+    ["Rapportage", "Vraag of het rapport in het bedrag zit. Noemt de bron het niet, dan is dat niet vermeld."],
+    [
+      "Arbeidsdeskundige kennis",
+      "Vraag of iemand met arbeidsdeskundige kennis meekijkt naar loonwaarde en het risico op een loonsanctie. UWV beslist over een sanctie.",
+    ],
+    ["Doorlooptijd", "Vraag hoe lang het traject duurt en wat een verlenging kost. Een maximum in de omschrijving is de grens die de bron noemt."],
+    ["Wie het uitvoert", "Vraag wie het werk doet en wie het dossier bewaakt."],
+  ];
+  const items = punten
+    .map(
+      ([titel, tekst]) =>
+        `<li><span aria-hidden="true">✓</span><span><strong>${esc(titel)}.</strong> ${esc(tekst)}</span></li>`,
+    )
+    .join("");
+  return `<section class="vgl-letop" aria-labelledby="vgl-letop-titel">
+    <h2 id="vgl-letop-titel" class="font-serif text-3xl text-green-950">Hier moet u echt op letten</h2>
+    <p class="mt-2 max-w-3xl text-sm">Algemene punten voor u als werkgever. Geen oordeel over één aanbieder. Wat een bron niet noemt, vullen we niet in.</p>
+    <ul class="vgl-meer mt-4">${items}</ul>
+  </section>`;
+}
+
 export function renderResultaat(data: MarktData, invoer: VergelijkInvoer): string {
   const iv = data.interventies.find((item) => item.id === invoer.dienst) ?? data.interventies[0];
   if (!iv) return "";
@@ -349,9 +428,26 @@ export function renderResultaat(data: MarktData, invoer: VergelijkInvoer): strin
     invoer,
     iv.id,
   );
+  const interventie = isInterventie(iv.id);
   const kaarten = lijst.length
-    ? lijst.map((inzet) => kaartHtml(inzet, data, invoer, iv.id)).join("")
+    ? lijst.map((inzet) => kaartHtml(inzet, data, invoer, iv.id, interventie)).join("")
     : `<p>Geen aanbieders met deze filters.</p>`;
+  const ons = interventie
+    ? interventieKolomHtml(invoer)
+    : `<section class="vgl-ons">
+      <h2 class="font-serif text-3xl text-green-950">Ons tarief</h2>
+      ${eigenHtml(invoer)}
+    </section>`;
+  const markt = interventie
+    ? `<section class="vgl-markt">
+      <h2 class="text-lg font-semibold text-ink-soft">Openbare tarieven</h2>
+      <div class="vgl-concurrenten mt-3">${kaarten}</div>
+    </section>`
+    : `<section class="vgl-markt">
+      <h2 class="font-serif text-3xl text-green-950">Openbare tarieven</h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-2">${kaarten}</div>
+    </section>`;
+  const naast = interventie ? `<div class="vgl-naast">${ons}${markt}</div>` : `${ons}${markt}`;
   return `<div class="space-y-8">
     <section>
       <h2 class="font-serif text-3xl text-green-950">${esc(kop.titel)}</h2>
@@ -360,15 +456,9 @@ export function renderResultaat(data: MarktData, invoer: VergelijkInvoer): strin
       ${verzuimHtml(invoer)}
       ${medewerkersZin(invoer)}
     </section>
+    ${interventie ? letOpHtml() : ""}
     ${bandenHtml(iv, data)}
-    <section class="vgl-ons">
-      <h2 class="font-serif text-3xl text-green-950">Ons tarief</h2>
-      ${eigenHtml(invoer)}
-    </section>
-    <section class="vgl-markt">
-      <h2 class="font-serif text-3xl text-green-950">Openbare tarieven</h2>
-      <div class="mt-4 grid gap-4 md:grid-cols-2">${kaarten}</div>
-    </section>
+    ${naast}
   </div>`;
 }
 
@@ -429,7 +519,7 @@ function bandenHtml(iv: Interventie, data: MarktData): string {
 }
 
 function eigenHtml(invoer: VergelijkInvoer): string {
-  if (isInterventie(invoer.dienst)) return interventieEigenHtml(invoer);
+  if (isInterventie(invoer.dienst)) return interventieKolomHtml(invoer);
   const uurBlok = uurBlokHtml(invoer);
   if (invoer.dienst === "verzuimsysteem") {
     return `<article class="mt-4 rounded-[2rem] border border-ochre-500 bg-white p-5">
@@ -454,29 +544,37 @@ function eigenHtml(invoer: VergelijkInvoer): string {
   </article>`;
 }
 
-function interventieEigenHtml(invoer: VergelijkInvoer): string {
+function interventieKolomHtml(invoer: VergelijkInvoer): string {
+  const punten = meerwaarde(invoer.dienst)
+    .map((punt) => `<li><span aria-hidden="true">✓</span><span>${esc(punt)}</span></li>`)
+    .join("");
+  return `<section class="vgl-ons vgl-eigen">
+    <p class="vgl-badge">Aanbevolen</p>
+    <h2 class="mt-3 font-serif text-3xl text-green-950">Arbopartner Brabant</h2>
+    ${interventieTariefHtml(invoer)}
+    <h3 class="mt-4 text-lg font-semibold">Wat wij meer doen</h3>
+    <ul class="vgl-meer mt-2">${punten}</ul>
+    <div class="vgl-cta-rij">
+      <a class="vgl-cta" href="#vgl-offerte" data-cta="vergelijken-interventie">Interventie aanvragen</a>
+      <a class="vgl-cta vgl-cta-licht" href="/adviesgesprek" data-cta="vergelijken-gesprek">Plan een gesprek</a>
+    </div>
+  </section>`;
+}
+
+function interventieTariefHtml(invoer: VergelijkInvoer): string {
   if (invoer.dienst === "arbeidsdeskundig-onderzoek") {
-    return `<article class="mt-4 rounded-[2rem] border border-ochre-500 bg-white p-5">
-      <h3 class="font-serif text-2xl text-green-950">Arbopartner Brabant</h3>
-      <p class="vgl-eigen-interventie mt-3 font-semibold">Vanaf ${esc(euro(MARKET.adPrice))} per onderzoek, exclusief btw.</p>
-      <p class="mt-2">Bron: <a class="underline" href="/tools/interventie-check">interventiechecker op deze site</a>. Hetzelfde vanaf-bedrag staat bij <a class="underline" href="/diensten/arbeidsdeskundig-onderzoek">arbeidsdeskundig onderzoek</a>.</p>
-      <p class="mt-2">De <a class="underline" href="/tarieven">tarievenpagina</a> noemt tot ${site.discount.arbeidsdeskundige}% korting voor klanten. Die korting zit niet in het vanaf-bedrag. De offerte bevestigt het percentage.</p>
-    </article>`;
+    return `<p class="vgl-eigen-interventie mt-3 font-serif text-4xl font-semibold text-green-950">Vanaf ${esc(euro(MARKET.adPrice))} per onderzoek, exclusief btw.</p>
+      <p class="mt-2">Bron: <a class="underline" href="/tools/prijsvergelijker">prijsvergelijker op deze site</a>. Hetzelfde vanaf-bedrag staat bij <a class="underline" href="/diensten/arbeidsdeskundig-onderzoek">arbeidsdeskundig onderzoek</a>.</p>
+      <p class="mt-2">De <a class="underline" href="/tarieven">tarievenpagina</a> noemt tot ${site.discount.arbeidsdeskundige}% korting voor klanten. Die korting zit niet in het vanaf-bedrag. De offerte bevestigt het percentage.</p>`;
   }
   if (invoer.dienst === "tweede-spoor") {
-    return `<article class="mt-4 rounded-[2rem] border border-ochre-500 bg-white p-5">
-      <h3 class="font-serif text-2xl text-green-950">Arbopartner Brabant</h3>
-      <p class="vgl-eigen-interventie mt-3 font-semibold">Vanaf ${esc(euro(MARKET.spoor2Price))} per traject, exclusief btw.</p>
+    return `<p class="vgl-eigen-interventie mt-3 font-serif text-4xl font-semibold text-green-950">Vanaf ${esc(euro(MARKET.spoor2Price))} per traject, exclusief btw.</p>
       <p class="mt-2">De band voor een modulair traject loopt tot ${esc(euro(spoor2BandTot))}. Een langer traject kan daarboven liggen. Voor een volledig traject publiceert deze site geen apart vanaf-bedrag.</p>
-      <p class="mt-2">Bron: <a class="underline" href="/tools/interventie-check">interventiechecker op deze site</a>. Tweede spoor loopt via Best Match. Hetzelfde vanaf-bedrag staat bij <a class="underline" href="/diensten/tweede-spoor">tweede spoor</a>.</p>
-      <p class="mt-2">De <a class="underline" href="/tarieven">tarievenpagina</a> noemt tot ${site.discount.tweedeSpoor}% korting bij Best Match. Die korting zit niet in het vanaf-bedrag. De offerte bevestigt het percentage.</p>
-    </article>`;
+      <p class="mt-2">Bron: <a class="underline" href="/tools/prijsvergelijker">prijsvergelijker op deze site</a>. Tweede spoor loopt via Best Match. Hetzelfde vanaf-bedrag staat bij <a class="underline" href="/diensten/tweede-spoor">tweede spoor</a>.</p>
+      <p class="mt-2">De <a class="underline" href="/tarieven">tarievenpagina</a> noemt tot ${site.discount.tweedeSpoor}% korting bij Best Match. Die korting zit niet in het vanaf-bedrag. De offerte bevestigt het percentage.</p>`;
   }
-  return `<article class="mt-4 rounded-[2rem] border border-ochre-500 bg-white p-5">
-    <h3 class="font-serif text-2xl text-green-950">Arbopartner Brabant</h3>
-    <p class="vgl-aanvraag mt-3 font-semibold">op aanvraag</p>
-    <p class="mt-2">Deze site publiceert geen eigen tarief voor deze interventie. Het bedrag hoort in de offerte.</p>
-  </article>`;
+  return `<p class="vgl-aanvraag mt-3 font-serif text-4xl font-semibold text-green-950">op aanvraag</p>
+    <p class="mt-2">Deze site publiceert geen eigen tarief voor deze interventie. Het bedrag hoort in de offerte.</p>`;
 }
 
 function uurBlokHtml(invoer: VergelijkInvoer): string {
@@ -496,26 +594,37 @@ function uurBlokHtml(invoer: VergelijkInvoer): string {
     <ul class="mt-2 list-disc pl-5 text-sm">${regels}</ul>`;
 }
 
-function kaartHtml(inzet: AanbiederInzet, data: MarktData, invoer: VergelijkInvoer, dienst: DienstId): string {
+function kaartHtml(
+  inzet: AanbiederInzet,
+  data: MarktData,
+  invoer: VergelijkInvoer,
+  dienst: DienstId,
+  rustig = false,
+): string {
   const profiel = data.aanbieders[inzet.id];
   const naam = profiel?.naam || inzet.id;
   const zichtbaar = zichtbarePrijzen(inzet, invoer, dienst);
   let prijzen = "";
   if (!inzet.prijzen.length) {
-    prijzen = `<p class="mt-3 font-semibold">prijs niet openbaar</p>`;
+    prijzen = `<p class="mt-3 font-semibold">prijs niet openbaar</p>${dekkingLeegHtml()}`;
   } else if (!zichtbaar.length) {
-    prijzen = `<p class="mt-3">Geen openbare prijs in deze selectie.</p>`;
+    prijzen = `<p class="mt-3">Geen openbare prijs in deze selectie.</p>${dekkingLeegHtml()}`;
   } else {
-    prijzen = zichtbaar.map((prijs) => prijsHtml(prijs, invoer, dienst, data)).join("");
+    prijzen = zichtbaar.map((prijs) => prijsHtml(prijs, invoer, dienst, data, inzet.prijzen)).join("");
   }
-  return `<article class="rounded-[2rem] border border-line bg-white/80 p-5">
+  const klas = rustig ? "vgl-concurrent rounded-[2rem] border border-line bg-white p-5" : "rounded-[2rem] border border-line bg-white/80 p-5";
+  return `<article class="${klas}">
     <h3 class="font-serif text-2xl text-green-950">${naamHtml(naam, profiel?.website)}</h3>
     ${prijzen}
     ${profiel ? kwaliteitHtml(profiel, data, inzet.id) : ""}
   </article>`;
 }
 
-function prijsHtml(prijs: Prijs, invoer: VergelijkInvoer, dienst: DienstId, data: MarktData): string {
+function dekkingLeegHtml(): string {
+  return `<p class="vgl-dekking mt-3 text-sm">Wat er wel of niet in zit: ${esc(ONBEKEND)}</p>`;
+}
+
+function prijsHtml(prijs: Prijs, invoer: VergelijkInvoer, dienst: DienstId, data: MarktData, broers: Prijs[] = []): string {
   const meta = [prijs.eenheid, prijs.btw, prijs.tariefjaar ? `tariefjaar ${prijs.tariefjaar}` : ""].filter(Boolean).join(", ");
   const totaal = jaarTotaal(prijs, invoer, dienst);
   const vanaf = /vanaf/i.test(prijs.label) ? "Vanaf-tarief. " : "";
@@ -535,7 +644,70 @@ function prijsHtml(prijs: Prijs, invoer: VergelijkInvoer, dienst: DienstId, data
     <p class="text-sm">${esc(meta)}</p>
     ${link ? `<p class="text-sm">Bron: ${link}</p>` : ""}
     <p class="mt-1 text-sm">${esc(jaar)}</p>
+    ${dekkingHtml(prijs, broers)}
   </div>`;
+}
+
+function dekkingHtml(prijs: Prijs, broers: Prijs[]): string {
+  const tekst = `${prijs.label} ${prijs.eenheid}`.toLowerCase();
+  const regels: [string, string][] = [
+    ["Btw", btwZin(prijs)],
+    ["Reiskosten", reisZin(tekst)],
+    ["Rapportage", rapportZin(tekst)],
+    ["Duur", duurZin(prijs)],
+  ];
+  if (/vanaf/.test(tekst)) {
+    regels.push(["Boven dit bedrag", "Dit is een vanaf-bedrag. Een hoger bedrag noemt deze regel niet."]);
+  }
+  const extra = broers.filter((ander) => ander !== prijs && /verlenging/i.test(ander.label));
+  if (extra.length) {
+    const zin = extra
+      .map((ander) => `${ander.label}: ${bedragWeergave(ander.bedrag, ander.eenheid)} ${ander.eenheid}`)
+      .join(". ");
+    regels.push(["Apart geprijsd in dezelfde bron", zin]);
+  }
+  const rijen = regels
+    .map(([titel, zin]) => `<dt>${esc(titel)}</dt><dd>${esc(zin)}</dd>`)
+    .join("");
+  return `<p class="mt-2 text-sm font-semibold">Wat de bron wel en niet noemt</p><dl class="vgl-dekking">${rijen}</dl>`;
+}
+
+function btwZin(prijs: Prijs): string {
+  const btw = prijs.btw.toLowerCase();
+  if (/excl/.test(btw)) return "Zit er niet bij. De bron zegt exclusief btw.";
+  if (/incl/.test(btw)) return "Zit in het bedrag. De bron zegt inclusief btw.";
+  return ONBEKEND;
+}
+
+function reisZin(tekst: string): string {
+  if (/inclusief reistijd en reiskosten|reiskosten inbegrepen/.test(tekst)) {
+    return "Reistijd en reiskosten zitten in dit bedrag. Dat staat zo in de bron.";
+  }
+  if (/exclusief reiskosten|excl\. reiskosten/.test(tekst)) {
+    return "Reiskosten zitten er niet bij. De bron zegt dat.";
+  }
+  return ONBEKEND;
+}
+
+function rapportZin(tekst: string): string {
+  if (/exclusief rapportage/.test(tekst)) return "Rapportage zit er niet bij. De bron zegt exclusief rapportage.";
+  if (/rapportage/.test(tekst)) return "De bron noemt rapportage bij dit bedrag.";
+  return ONBEKEND;
+}
+
+function duurZin(prijs: Prijs): string {
+  const tekst = `${prijs.label} ${prijs.eenheid}`;
+  const max = /maximaal \d+ (?:maanden|weken)/i.exec(tekst);
+  if (max) return `De bron noemt ${max[0]}.`;
+  const aantal = /\d+\s*(?:maanden|weken|sessies)/i.exec(tekst);
+  if (aantal) return `De bron noemt ${aantal[0]}.`;
+  const uur = /ongeveer [\d,]+ uur|\d+(?:,\d+)? uur/i.exec(tekst);
+  if (uur) return `De bron noemt ${uur[0]}.`;
+  if (/per uur/i.test(prijs.eenheid)) return "Dit is een bedrag per uur. Het aantal uur noemt deze regel niet.";
+  if (/per 3 maanden/i.test(prijs.eenheid)) return "De bron noemt een prijs per 3 maanden.";
+  if (/per jaar/i.test(prijs.eenheid)) return "De bron rekent per jaar.";
+  if (/per maand/i.test(prijs.eenheid)) return "De bron rekent per maand.";
+  return ONBEKEND;
 }
 
 function kwaliteitHtml(profiel: Profiel, data: MarktData, id: string): string {

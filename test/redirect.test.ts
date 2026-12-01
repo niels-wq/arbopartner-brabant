@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { bareHost, wwwRedirectLocation } from "../server/redirect.mjs";
+import { bareHost, legacyPath, wwwRedirectLocation } from "../server/redirect.mjs";
 
 test("apex gaat met 301-bestemming naar www, pad en query blijven", () => {
   assert.equal(bareHost("ArboPartnerBrabant.nl:443"), "arbopartnerbrabant.nl");
@@ -22,6 +22,12 @@ test("www, localhost en een railway-host zonder apex blijven staan", () => {
   assert.equal(wwwRedirectLocation("/", "", "www.arbopartnerbrabant.nl", "arbopartnerbrabant.nl"), null);
   assert.equal(wwwRedirectLocation("/tarieven", "", "localhost:4327", undefined), null);
   assert.equal(wwwRedirectLocation("/", "", "example.up.railway.app", undefined), null);
+});
+
+test("de oude interventiecheck wijst met 301-pad naar de prijsvergelijker", () => {
+  assert.equal(legacyPath("/tools/interventie-check", ""), "/tools/prijsvergelijker");
+  assert.equal(legacyPath("/tools/interventie-check/", "?x=1"), "/tools/prijsvergelijker?x=1");
+  assert.equal(legacyPath("/vergelijken", ""), "");
 });
 
 test("een proxy die de apex in x-forwarded-host zet, wijst ook naar www", () => {

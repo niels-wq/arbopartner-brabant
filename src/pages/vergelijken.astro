@@ -41,7 +41,7 @@ const disclaimer = disclaimerTekst();
     <h1 class="font-serif text-4xl text-green-950 md:text-5xl">Arbodienst, casemanagement, verzuimsysteem en interventies vergelijken</h1>
     <p class="mt-4 max-w-3xl text-lg">
       Voor werkgevers in Noord-Brabant met 35 tot 500 medewerkers. U kiest een dienst of een interventie, en zet het aantal medewerkers en het verzuimpercentage erbij.
-      Ons basistarief voor casemanagement is {basis} per uur exclusief btw. Arbeidsdeskundig onderzoek en tweede spoor hebben een vanaf-tarief op de <a class="underline" href="/tools/interventie-check">interventiechecker</a>.
+      Ons basistarief voor casemanagement is {basis} per uur exclusief btw. Arbeidsdeskundig onderzoek en tweede spoor hebben een vanaf-tarief op de <a class="underline" href="/tools/prijsvergelijker">prijsvergelijker</a>. Daar legt u uw eigen bedrag naast het richttarief. Hier staan de openbare tarieven van aanbieders.
       De <a class="underline" href="/tarieven">tarievenpagina</a> zet de uurblokken naast elkaar.
       Uw percentage naast de CBS-cijfers staat bij <a class="underline" href="/tools/verzuim-vergelijken">verzuim vergelijken</a>.
     </p>
@@ -129,7 +129,7 @@ const disclaimer = disclaimerTekst();
 
       <p class="vgl-disclaimer text-sm text-ink-soft">{disclaimer} Ziet u een onjuistheid? Mail <a class="underline" href={`mailto:${site.parent.email}?subject=Onjuistheid%20in%20de%20vergelijking`}>{site.parent.email}</a>.</p>
 
-      <fieldset class="rounded-[2rem] border border-line bg-white/80 p-5">
+      <fieldset id="vgl-offerte" class="scroll-mt-28 rounded-[2rem] border border-line bg-white/80 p-5">
         <legend class="px-1 font-serif text-2xl text-green-950">Vraag een vrijblijvende offerte aan</legend>
         <p class="mt-3 max-w-3xl">Prijs voor uw situatie? Vul dit formulier in. {site.responsePromise} De aanvraag is nog geen contract.</p>
         <div class="mt-4 grid gap-4 sm:grid-cols-2">
@@ -177,6 +177,114 @@ const disclaimer = disclaimerTekst();
       animation: none;
       opacity: 1;
       transform: none;
+    }
+    .vgl-letop {
+      border: 3px solid #d8a03d;
+      background: #fff6e4;
+      border-radius: 1.5rem;
+      padding: 1.25rem 1.25rem 1.4rem;
+    }
+    .vgl-naast {
+      display: grid;
+      gap: 1rem;
+      align-items: start;
+    }
+    .vgl-eigen {
+      order: -1;
+      border: 3px solid #d8a03d;
+      background: #fffaf0;
+      border-radius: 1.5rem;
+      padding: 1.25rem;
+      box-shadow: 0 0 0 6px rgb(216 160 61 / 28%);
+    }
+    .vgl-badge {
+      display: inline-block;
+      margin: 0;
+      background: #d8a03d;
+      color: #14261c;
+      font-size: 0.75rem;
+      font-weight: 750;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      padding: 0.2rem 0.7rem;
+    }
+    .vgl-meer {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .vgl-meer li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .vgl-meer li span[aria-hidden] {
+      color: #145c45;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .vgl-cta-rij {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+    .vgl-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.7rem 1.1rem;
+      border-radius: 999px;
+      background: #d8a03d;
+      color: #14261c;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+    .vgl-cta:focus-visible {
+      outline: 3px solid #14261c;
+      outline-offset: 3px;
+    }
+    .vgl-cta-licht {
+      background: #fff;
+      border: 2px solid #14261c;
+    }
+    .vgl-concurrent {
+      background: #fff;
+      border-color: #e6e4dc;
+      box-shadow: none;
+    }
+    .vgl-concurrenten {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .vgl-dekking {
+      display: grid;
+      grid-template-columns: minmax(7rem, 9rem) 1fr;
+      gap: 0.2rem 0.75rem;
+      margin: 0.35rem 0 0;
+      font-size: 0.875rem;
+    }
+    .vgl-dekking dt {
+      font-weight: 650;
+    }
+    .vgl-dekking dd {
+      margin: 0;
+    }
+    @media (min-width: 1024px) {
+      .vgl-naast {
+        grid-template-columns: minmax(18rem, 0.95fr) minmax(0, 1.35fr);
+      }
+      .vgl-eigen {
+        order: 0;
+      }
+      .vgl-concurrenten {
+        grid-template-columns: 1fr 1fr;
+      }
     }
   </style>
   <script id="vgl-markt" type="application/json" is:inline set:html={JSON.stringify(markt).replaceAll("<", "\\u003c")}></script>

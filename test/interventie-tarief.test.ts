@@ -153,7 +153,7 @@ test("de staffel volgt de rekenlogica: 5, 10 en 20, indicatief", () => {
 });
 
 test("de pagina, het menu, de footer, de tarievenpagina en de disclaimer horen bij elkaar", () => {
-  const pagina = lees("src/pages/tools/interventie-check.astro");
+  const pagina = lees("src/pages/tools/prijsvergelijker.astro");
   const component = lees("src/components/calculators/InterventieCheck.astro");
   const header = lees("src/components/Header.astro");
   const footer = lees("src/components/Footer.astro");
@@ -169,7 +169,8 @@ test("de pagina, het menu, de footer, de tarievenpagina en de disclaimer horen b
   assert.match(component, /\{disclaimer\}/);
   assert.match(pagina, /InterventieCheck modus="volledig"/);
   assert.match(pagina, /faqLd\(faq\)/);
-  assert.match(pagina, /title="Interventietarief checker"/);
+  assert.match(pagina, /title="Vergelijk interventieprijzen"/);
+  assert.match(pagina, /<h1[^>]*>Vergelijk interventieprijzen</);
   assert.match(pagina, /35 tot 500 medewerkers/);
   assert.match(pagina, /Arbeidsdeskundig onderzoek loopt via Matchvermogen/);
   assert.match(pagina, /Tweede spoor loopt via Best Match/);
@@ -186,12 +187,13 @@ test("de pagina, het menu, de footer, de tarievenpagina en de disclaimer horen b
   assert.match(lead, /scripts\/forms\.ts/);
   assert.match(lees("src/scripts/forms.ts"), /form-guard/);
   assert.match(script, /name="vraag"/);
-  assert.match(header, /Interventie checken/);
-  assert.match(header, /\/tools\/interventie-check/);
-  assert.match(footer, /Interventie checken/);
-  assert.ok(footer.indexOf('href="/tools/interventie-check"') < footer.indexOf('href="/ad-advies-generator"'));
-  assert.match(footer, /\/tools\/interventie-check/);
-  assert.match(overzicht, /\/tools\/interventie-check/);
+  assert.match(header, /Interventieprijzen/);
+  assert.match(header, /\/tools\/prijsvergelijker/);
+  assert.match(footer, /Interventieprijzen/);
+  assert.ok(footer.indexOf('href="/tools/prijsvergelijker"') < footer.indexOf('href="/ad-advies-generator"'));
+  assert.match(footer, /\/tools\/prijsvergelijker/);
+  assert.match(overzicht, /\/tools\/prijsvergelijker/);
+  assert.match(lees("server/index.mjs"), /legacyPath/);
   assert.match(tarieven, /InterventieCheck modus="compact"/);
   assert.match(lees("astro.config.mjs"), /sitemap/);
   assert.equal(/poortwachter/i.test(pagina + component + script), false);
