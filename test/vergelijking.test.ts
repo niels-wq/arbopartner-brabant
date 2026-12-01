@@ -91,7 +91,23 @@ test("het verzuimpercentage verandert geen bedrag", () => {
 
 test("arbodienst toont openbare jaarbedragen en laat onduidelijke periodes met rust", () => {
   const html = renderResultaat(markt, invoer({ dienst: "arbodienstverlening", medewerkers: 80 }));
-  assert.match(html, /2\.000,00/);
+  assert.equal(html.includes("2.000,00"), false);
+  assert.equal(html.includes("Flex-abonnement"), false);
+  assert.equal(html.includes("Concept Arbo"), false);
+  assert.equal(html.includes("ArboAnders"), false);
+  assert.match(html, /14\.520,00/);
+  assert.match(html, /171,50/);
+  assert.match(html, /Abonnementen onder/);
+  const arboIv = markt.interventies.find((item) => item.id === "arbodienstverlening");
+  assert.ok(arboIv);
+  const arboBanden = schatbareBanden(arboIv);
+  assert.equal(arboBanden.some((band) => band.id === "laagste_pakket"), false);
+  assert.equal(arboBanden.find((band) => band.id === "middelste_pakket")?.laag, 116.61);
+  assert.equal(arboBanden.find((band) => band.id === "middelste_pakket")?.n, 4);
+  assert.equal(arboBanden.find((band) => band.id === "hoogste_pakket")?.laag, 148);
+  assert.match(html, /Hier moet u echt op letten/);
+  assert.match(html, /No-show/);
+  assert.ok(html.indexOf("vgl-letop") < html.indexOf("vgl-banden"));
   assert.match(html, /prijs niet openbaar/);
   assert.match(html, /HumanCapitalCare/);
   assert.match(html, /ArboNed/);
