@@ -22,6 +22,7 @@ import Feiten from "../components/Feiten.astro";
 import Photo from "../components/Photo.astro";
 import { faqLd, teamPeopleLd } from "../lib/schema";
 import { verzuimsysteem } from "../data/verzuimsysteem";
+import { bedrijfsartsAanvulling } from "../lib/pricing";
 import SpoedBand from "../components/SpoedBand.astro";
 import PraktijkTeasers from "../components/PraktijkTeasers.astro";
 
@@ -32,7 +33,7 @@ const faq = [
   },
   {
     q: "Zijn jullie een arbodienst?",
-    a: "Een arbodienst richt zich op verzuimbegeleiding, de bedrijfsarts en de stappen in de eerste twee ziektejaren. Wij vullen aan met senior casemanagers en gaan verder op de keten tot en met 12 jaar WGA en de Ziektewet. De bedrijfsarts blijft u zelf organiseren.",
+    a: "Een arbodienst richt zich op verzuimbegeleiding, de bedrijfsarts en de stappen in de eerste twee ziektejaren. Wij vullen aan met senior casemanagers en gaan verder op de keten tot en met 12 jaar WGA en de Ziektewet. Wilt u een bedrijfsarts, dan schrijven we een mini-tender uit of regelen we de volledige inzet, op aanvraag.",
   },
   {
     q: "Wat is het verschil met iemand in dienst nemen?",
@@ -127,7 +128,7 @@ const jsonLd = [faqLd(faq), ...teamPeopleLd()];
       <Photo id="gesprek-drie" plain sizes="(min-width: 768px) 20rem, 100vw" />
       <div class="p-6">
       <h2 class="font-serif text-2xl text-green-950">Ik wil verzuim structureel regelen</h2>
-      <p class="mt-2 text-ink-soft">Basis, Premium of Pro. Eén niveau casemanager, een vast aantal uren, een vast gezicht.</p>
+      <p class="mt-2 text-ink-soft">Basis, Premium of Pro. Eén niveau casemanager, een vast aantal uren, een vast gezicht. {bedrijfsartsAanvulling.kaart}</p>
       <span class="mt-4 inline-block font-semibold text-green-800">Bekijk de pakketten</span>
       </div>
     </a>

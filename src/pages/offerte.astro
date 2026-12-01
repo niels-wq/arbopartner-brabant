@@ -57,6 +57,10 @@ const pakketKeuze = Astro.url.searchParams.get("pakket") ?? "";
             <option value="Nog niet zeker" selected={pakketKeuze === "Nog niet zeker"}>Nog niet zeker</option>
           </select>
         </label>
+        <label class="flex items-start gap-2 text-sm font-normal">
+          <input name="bedrijfsarts" type="checkbox" value="op aanvraag" />
+          <span>Bedrijfsarts erbij, op aanvraag. Mini-tender of volledige inzet.</span>
+        </label>
         <label class="block">Niveau
           <select class="ap-field" name="niveau" required>
             <option value="Medior">Medior</option>

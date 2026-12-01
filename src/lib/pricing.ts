@@ -75,6 +75,20 @@ export const packages: {
 export const riskReversal =
   "Vrijblijvend kennismaken: een adviesgesprek van 30 minuten. U hoeft niets af te nemen. De wijzigingstermijn van de uren staat in de offerte.";
 
+/** Aanvulling bij elk pakket. Geen bedrag: de prijs is op aanvraag. */
+export const bedrijfsartsAanvulling = {
+  kop: "Bedrijfsarts nodig?",
+  tender: "Wij schrijven een mini-tender uit en zoeken de best passende bedrijfsarts.",
+  inzet: "Volledige bedrijfsartsinzet geregeld.",
+  prijs: "Op aanvraag",
+  kaart: "Bedrijfsarts erbij: mini-tender of volledige inzet, op aanvraag.",
+};
+
+export const bedrijfsartsFaq = {
+  q: "Kunnen jullie ook een bedrijfsarts regelen?",
+  a: "Ja, als u dat wilt, naast Basis, Premium of Pro. Wij schrijven een mini-tender uit en zoeken de best passende bedrijfsarts, of we regelen de volledige inzet. De prijs is op aanvraag.",
+};
+
 export const centerStage =
   "Premium staat in het midden omdat we dat blok als eerste voorleggen als de omvang nog niet vaststaat. We noemen het niet het meest gekozen pakket. Dat cijfer hebben we niet, omdat Arbopartner Brabant nog geen eigen opdrachten heeft om het op te baseren.";
 

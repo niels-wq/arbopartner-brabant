@@ -1,7 +1,7 @@
 ---
 import { hourlySavingPct, levels, type LevelId } from "../lib/rates";
 import { euro, pct } from "../lib/format";
-import { centerStage, packages, riskReversal, savingLine } from "../lib/pricing";
+import { bedrijfsartsAanvulling, centerStage, packages, riskReversal, savingLine } from "../lib/pricing";
 import { site } from "../data/site";
 import CalendlyButton from "./CalendlyButton.astro";
 import Mark from "./Mark.astro";
@@ -40,6 +40,9 @@ const review = reviewsAboutNiels()[0];
           <ul class="mt-4 list-disc space-y-2 pl-5">
             {pack.outcomes.map((item) => <li>{item}</li>)}
           </ul>
+          <p class="mt-4 text-sm font-semibold text-green-950">
+            <a class="underline decoration-ochre-500" href="#bedrijfsarts">{bedrijfsartsAanvulling.kaart}</a>
+          </p>
           <div class="mt-4 space-y-2 text-sm">
             {levelIds.filter((id) => id !== "medior").map((id) => {
               const rate = levels[id].rates[pack.hours];
@@ -62,6 +65,16 @@ const review = reviewsAboutNiels()[0];
       );
     })}
   </div>
+
+  <aside id="bedrijfsarts" class="mt-8 max-w-3xl rounded-[2rem] border border-line bg-white p-6">
+    <p class="text-sm font-semibold uppercase tracking-[0.14em] text-ochre-800">Aanvulling bij elk pakket</p>
+    <h2 class="mt-2 font-serif text-3xl text-green-950">{bedrijfsartsAanvulling.kop}</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-5">
+      <li>{bedrijfsartsAanvulling.tender}</li>
+      <li>{bedrijfsartsAanvulling.inzet}</li>
+    </ul>
+    <p class="mt-4 font-semibold">Prijs: {bedrijfsartsAanvulling.prijs}.</p>
+  </aside>
 
   <p class="mt-4 max-w-3xl text-sm">{riskReversal}</p>
   <p class="mt-2 max-w-3xl text-sm">Bij elk blok: arbeidsdeskundige via Matchvermogen met {site.discount.arbeidsdeskundige}% korting, tweede spoor via Best Match met {site.discount.tweedeSpoor}% korting. Dat zijn bestaande afspraken, geen extra korting op het uurtarief.</p>
@@ -103,6 +116,10 @@ const review = reviewsAboutNiels()[0];
         <tr class="border-b border-line">
           <th class="py-3 pr-3" scope="row">Bezetting</th>
           {packages.map((pack) => <td class="py-3 pr-3">{pack.people}</td>)}
+        </tr>
+        <tr class="border-b border-line">
+          <th class="py-3 pr-3" scope="row">Bedrijfsarts</th>
+          {packages.map(() => <td class="py-3 pr-3">{bedrijfsartsAanvulling.prijs}</td>)}
         </tr>
         <tr class="border-b border-line">
           <th class="py-3 pr-3" scope="row">Kennismaken</th>
