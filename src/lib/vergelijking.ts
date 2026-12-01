@@ -213,7 +213,7 @@ export function dienstTitel(dienst: DienstId): string {
 }
 
 export function disclaimerTekst(): string {
-  return `Peildatum ${PEILDATUM_TEKST}. De gegevens zijn indicatief en komen uit openbare bronnen. Per prijs staat de bron en de datum van raadpleging. De prijzen voor arbodienst, casemanagement en verzuimsysteem zijn geraadpleegd op 28 november 2026. Prijzen kunnen afwijken van de actuele tarieven en zijn geen offerte. De getoonde bandbreedte is een steekproef van openbaar gepubliceerde prijzen en geen landelijk marktgemiddelde. Prijs niet openbaar betekent dat de aanbieder op de geraadpleegde pagina's geen prijs noemt. Op aanvraag betekent dat deze site geen eigen tarief voor die interventie publiceert. Bedragen zijn exclusief btw, tenzij anders vermeld.`;
+  return `Peildatum ${PEILDATUM_TEKST}. De gegevens zijn indicatief en komen uit openbare bronnen. Per prijs staat de bron en de datum van raadpleging. De prijzen voor arbodienst, casemanagement en verzuimsysteem zijn geraadpleegd op 28 november 2026. Prijzen kunnen afwijken van de actuele tarieven en zijn geen offerte. De getoonde bandbreedte is een steekproef van openbaar gepubliceerde prijzen en geen landelijk marktgemiddelde. Prijs niet openbaar betekent dat de aanbieder op de geraadpleegde pagina's geen prijs noemt. Een bedrag met het label Geschat is die bandbreedte van andere openbare prijzen, niet de prijs van die aanbieder. Op aanvraag betekent dat deze site geen eigen tarief voor die interventie publiceert. Bedragen zijn exclusief btw, tenzij anders vermeld.`;
 }
 
 export function vergelijkFaqs(): { q: string; a: string }[] {
@@ -221,11 +221,15 @@ export function vergelijkFaqs(): { q: string; a: string }[] {
   return [
     {
       q: "Waar komen de bedragen vandaan?",
-      a: `Uit openbare pagina's en prijslijsten, geraadpleegd op ${PEILDATUM_TEKST}. Bij elk bedrag staat de bron. Ontbreekt een openbare prijs, dan staat er prijs niet openbaar. Er is geen bedrag geschat.`,
+      a: `Uit openbare pagina's en prijslijsten, geraadpleegd op ${PEILDATUM_TEKST}. Bij elk openbaar bedrag staat de bron. Ontbreekt een openbare prijs en zijn er minstens ${MIN_SCHATTING} openbare prijzen in dezelfde eenheid, dan tonen we die bandbreedte met het label Geschat. Dat is niet de prijs van die aanbieder.`,
     },
     {
       q: "Wat betekent prijs niet openbaar?",
-      a: "De aanbieder noemt op de geraadpleegde pagina's geen prijs. De vergelijking vult dat niet aan.",
+      a: `De aanbieder noemt op de geraadpleegde pagina's geen prijs. Zijn er minstens ${MIN_SCHATTING} openbare prijzen van anderen in dezelfde eenheid, dan staat de bandbreedte erbij, gelabeld als Geschat. Zijn het er minder, dan staat er niet openbaar, vraag na. Ons eigen tarief vullen we daar niet mee.`,
+    },
+    {
+      q: "Hoe komt een schatting tot stand?",
+      a: `De schatting is de laagste en de hoogste openbare prijs van andere aanbieders voor dezelfde interventie en dezelfde eenheid, peildatum ${PEILDATUM_TEKST}. De mediaan staat erbij als die in de brondata staat. Onder de ${MIN_SCHATTING} openbare prijzen schatten we niet. Een openbare prijs zelf verandert daardoor niet.`,
     },
     {
       q: "Wat is het tarief van Arbopartner Brabant?",
@@ -340,6 +344,19 @@ export function jaarTotaal(prijs: Prijs, invoer: VergelijkInvoer, dienst: Dienst
 }
 
 const ONBEKEND = "niet vermeld – vraag na";
+const NIET_OPENBAAR = "niet openbaar – vraag na";
+export const MIN_SCHATTING = 3;
+
+export function schatbareBanden(iv: Interventie): Band[] {
+  return iv.banden.filter(
+    (band) =>
+      typeof band.laag === "number" &&
+      typeof band.hoog === "number" &&
+      typeof band.n === "number" &&
+      band.n >= MIN_SCHATTING &&
+      band.basis.length >= MIN_SCHATTING,
+  );
+}
 
 function meerwaarde(dienst: DienstId): string[] {
   const offerte = site.responsePromise;
@@ -430,7 +447,7 @@ export function renderResultaat(data: MarktData, invoer: VergelijkInvoer): strin
   );
   const interventie = isInterventie(iv.id);
   const kaarten = lijst.length
-    ? lijst.map((inzet) => kaartHtml(inzet, data, invoer, iv.id, interventie)).join("")
+    ? lijst.map((inzet) => kaartHtml(inzet, data, invoer, iv, interventie)).join("")
     : `<p>Geen aanbieders met deze filters.</p>`;
   const ons = interventie
     ? interventieKolomHtml(invoer)
@@ -455,6 +472,7 @@ export function renderResultaat(data: MarktData, invoer: VergelijkInvoer): strin
       <p class="mt-2 text-sm text-ink-soft">Prijsbasis in de bronnen: ${esc(iv.prijsbasis)}</p>
       ${verzuimHtml(invoer)}
       ${medewerkersZin(invoer)}
+      ${schattingUitleg()}
     </section>
     ${interventie ? letOpHtml() : ""}
     ${bandenHtml(iv, data)}
@@ -594,19 +612,45 @@ function uurBlokHtml(invoer: VergelijkInvoer): string {
     <ul class="mt-2 list-disc pl-5 text-sm">${regels}</ul>`;
 }
 
+function schattingUitleg(): string {
+  return `<p class="vgl-schatting-uitleg mt-3 max-w-3xl text-sm">Een bedrag met het label Geschat is niet de prijs van die aanbieder. Het is de laagste en de hoogste openbare prijs van andere aanbieders voor dezelfde interventie en dezelfde eenheid, peildatum ${esc(PEILDATUM_TEKST)}. De mediaan staat erbij als die er is. Dat doen we alleen bij minstens ${MIN_SCHATTING} openbare prijzen. Bij minder staat er: ${esc(NIET_OPENBAAR)}. Ons eigen tarief schatten we niet.</p>`;
+}
+
+function zonderPrijsHtml(iv: Interventie): string {
+  const banden = schatbareBanden(iv);
+  if (!banden.length) {
+    return `<p class="mt-3 font-semibold">${esc(NIET_OPENBAAR)}</p><p class="mt-1 text-sm">Er zijn minder dan ${MIN_SCHATTING} openbare prijzen in dezelfde eenheid. Een schatting laten we dan achterwege.</p>${dekkingLeegHtml()}`;
+  }
+  const regels = banden
+    .map((band) => {
+      const bereik =
+        band.laag === band.hoog
+          ? `${bedragWeergave(band.laag as number, band.eenheid)}, geschat`
+          : `${bedragWeergave(band.laag as number, band.eenheid)} – ${bedragWeergave(band.hoog as number, band.eenheid)}, geschat`;
+      const midden = typeof band.midden === "number" ? ` Mediaan ${bedragWeergave(band.midden, band.eenheid)}.` : "";
+      return `<p class="vgl-geschat-bedrag">${esc(bereik)}</p><p class="vgl-geschat-noot">Geen openbare prijs van deze aanbieder. Bandbreedte van ${band.n} openbare prijzen, ${esc(eenheidTekst(band.eenheid))}, peildatum ${esc(PEILDATUM_TEKST)}.${esc(midden)}</p>`;
+    })
+    .join("");
+  return `<div class="vgl-geschat mt-3">
+    <p class="vgl-geschat-kop"><span class="vgl-badge-geschat" title="Geen prijs van deze aanbieder. De range is de bandbreedte van openbare prijzen van andere aanbieders voor dezelfde interventie, peildatum ${esc(PEILDATUM_TEKST)}.">Geschat</span></p>
+    ${regels}
+  </div>${dekkingLeegHtml()}`;
+}
+
 function kaartHtml(
   inzet: AanbiederInzet,
   data: MarktData,
   invoer: VergelijkInvoer,
-  dienst: DienstId,
+  iv: Interventie,
   rustig = false,
 ): string {
+  const dienst = iv.id;
   const profiel = data.aanbieders[inzet.id];
   const naam = profiel?.naam || inzet.id;
   const zichtbaar = zichtbarePrijzen(inzet, invoer, dienst);
   let prijzen = "";
   if (!inzet.prijzen.length) {
-    prijzen = `<p class="mt-3 font-semibold">prijs niet openbaar</p>${dekkingLeegHtml()}`;
+    prijzen = zonderPrijsHtml(iv);
   } else if (!zichtbaar.length) {
     prijzen = `<p class="mt-3">Geen openbare prijs in deze selectie.</p>${dekkingLeegHtml()}`;
   } else {
