@@ -37,6 +37,7 @@ const fields = {
   magnet: ["naam", "email"],
   risicoscan: ["naam", "email", "rapport"],
   tijdlijn: ["naam", "email", "rapport"],
+  "arbo-advies": ["naam", "email", "rapport"],
   "ad-advies": [],
 };
 
@@ -196,6 +197,10 @@ export async function processSubmission(kind, body, ip, now = Date.now(), option
       tijdlijn: {
         subject: "Uw verzuim-tijdlijn",
         intro: "Hier is de tijdlijn bij de eerste ziektedag die u invulde. Het is een geheugensteun, geen juridisch advies. Herinneringen zet u in uw agenda met het bestand op de site. Deze mail sturen we één keer.",
+      },
+      "arbo-advies": {
+        subject: "Uw arbo-advies",
+        intro: "Hier is het advies bij de eerste ziektedag en de situatie die u invulde. Het is indicatief. Het is geen medisch advies, geen oordeel van UWV en geen juridisch advies. Deze mail sturen we één keer.",
       },
       "ad-advies": {
         subject: "Uw indicatieve advies",
