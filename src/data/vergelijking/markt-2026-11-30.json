@@ -1,7 +1,7 @@
 {
   "peildatum": "2026-11-30",
   "peildatum_tekst": "30 november 2026",
-  "bronvermelding": "Openbare tarieven en registergegevens. De prijzen voor arbodienst, casemanagement en verzuimsysteem zijn gecontroleerd op 28 november 2026. De prijzen voor interventies zijn gecontroleerd op 30 november 2026. Elk bedrag heeft een bron-URL en is in die bron aangetroffen. Tarieven van Arbopartner Brabant staan niet in dit bestand. Die komen uit de tarievenpagina en de interventiechecker van deze site.",
+  "bronvermelding": "Openbare tarieven en registergegevens. De prijzen voor arbodienst, casemanagement en verzuimsysteem zijn gecontroleerd op 28 november 2026. De prijzen voor interventies zijn gecontroleerd op 30 november 2026. Elk bedrag heeft een bron-URL en is in die bron aangetroffen. Tarieven van Arbopartner Brabant staan niet in dit bestand. Die komen uit de tarievenpagina en de prijsvergelijker van deze site.",
   "btw_regel": "Bedragen zijn excl. btw tenzij per prijs anders staat vermeld ('niet vermeld' betekent: de bron noemt de btw-status niet).",
   "sbca_bron": "sbca_register",
   "sbca_toelichting": "Aantal dochtervestigingen, geteld uit het SBCA-register op 28 november 2026.",

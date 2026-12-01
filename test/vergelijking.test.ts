@@ -149,6 +149,8 @@ test("de offerte gebruikt het bestaande formulier en de pagina blijft in het men
   const tools = readFileSync("src/pages/tools/index.astro", "utf8");
   const sticky = readFileSync("src/components/Engagement.astro", "utf8");
   assert.equal((pagina.match(/<h1\b/g) ?? []).length, 1);
+  assert.match(pagina, /type="radio" name="dienst"/);
+  assert.equal((pagina.match(/type="checkbox" name="dienst"/g) ?? []).length, 0);
   assert.match(pagina, /faqLd/);
   assert.match(pagina, /data-endpoint="\/api\/offerte"/);
   assert.match(pagina, /name="company_website"/);
@@ -269,7 +271,13 @@ test("eigen interventietarieven komen alleen van deze site", () => {
   const onderzoek = renderResultaat(markt, invoer({ dienst: "arbeidsdeskundig-onderzoek" }));
   const onsOnderzoek = deel(onderzoek, "vgl-ons", "vgl-markt");
   assert.match(onsOnderzoek, /999,00/);
-  assert.match(onsOnderzoek, /\/tools\/interventie-check/);
+  assert.match(onsOnderzoek, /\/tools\/prijsvergelijker/);
+  assert.match(onsOnderzoek, /Aanbevolen/);
+  assert.match(onsOnderzoek, /Wat wij meer doen/);
+  assert.match(onsOnderzoek, /Interventie aanvragen/);
+  assert.match(onsOnderzoek, /Plan een gesprek/);
+  assert.match(onderzoek, /Hier moet u echt op letten/);
+  assert.ok(onderzoek.indexOf("vgl-ons") < onderzoek.indexOf("vgl-markt"));
   assert.match(onsOnderzoek, /tot 8%/);
   assert.equal(deel(onderzoek, "vgl-banden", "vgl-ons").includes("999,00"), false);
   assert.match(deel(onderzoek, "vgl-markt", ""), /1\.499,00/);
@@ -314,5 +322,15 @@ test("een percentage blijft een percentage en elke interventieprijs heeft een br
       }
     }
     assert.doesNotMatch(html, /wij zijn geen|niet gevonden|te duur/i);
+    assert.match(html, /niet vermeld – vraag na/);
+    assert.match(html, /Wat de bron wel en niet noemt/);
   }
+  const fit = renderResultaat(markt, invoer({ dienst: "arbeidsdeskundig-onderzoek" }));
+  assert.match(fit, /Reistijd en reiskosten zitten in dit bedrag/);
+  assert.match(fit, /De bron noemt rapportage bij dit bedrag/);
+  const loopbaan = renderResultaat(markt, invoer({ dienst: "loopbaancoaching" }));
+  assert.match(loopbaan, /Rapportage zit er niet bij/);
+  const spoorDekking = renderResultaat(markt, invoer({ dienst: "tweede-spoor" }));
+  assert.match(spoorDekking, /Apart geprijsd in dezelfde bron/);
+  assert.match(spoorDekking, /Verlenging/);
 });

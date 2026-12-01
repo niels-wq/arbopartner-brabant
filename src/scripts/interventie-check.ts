@@ -110,7 +110,7 @@ export function mountInterventieCheck(root: HTMLElement) {
   });
 
   root.querySelector("[data-gesprek]")?.addEventListener("click", () => {
-    openGesprek(laatsteSamenvatting || "Vergelijking van een interventietarief.");
+    openGesprek(laatsteSamenvatting || "Vergelijking van interventieprijzen.");
   });
 
   root.querySelector("[data-bulk-bereken]")?.addEventListener("click", () => {

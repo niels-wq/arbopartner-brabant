@@ -14,6 +14,14 @@ export function bareHost(value) {
  * Permanente bestemming als het verzoek op de apex binnenkomt.
  * Pad en query blijven gelijk. www, localhost en andere hosts blijven staan.
  */
+/** Oude paden die permanent naar de huidige pagina wijzen. Query blijft behouden. */
+export function legacyPath(pathname, search = "") {
+  const query = !search ? "" : search.startsWith("?") ? search : `?${search}`;
+  const path = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  if (path === "/tools/interventie-check") return `/tools/prijsvergelijker${query}`;
+  return "";
+}
+
 export function wwwRedirectLocation(pathname, search, hostHeader, forwardedHost) {
   const host = bareHost(hostHeader);
   const forwarded = bareHost(forwardedHost);
