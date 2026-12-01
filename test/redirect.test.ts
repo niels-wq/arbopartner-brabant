@@ -24,9 +24,10 @@ test("www, localhost en een railway-host zonder apex blijven staan", () => {
   assert.equal(wwwRedirectLocation("/", "", "example.up.railway.app", undefined), null);
 });
 
-test("de oude interventiecheck wijst met 301-pad naar de prijsvergelijker", () => {
-  assert.equal(legacyPath("/tools/interventie-check", ""), "/tools/prijsvergelijker");
-  assert.equal(legacyPath("/tools/interventie-check/", "?x=1"), "/tools/prijsvergelijker?x=1");
+test("de oude prijsvergelijkers wijzen met 301 naar /vergelijken", () => {
+  assert.equal(legacyPath("/tools/interventie-check", ""), "/vergelijken");
+  assert.equal(legacyPath("/tools/interventie-check/", "?x=1"), "/vergelijken?x=1");
+  assert.equal(legacyPath("/tools/prijsvergelijker", "?bron=menu"), "/vergelijken?bron=menu");
   assert.equal(legacyPath("/vergelijken", ""), "");
 });
 

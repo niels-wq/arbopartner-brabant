@@ -91,7 +91,23 @@ test("het verzuimpercentage verandert geen bedrag", () => {
 
 test("arbodienst toont openbare jaarbedragen en laat onduidelijke periodes met rust", () => {
   const html = renderResultaat(markt, invoer({ dienst: "arbodienstverlening", medewerkers: 80 }));
-  assert.match(html, /2\.000,00/);
+  assert.equal(html.includes("2.000,00"), false);
+  assert.equal(html.includes("Flex-abonnement"), false);
+  assert.equal(html.includes("Concept Arbo"), false);
+  assert.equal(html.includes("ArboAnders"), false);
+  assert.match(html, /14\.520,00/);
+  assert.match(html, /171,50/);
+  assert.match(html, /Abonnementen onder/);
+  const arboIv = markt.interventies.find((item) => item.id === "arbodienstverlening");
+  assert.ok(arboIv);
+  const arboBanden = schatbareBanden(arboIv);
+  assert.equal(arboBanden.some((band) => band.id === "laagste_pakket"), false);
+  assert.equal(arboBanden.find((band) => band.id === "middelste_pakket")?.laag, 116.61);
+  assert.equal(arboBanden.find((band) => band.id === "middelste_pakket")?.n, 4);
+  assert.equal(arboBanden.find((band) => band.id === "hoogste_pakket")?.laag, 148);
+  assert.match(html, /Hier moet u echt op letten/);
+  assert.match(html, /No-show/);
+  assert.ok(html.indexOf("vgl-letop") < html.indexOf("vgl-banden"));
   assert.match(html, /prijs niet openbaar/);
   assert.match(html, /HumanCapitalCare/);
   assert.match(html, /ArboNed/);
@@ -109,11 +125,21 @@ test("arbodienst toont openbare jaarbedragen en laat onduidelijke periodes met r
   assert.doesNotMatch(zichtbareTekst(html), /\bsoftware\b/i);
 });
 
-test("verzuimsysteem noemt arbeid.ai zonder verzonnen prijs", () => {
+test("verzuimsysteem toont ons tarief van 10 euro naast de andere systemen", () => {
   const html = renderResultaat(markt, invoer({ dienst: "verzuimsysteem", medewerkers: 80 }));
-  assert.match(html, /vgl-arbeid/);
-  assert.match(html, /arbeid\.ai/);
-  assert.match(html, /prijs niet openbaar/);
+  const ons = deel(html, "vgl-ons", "vgl-markt");
+  assert.match(ons, /vgl-arbeid/);
+  assert.match(ons, /arbeid\.ai/);
+  assert.match(ons, /10,00 per medewerker per jaar/);
+  assert.match(ons, /800,00/);
+  assert.match(ons, /AI-geautomatiseerd, met login, tracking en rapportages/);
+  assert.match(ons, /Poortwachtergarantie/);
+  assert.match(ons, /Basisaansluiting arbodienstverlening/);
+  assert.match(ons, /tot 10%/);
+  assert.match(ons, /500,00/);
+  assert.match(ons, /1\.000,00/);
+  assert.equal(ons.includes("prijs niet openbaar"), false);
+  assert.ok(html.indexOf("vgl-ons") < html.indexOf("vgl-markt"));
   assert.match(html, /betalen naar gebruik/);
   assert.doesNotMatch(html, /pay as you go/i);
   assert.match(html, /VerzuimSignaal/);
@@ -273,7 +299,7 @@ test("eigen interventietarieven komen alleen van deze site", () => {
   const onderzoek = renderResultaat(markt, invoer({ dienst: "arbeidsdeskundig-onderzoek" }));
   const onsOnderzoek = deel(onderzoek, "vgl-ons", "vgl-markt");
   assert.match(onsOnderzoek, /999,00/);
-  assert.match(onsOnderzoek, /\/tools\/prijsvergelijker/);
+  assert.match(onsOnderzoek, /\/vergelijken#uw-bedrag/);
   assert.match(onsOnderzoek, /Aanbevolen/);
   assert.match(onsOnderzoek, /Wat wij meer doen/);
   assert.match(onsOnderzoek, /Interventie aanvragen/);

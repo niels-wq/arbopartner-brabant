@@ -46,7 +46,11 @@ describe("wet in de merklaag", () => {
       const training =
         file.endsWith(`${path.sep}data${path.sep}services.ts`) ||
         file.endsWith(`${path.sep}data${path.sep}service-layout.ts`);
-      const rest = training ? text.replaceAll("Wet verbetering poortwachter", "") : text;
+      const vergelijking = file.endsWith(`${path.sep}lib${path.sep}vergelijking.ts`);
+      const rest = (training ? text.replaceAll("Wet verbetering poortwachter", "") : text).replaceAll(
+        vergelijking ? "Poortwachtergarantie" : "\u0000",
+        "",
+      );
       if (/poortwachter/i.test(rest)) offenders.push(path.relative(root, file));
     }
     assert.deepEqual(offenders, []);
