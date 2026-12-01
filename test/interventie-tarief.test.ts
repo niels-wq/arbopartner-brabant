@@ -16,17 +16,17 @@ const lees = (pad: string) => readFileSync(pad, "utf8");
 
 test("arbeidsdeskundig onderzoek en tweede spoor gebruiken de vanaf-tarieven van deze site", () => {
   assert.equal(dienstOpId("ad")?.bedrag, MARKET.adPrice);
-  assert.equal(MARKET.adPrice, 999);
+  assert.equal(MARKET.adPrice, 1095);
   assert.equal(dienstOpId("spoor2-combi")?.bedrag, MARKET.spoor2Price);
   assert.equal(dienstOpId("spoor2-vol")?.bedrag, MARKET.spoor2Price);
   assert.equal(MARKET.spoor2Price, 1250);
   assert.equal(spoor2BandTot, 2600);
-  assert.notEqual(dienstOpId("ad")?.bedrag, 1095);
+  assert.notEqual(dienstOpId("ad")?.bedrag, 999);
   assert.notEqual(dienstOpId("ad")?.bedrag, 1295);
   assert.notEqual(dienstOpId("spoor2-combi")?.bedrag, 2500);
   assert.notEqual(dienstOpId("spoor2-vol")?.bedrag, 4500);
   assert.match(lees("src/lib/calc.ts"), /€1\.250 tot €2\.600/);
-  assert.match(lees("src/lib/calc.ts"), /vanaf €999/);
+  assert.match(lees("src/lib/calc.ts"), /Vanaf €1\.095/);
 });
 
 test("overige richttarieven zijn de lage set van de tarievenpagina", () => {
@@ -49,8 +49,8 @@ test("de vergelijking zet het totaalbedrag naast het richttarief", () => {
   });
   assert.equal(boven.ok, true);
   if (!boven.ok) return;
-  assert.equal(boven.uitkomst.richttarief, 999);
-  assert.equal(boven.uitkomst.verschil, 501);
+  assert.equal(boven.uitkomst.richttarief, 1095);
+  assert.equal(boven.uitkomst.verschil, 405);
   assert.equal(boven.uitkomst.stand, "boven");
   assert.match(boven.uitkomst.tekst, /boven het richttarief/);
   assert.match(boven.uitkomst.tekst, /Snel resultaat staat bij u voorop/);
@@ -61,13 +61,13 @@ test("de vergelijking zet het totaalbedrag naast het richttarief", () => {
   const metBulk = vergelijk({
     dienst: "ad",
     prioriteit: "vast-tarief",
-    bedrag: 999,
+    bedrag: 1095,
     uwvGarantie: false,
     bulk: true,
   });
   assert.equal(metBulk.ok, true);
   if (!metBulk.ok) return;
-  assert.equal(metBulk.uitkomst.richttarief, 899.1);
+  assert.equal(metBulk.uitkomst.richttarief, 985.5);
   assert.equal(metBulk.uitkomst.stand, "boven");
   assert.match(metBulk.uitkomst.tekst, /10% indicatief bulkvoordeel/);
 
@@ -148,7 +148,7 @@ test("de staffel volgt de rekenlogica: 5, 10 en 20, indicatief", () => {
   assert.equal(klein.ok, true);
   if (!klein.ok) return;
   assert.equal(klein.uitkomst.percentage, 0);
-  assert.equal(klein.uitkomst.losTotaal, 3996);
+  assert.equal(klein.uitkomst.losTotaal, 4380);
   assert.equal(bulkVoordeel("consultancy", 10).ok, false);
 });
 

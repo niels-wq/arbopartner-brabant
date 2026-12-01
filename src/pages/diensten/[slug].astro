@@ -12,7 +12,7 @@ import { reviews } from "../../data/reviews";
 import { serviceGroups, serviceLayout } from "../../data/service-layout";
 import { services } from "../../data/services";
 import { phoneHref, site, whatsappHref, zzpFaq } from "../../data/site";
-import { MARKET } from "../../lib/calc";
+import { MARKET, adOpties, spoor2CombiTekst } from "../../lib/calc";
 import { euro } from "../../lib/format";
 import { levels, verzuimanalysePrijs } from "../../lib/rates";
 import { crumbsLd, faqLd } from "../../lib/schema";
@@ -129,10 +129,15 @@ const crumbs = [
           </p>
         )}
         {layout.priceKind === "ad" && (
-          <p class="mt-4 rounded-2xl bg-ochre-200 p-4">
-            <span class="rounded-full bg-white px-3 py-1 text-sm font-semibold">AD −{site.discount.arbeidsdeskundige}%</span>
-            <span class="mt-2 block">Matchvermogen publiceert een vaste prijs vanaf {euro(MARKET.adPrice, true)}. Klanten van Arbopartner Brabant krijgen tot {site.discount.arbeidsdeskundige}% korting.</span>
-          </p>
+          <div class="mt-4 rounded-2xl bg-ochre-200 p-4">
+            <p>Vanaf {euro(MARKET.adPrice, true)} per onderzoek, exclusief btw. Dat is de laagste optie.</p>
+            <ul class="mt-3 list-disc space-y-1 pl-5">
+              {adOpties.map((optie) => (
+                <li>{optie.label}: {euro(optie.bedrag)}{optie.noot ? `, ${optie.noot}` : ""}</li>
+              ))}
+            </ul>
+            <p class="mt-3">{spoor2CombiTekst}</p>
+          </div>
         )}
         {(layout.priceKind === "spoor2" || layout.priceKind === "ad" || layout.priceKind === "offerte") && (
           <p class="mt-3">De uren van de casemanager volgen het uurtarief. Medior is {euro(medior[10])} per uur bij 10 uur per week.</p>

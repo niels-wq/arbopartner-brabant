@@ -1,5 +1,5 @@
 import { site } from "../data/site.ts";
-import { MARKET } from "./calc.ts";
+import { MARKET, spoor2CombiTekst } from "./calc.ts";
 import { euro } from "./format.ts";
 
 /**
@@ -191,7 +191,7 @@ function bedragTekst(bedrag: number): string {
 
 export function dienstToelichting(id: DienstId): string {
   if (id === "ad") {
-    return `Het richttarief is het vanaf-bedrag van Matchvermogen: ${bedragTekst(MARKET.adPrice)} exclusief btw. Het onderzoek loopt via Matchvermogen. De casemanager doet dit onderzoek niet. Klanten van Arbopartner Brabant kunnen tot ${site.discount.arbeidsdeskundige}% korting krijgen. Die korting zit niet in dit richttarief. De offerte bevestigt het percentage.`;
+    return `Het richttarief is ons vanaf-bedrag: ${bedragTekst(MARKET.adPrice)} exclusief btw, de laagste optie (MKB klein). De andere opties staan in de prijsvergelijker. Het onderzoek loopt via Matchvermogen. De casemanager doet dit onderzoek niet. ${spoor2CombiTekst}`;
   }
   if (id === "spoor2-combi" || id === "spoor2-vol") {
     const langer =

@@ -1,5 +1,5 @@
 import { site } from "../data/site.ts";
-import { MARKET } from "./calc.ts";
+import { MARKET, adOpties, spoor2CombiTekst } from "./calc.ts";
 import { euro } from "./format.ts";
 import { spoor2BandTot } from "./interventie-tarief.ts";
 import { levels, type LevelId } from "./rates.ts";
@@ -233,7 +233,7 @@ export function vergelijkFaqs(): { q: string; a: string }[] {
     },
     {
       q: "Wat is het tarief van Arbopartner Brabant?",
-      a: `Het basistarief voor casemanagement is ${basis} per uur exclusief btw, voor een medior bij tien uur per week. Arbeidsdeskundig onderzoek staat vanaf ${euro(MARKET.adPrice)} per onderzoek. Tweede spoor staat vanaf ${euro(MARKET.spoor2Price)} per traject. Beide zijn exclusief btw. Voor de andere interventies publiceert deze site geen eigen tarief. Daar staat op aanvraag.`,
+      a: `Het basistarief voor casemanagement is ${basis} per uur exclusief btw, voor een medior bij tien uur per week. Arbeidsdeskundig onderzoek staat vanaf ${euro(MARKET.adPrice)} per onderzoek, exclusief btw. Dat is de laagste optie, MKB klein. De andere opties staan in de prijsvergelijker. Tweede spoor staat vanaf ${euro(MARKET.spoor2Price)} per traject. ${spoor2CombiTekst} Voor de andere interventies publiceert deze site geen eigen tarief. Daar staat op aanvraag.`,
     },
     {
       q: "Wat betekent op aanvraag?",
@@ -561,7 +561,7 @@ function letOpPunten(dienst: DienstId): { intro: string; punten: LetOpPunt[] } {
   }
   const bijPrijs =
     dienst === "arbeidsdeskundig-onderzoek"
-      ? `Ons tarief is vanaf ${euro(MARKET.adPrice)} per onderzoek, exclusief btw. Geen uurtarief.`
+      ? `Ons tarief is vanaf ${euro(MARKET.adPrice)} per onderzoek, exclusief btw. Dat is de laagste optie, MKB klein. De andere opties staan bij ons tarief.`
       : dienst === "tweede-spoor"
         ? `Ons tarief is vanaf ${euro(MARKET.spoor2Price)} per traject, exclusief btw. De band voor een modulair traject loopt tot ${euro(spoor2BandTot)}.`
         : "Voor deze interventie publiceert deze site geen eigen tarief. Het bedrag staat in de offerte.";
@@ -794,9 +794,14 @@ function interventieKolomHtml(invoer: VergelijkInvoer): string {
 
 function interventieTariefHtml(invoer: VergelijkInvoer): string {
   if (invoer.dienst === "arbeidsdeskundig-onderzoek") {
+    const opties = adOpties
+      .map((optie) => `<li>${esc(optie.label)}: ${esc(euro(optie.bedrag))}${optie.noot ? `, ${esc(optie.noot)}` : ""}</li>`)
+      .join("");
     return `<p class="vgl-eigen-interventie mt-3 font-serif text-4xl font-semibold text-green-950">Vanaf ${esc(euro(MARKET.adPrice))} per onderzoek, exclusief btw.</p>
-      <p class="mt-2">Bron: <a class="underline" href="/vergelijken#uw-bedrag">prijsvergelijker op deze site</a>. Hetzelfde vanaf-bedrag staat bij <a class="underline" href="/diensten/arbeidsdeskundig-onderzoek">arbeidsdeskundig onderzoek</a>.</p>
-      <p class="mt-2">De <a class="underline" href="/tarieven">tarievenpagina</a> noemt tot ${site.discount.arbeidsdeskundige}% korting voor klanten. Die korting zit niet in het vanaf-bedrag. De offerte bevestigt het percentage.</p>`;
+      <p class="mt-2">Dat is de laagste optie. Exclusief btw.</p>
+      <ul class="mt-2 list-disc space-y-1 pl-5">${opties}</ul>
+      <p class="mt-2">${esc(spoor2CombiTekst)}</p>
+      <p class="mt-2">Bron: <a class="underline" href="/vergelijken#uw-bedrag">prijsvergelijker op deze site</a>. Hetzelfde vanaf-bedrag staat bij <a class="underline" href="/diensten/arbeidsdeskundig-onderzoek">arbeidsdeskundig onderzoek</a>.</p>`;
   }
   if (invoer.dienst === "tweede-spoor") {
     return `<p class="vgl-eigen-interventie mt-3 font-serif text-4xl font-semibold text-green-950">Vanaf ${esc(euro(MARKET.spoor2Price))} per traject, exclusief btw.</p>

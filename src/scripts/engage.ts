@@ -68,7 +68,7 @@ if (root && !root.dataset.ready) {
     },
     {
       test: /korting|spoor 2|tweede spoor|arbeidsdeskundig onderzoek/,
-      text: "Tot 10% korting op spoor 2 en tot 8% op arbeidsdeskundig onderzoek, via Best Match en Matchvermogen. De calculator zet die korting als besparing. De offerte bevestigt het percentage.",
+      text: "Arbeidsdeskundig onderzoek staat vanaf €1.095 exclusief btw. Dat is de laagste optie, MKB klein. De andere opties staan op /vergelijken. Combinatievoordeel tweede spoor: tot 10% op de spoor 2-trajectprijs, ofwel €200 à €400 per traject, kan van de AD-prijs af, afhankelijk van de trajectprijs. Tweede spoor zelf staat vanaf €1.250.",
     },
     {
       test: /arbodienst|bedrijfsarts|arts/,

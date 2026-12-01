@@ -163,7 +163,7 @@ export const serviceLayout: Record<string, ServiceLayout> = {
       { href: "/diensten/second-opinion-verzuim", label: "Second opinion verzuim" },
     ],
     priceKind: "ad",
-    priceNote: "Matchvermogen publiceert een vaste prijs vanaf dit bedrag. Of dat voor uw vraag geldt, hoort u in de offerte. De onderzoeker is niet dezelfde persoon als de begeleider.",
+    priceNote: "Vanaf €1.095 exclusief btw, de laagste optie (MKB klein). De andere opties staan in de prijsvergelijker. De onderzoeker is niet dezelfde persoon als de begeleider.",
     reviewName: "Heidi Wichems",
   },
   "wia-begeleiding": {
