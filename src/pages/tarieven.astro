@@ -6,7 +6,7 @@ import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Button from "../components/Button.astro";
 import CtaBand from "../components/CtaBand.astro";
 import FaqList from "../components/FaqList.astro";
-import { CBS, CBS_WAGE, compareEmployment, costPerNeededHour, costPerProductiveHour, defaultCompareInput } from "../lib/calc";
+import { CBS, CBS_WAGE, MARKET, compareEmployment, costPerNeededHour, costPerProductiveHour, defaultCompareInput } from "../lib/calc";
 import { site } from "../data/site";
 import { euro, pct } from "../lib/format";
 import { levels, type Block } from "../lib/rates";
@@ -78,7 +78,7 @@ const faq = [
             <div class="h-3 rounded-full bg-green-950" style={`width: ${arbopartnerShare}`}></div>
           </div>
           <p class="mt-4 text-sm">
-            Alleen de uren die u afneemt. Tot {site.discount.tweedeSpoor}% korting op spoor 2 en tot {site.discount.arbeidsdeskundige}% op arbeidsdeskundig onderzoek komt daar nog af.
+            Alleen de uren die u afneemt. Arbeidsdeskundig onderzoek staat vanaf {euro(MARKET.adPrice, true)} exclusief btw. De opties staan in de <a class="underline" href="/vergelijken">prijsvergelijker</a>. Tot 10% korting op spoor 2, ofwel €200 à €400 per traject, kan van de AD-prijs af, afhankelijk van de trajectprijs.
           </p>
         </article>
       </div>

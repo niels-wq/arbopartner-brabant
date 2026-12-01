@@ -49,7 +49,7 @@ De directe kosten blijven de loonlijst. Daarboven staan risicokosten. Eén deel 
 
 ### Korting op spoor 2 en arbeidsdeskundig onderzoek
 
-Aan de Arbopartner-kant staan twee besparingen. Tot 10% korting op spoor 2 via Best Match, en tot 8% op arbeidsdeskundig onderzoek via Matchvermogen. De marktprijs van spoor 2 start op €1.250, de onderkant van de modulaire band €1.250 tot €2.600 op matchvermogen.nl/2e-spoor-kosten/. Het onderzoek start op €999, de vaste prijs vanaf op matchvermogen.nl/arbeidsdeskundig-onderzoek-kosten/. Het aantal trajecten is een gelabelde aanname: de helft van de dossiers langer dan 42 weken krijgt een tweede spoor, en elk zo'n dossier een arbeidsdeskundig onderzoek. Daardoor schaalt het aantal met medewerkers en verzuim. Aantal, prijs en kortingspercentage zijn aanpasbaar, ook naar nul.
+Aan de Arbopartner-kant staan twee besparingen. Tot 10% korting op spoor 2 via Best Match, en tot 8% op arbeidsdeskundig onderzoek via Matchvermogen. De marktprijs van spoor 2 start op €1.250, de onderkant van de modulaire band €1.250 tot €2.600 op matchvermogen.nl/2e-spoor-kosten/. Het onderzoek start op €1.095, de laagste optie (MKB klein), exclusief btw. Het aantal trajecten is een gelabelde aanname: de helft van de dossiers langer dan 42 weken krijgt een tweede spoor, en elk zo'n dossier een arbeidsdeskundig onderzoek. Daardoor schaalt het aantal met medewerkers en verzuim. Aantal, prijs en kortingspercentage zijn aanpasbaar, ook naar nul.
 
 De kop noemt de besparing in euro's en als percentage van de kost in dienst. Is een dienstverband lager, dan noemt de kop ook dat percentage, ten opzichte van de prijs van Arbopartner.
 

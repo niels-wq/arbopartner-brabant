@@ -298,7 +298,12 @@ test("interventiebanden volgen de openbare basis", () => {
 test("eigen interventietarieven komen alleen van deze site", () => {
   const onderzoek = renderResultaat(markt, invoer({ dienst: "arbeidsdeskundig-onderzoek" }));
   const onsOnderzoek = deel(onderzoek, "vgl-ons", "vgl-markt");
-  assert.match(onsOnderzoek, /999,00/);
+  assert.match(onsOnderzoek, /1\.095,00/);
+  assert.match(onsOnderzoek, /1\.195,00/);
+  assert.match(onsOnderzoek, /1\.191,40/);
+  assert.match(onsOnderzoek, /1\.099,40/);
+  assert.match(onsOnderzoek, /afhankelijk van de trajectprijs/);
+  assert.equal(onsOnderzoek.includes("1.295,00"), false);
   assert.match(onsOnderzoek, /\/vergelijken#uw-bedrag/);
   assert.match(onsOnderzoek, /Aanbevolen/);
   assert.match(onsOnderzoek, /Wat wij meer doen/);
@@ -306,8 +311,8 @@ test("eigen interventietarieven komen alleen van deze site", () => {
   assert.match(onsOnderzoek, /Plan een gesprek/);
   assert.match(onderzoek, /Hier moet u echt op letten/);
   assert.ok(onderzoek.indexOf("vgl-ons") < onderzoek.indexOf("vgl-markt"));
-  assert.match(onsOnderzoek, /tot 8%/);
-  assert.equal(deel(onderzoek, "vgl-banden", "vgl-ons").includes("999,00"), false);
+  assert.match(onsOnderzoek, /8% pilotkorting/);
+  assert.equal(deel(onderzoek, "vgl-banden", "vgl-ons").includes("1.095,00"), false);
   assert.match(deel(onderzoek, "vgl-markt", ""), /1\.499,00/);
   assert.match(onderzoek, /https:\/\/www\.flexbedrijfsarts\.nl\/diensten\/arbeidsdeskundig-onderzoek/);
 
@@ -323,7 +328,7 @@ test("eigen interventietarieven komen alleen van deze site", () => {
     const html = renderResultaat(markt, invoer({ dienst }));
     const ons = deel(html, "vgl-ons", "vgl-markt");
     assert.match(ons, /op aanvraag/, dienst);
-    assert.equal(ons.includes("999,00"), false, dienst);
+    assert.equal(ons.includes("1.095,00"), false, dienst);
     assert.equal(ons.includes("1.250,00"), false, dienst);
     assert.doesNotMatch(ons, /950,00|850,00|1\.450,00|2\.950,00/, dienst);
   }
@@ -398,7 +403,7 @@ test("een ontbrekende prijs wordt een gelabelde bandbreedte, of blijft niet open
 
   const onderzoek = renderResultaat(markt, invoer({ dienst: "arbeidsdeskundig-onderzoek" }));
   const ons = deel(onderzoek, "vgl-ons", "vgl-markt");
-  assert.match(ons, /999,00/);
+  assert.match(ons, /1\.095,00/);
   assert.equal(ons.includes("Geschat"), false);
   const coaching = deel(renderResultaat(markt, invoer({ dienst: "coaching" })), "vgl-ons", "vgl-markt");
   assert.match(coaching, /op aanvraag/);

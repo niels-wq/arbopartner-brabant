@@ -252,12 +252,24 @@ export const RISK = {
  * Marktprijzen voor de korting via Arbopartner, en het zzp-uurtarief.
  * De bedragen zijn de onderkant of het midden van een gepubliceerde band, geen gemiddelde.
  */
+/** Onze prijzen voor arbeidsdeskundig onderzoek, exclusief btw. De laagste optie is het vanaf-bedrag. */
+export const adOpties = [
+  { label: "MKB klein", bedrag: 1095, noot: "" },
+  { label: "MKB groot, tussenpersonen en stichtingen", bedrag: 1195, noot: "" },
+  { label: "50+ medewerkers", bedrag: 1191.4, noot: "inclusief 8% pilotkorting" },
+  { label: "Nieuwe stichting", bedrag: 1099.4, noot: "" },
+] as const;
+
+/** Tot 10% op de spoor 2-trajectprijs, of €200 à €400 per traject, afhankelijk van de trajectprijs. */
+export const spoor2CombiTekst =
+  "Combinatievoordeel tweede spoor: tot 10% op de spoor 2-trajectprijs, ofwel €200 à €400 per traject, kan van de prijs van het arbeidsdeskundig onderzoek af. U komt dan soms ver onder de €1.000 uit. Altijd tot dat voordeel, afhankelijk van de trajectprijs.";
+
 export const MARKET = {
   /** Onderkant van de modulaire band €1.250 tot €2.600. */
   spoor2Price: 1250,
   spoor2Url: "https://matchvermogen.nl/2e-spoor-kosten/",
-  /** Vaste prijs vanaf €999, exclusief btw. */
-  adPrice: 999,
+  /** Laagste optie, MKB klein, exclusief btw. */
+  adPrice: 1095,
   adUrl: "https://matchvermogen.nl/arbeidsdeskundig-onderzoek-kosten/",
   /** STAVV: zzp-tarieven vaak tussen €65 en €110. Het midden is geen gemiddelde. */
   zzpLow: 65,
@@ -690,7 +702,7 @@ export function compareEmployment(input: CompareInput): CompareResult {
     line(
       "Korting op arbeidsdeskundig onderzoek",
       adSaving,
-      `Tot ${site.discount.arbeidsdeskundige}% korting op arbeidsdeskundig onderzoek via Matchvermogen. De marktprijs is standaard €${MARKET.adPrice}, de vaste prijs vanaf die Matchvermogen publiceert. Het aantal is een aanname: één onderzoek per dossier langer dan 42 weken. Arbopartner heeft arbeidsdeskundigen in huis via Matchvermogen.`,
+      `De calculator start op vanaf €${MARKET.adPrice}, exclusief btw. Dat is de laagste optie, MKB klein. De andere opties staan in de prijsvergelijker. Het aantal is een aanname: één onderzoek per dossier langer dan 42 weken. Arbopartner heeft arbeidsdeskundigen in huis via Matchvermogen.`,
       "direct",
       "hire",
     ),
@@ -901,7 +913,7 @@ export const compareSources = [
   {
     title: "Matchvermogen, prijs arbeidsdeskundig onderzoek",
     url: MARKET.adUrl,
-    note: "Vaste prijs vanaf €999, exclusief btw. De calculator start op dat vanaf-bedrag. De pagina noemt ook hogere banden per soort onderzoek. Het bedrag is aanpasbaar.",
+    note: "Vanaf €1.095 exclusief btw, de laagste optie (MKB klein). Daarnaast €1.195 voor MKB groot, tussenpersonen en stichtingen, €1.191,40 bij 50+ medewerkers inclusief 8% pilotkorting, en €1.099,40 voor een nieuwe stichting. De calculator start op het vanaf-bedrag. Het bedrag is aanpasbaar.",
   },
   {
     title: "STAVV, zzp-casemanager",

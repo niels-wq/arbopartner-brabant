@@ -219,7 +219,7 @@ describe("vergelijking", () => {
     assert.equal(input.spoor2DiscountPct, 10);
     assert.equal(input.adDiscountPct, 8);
     assert.equal(input.spoor2Price, 1250);
-    assert.equal(input.adPrice, 999);
+    assert.equal(input.adPrice, 1095);
   });
 
   it("houdt een hoge caseload eerlijk zodra de risicoposten uit staan", () => {
