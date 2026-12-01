@@ -72,7 +72,7 @@ if (root && !root.dataset.ready) {
     },
     {
       test: /arbodienst|bedrijfsarts|arts/,
-      text: "Een arbodienst richt zich op verzuimbegeleiding, de bedrijfsarts en de stappen in de eerste twee ziektejaren. Wij vullen aan, met senior casemanagers, en gaan verder tot en met 12 jaar WGA en de Ziektewet. Het verschil staat op /arbodienst-of-arbopartner. De bedrijfsarts blijft u zelf organiseren.",
+      text: "Een arbodienst richt zich op verzuimbegeleiding, de bedrijfsarts en de stappen in de eerste twee ziektejaren. Wij vullen aan, met senior casemanagers, en gaan verder tot en met 12 jaar WGA en de Ziektewet. Het verschil staat op /arbodienst-of-arbopartner. Wilt u een bedrijfsarts, dan schrijven we een mini-tender uit en zoeken de best passende, of we regelen de volledige inzet. Prijs op aanvraag. Dat staat bij de pakketten.",
     },
     {
       test: /werkgebied|uden|brabant|reistijd|waar werken/,

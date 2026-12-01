@@ -10,6 +10,7 @@ import { CBS, CBS_WAGE, compareEmployment, costPerNeededHour, costPerProductiveH
 import { site } from "../data/site";
 import { euro, pct } from "../lib/format";
 import { levels, type Block } from "../lib/rates";
+import { bedrijfsartsAanvulling } from "../lib/pricing";
 import { crumbsLd, faqLd } from "../lib/schema";
 
 const crumbs = [
@@ -35,7 +36,7 @@ const faq = [
   },
   {
     q: "Zit de bedrijfsarts in dit uur?",
-    a: "Nee. U betaalt de uren van de casemanager. De bedrijfsarts blijft u zelf organiseren. Reistijd binnen ongeveer 45 minuten van het kantoor in Uden zit in het uur. Ligt het adres verder in Brabant, dan staat de rit in de offerte.",
+    a: "Nee. Het uurtarief is voor de casemanager. Een bedrijfsarts regelen we apart, op aanvraag: een mini-tender om de best passende arts te zoeken, of volledige inzet. Reistijd binnen ongeveer 45 minuten van het kantoor in Uden zit in het uur. Ligt het adres verder in Brabant, dan staat de rit in de offerte.",
   },
 ];
 ---
@@ -136,6 +137,16 @@ const faq = [
       </div>
       <p class="mt-4 text-sm text-ink-soft">Per uur, exclusief btw. Het blok volgt de uren per week: 10, 20 of 24 en meer. Het basistarief is het medior-tarief bij tien uur per week. Dit is geen offerte.</p>
       <Afnamevormen />
+    </section>
+
+    <section class="mt-16 max-w-2xl" aria-labelledby="bedrijfsarts-titel">
+      <h2 id="bedrijfsarts-titel" class="font-serif text-3xl text-green-950">{bedrijfsartsAanvulling.kop}</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-lg">
+        <li>{bedrijfsartsAanvulling.tender}</li>
+        <li>{bedrijfsartsAanvulling.inzet}</li>
+      </ul>
+      <p class="mt-4 font-semibold">Prijs: {bedrijfsartsAanvulling.prijs}, naast het uurblok.</p>
+      <p class="mt-4"><a class="font-semibold underline" href="/pakketten#bedrijfsarts">Staat bij elk pakket</a>.</p>
     </section>
 
     <section class="mt-24 rounded-[2rem] bg-white px-6 py-12 md:mt-32 md:px-12 md:py-16" aria-labelledby="meekijken-titel">

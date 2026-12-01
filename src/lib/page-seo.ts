@@ -1,4 +1,5 @@
 import { qualityFaq } from "../data/garanties";
+import { bedrijfsartsFaq } from "./pricing";
 import { services } from "../data/services";
 import { site, absoluteUrl, zzpFaq } from "../data/site";
 import { audienceLd, type FaqItem } from "./schema";
@@ -53,6 +54,7 @@ const byPath: Record<string, FaqItem[]> = {
       q: "Wat is het verschil tussen Basis, Premium en Pro?",
       a: "Basis is 10 uur per week, Premium 20 uur met een verzuimanalyse in jaar 1, Pro 24 uur of meer. Per pakket kiest u medior, medior+ of senior.",
     },
+    bedrijfsartsFaq,
     qualityFaq,
     shared[1],
   ],
