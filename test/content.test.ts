@@ -40,6 +40,8 @@ describe("wet in de merklaag", () => {
       if (file.endsWith(`${path.sep}data${path.sep}situaties.ts`)) continue;
       if (file.endsWith(`${path.sep}loonsanctie-risicoscan.astro`)) continue;
       if (file.endsWith(`${path.sep}verzuim-tijdlijn.astro`)) continue;
+      if (file.endsWith(`${path.sep}tools${path.sep}arbo-advies.astro`)) continue;
+      if (file.endsWith(`${path.sep}lib${path.sep}arbo-advies.ts`)) continue;
       const text = await readFile(file, "utf8");
       const training =
         file.endsWith(`${path.sep}data${path.sep}services.ts`) ||

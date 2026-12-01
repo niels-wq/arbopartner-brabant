@@ -65,7 +65,7 @@ const byPath: Record<string, FaqItem[]> = {
     },
     {
       q: "Welke tool gebruik ik bij een lopend dossier?",
-      a: "De loonsanctie-risicoscan stelt tien vragen over één dossier en geeft per punt een advies. De verzuim-tijdlijn rekent de data uit vanaf de eerste ziektedag en maakt een agenda-bestand. Geen van beide is een oordeel van UWV.",
+      a: "De loonsanctie-risicoscan stelt tien vragen over één dossier en geeft per punt een advies. De verzuim-tijdlijn rekent de data uit vanaf de eerste ziektedag en maakt een agenda-bestand. De arbo-adviesgenerator koppelt die data aan de situatie en zegt wat u nu doet. Geen van deze tools is een oordeel van UWV.",
     },
     shared[0],
   ],

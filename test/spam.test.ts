@@ -210,6 +210,7 @@ describe("spambescherming", () => {
       "src/pages/checklist-verzuim.astro",
       "src/pages/loonsanctie-risicoscan.astro",
       "src/pages/verzuim-tijdlijn.astro",
+      "src/pages/tools/arbo-advies.astro",
       "src/pages/werken-bij.astro",
       "src/components/InlineLead.astro",
       "src/components/CallbackForm.astro",

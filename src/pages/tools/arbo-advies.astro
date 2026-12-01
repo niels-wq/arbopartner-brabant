@@ -1,0 +1,317 @@
+---
+import PlanOfOfferte from "../../components/PlanOfOfferte.astro";
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Button from "../../components/Button.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import FaqList from "../../components/FaqList.astro";
+import { site } from "../../data/site";
+import { DISCLAIMER } from "../../lib/arbo-advies";
+import { timelineCountingNote, timelineMilestones, timelineSources } from "../../lib/verzuim-tools";
+import { crumbsLd, faqLd } from "../../lib/schema";
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Tools", path: "/tools" },
+  { name: "Arbo-adviesgenerator", path: "/tools/arbo-advies" },
+];
+
+const faq = [
+  {
+    q: "Is dit medisch advies?",
+    a: "Nee. Het advies is indicatief. Het is geen medisch advies, geen oordeel van UWV en geen juridisch advies. Er kunnen geen rechten aan worden ontleend. Vul geen naam, BSN of diagnose in.",
+  },
+  {
+    q: "Hoe komen de data tot stand?",
+    a: "Een ziekteweek telt zeven dagen vanaf de eerste ziektedag die u invult. Bij week 6, 8, 52, 91, 93 en 104 tonen we de laatste dag van die week. Week 88 tonen we als de hele week, omdat UWV de brief in die week stuurt. De 42e-weeksmelding is de eerste werkdag na afloop van week 42. De eindevaluatie hoort bij week 91. De WIA-aanvraag zelf is uiterlijk week 93.",
+  },
+  {
+    q: "Telt een eerdere ziekmelding mee?",
+    a: "Soms. UWV telt ziekteperiodes bij elkaar op als iemand binnen vier weken opnieuw ziek wordt, met uitzonderingen rond zwangerschap. Deze pagina telt niet zelf op. Gebruik de datum vanaf wanneer de periodes meetellen.",
+  },
+  {
+    q: "Noemt de generator een prijs?",
+    a: "Nee. Er staat geen tarief, korting of belofte over de uitkomst in het advies. Een gesprek of een opdracht daarna is een aparte afspraak.",
+  },
+  {
+    q: "Voor wie is deze tool?",
+    a: `Voor werkgevers ${site.audience} in Noord-Brabant. De stappen in het advies volgen de Wet verbetering poortwachter. Kleinere organisaties verwijzen we naar Matchvermogen.`,
+  },
+];
+
+const howTo = {
+  "@type": "HowTo",
+  name: "Arbo-advies met de tijdlijn van de Wet verbetering poortwachter",
+  description: "Vul de eerste ziektedag en de situatie in. U ziet de data en wat u nu doet. Geen medisch advies.",
+  step: timelineMilestones.map((item, index) => ({
+    "@type": "HowToStep",
+    position: index + 1,
+    name: item.when,
+    text: `${item.title}. ${item.tip}`,
+  })),
+};
+
+const klachtOpties = [
+  ["fysiek", "Fysiek"],
+  ["psychisch", "Psychisch"],
+  ["werk", "Werkgerelateerd"],
+  ["prive", "Privé"],
+  ["conflict", "Conflict"],
+] as const;
+
+const duurOpties = [
+  ["kort", "Korter dan 6 weken"],
+  ["maanden", "Een paar maanden"],
+  ["lang", "Langer dan een half jaar"],
+  ["onbekend", "Nog onbekend"],
+] as const;
+---
+
+<Base
+  title="Arbo-adviesgenerator: wat u nu doet bij ziekte"
+  description="Vul de eerste ziektedag en de situatie in. U krijgt de data van week 6, 8, 42 en 52 en van de WIA, plus wat u nu doet. Indicatief, geen medisch advies."
+  jsonLd={[crumbsLd(crumbs), faqLd(faq), howTo]}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <article class="mx-auto max-w-3xl px-4 pb-4 pt-6">
+    <p class="text-sm font-semibold uppercase tracking-[0.16em] text-ochre-800">{site.audience}</p>
+    <h1 class="mt-3 font-serif text-4xl text-green-950 md:text-5xl">Arbo-adviesgenerator</h1>
+    <p class="mt-4 text-lg">Vul de eerste ziektedag in en kort de situatie. U ziet wat u nu doet, de concrete data van de Wet verbetering poortwachter, en welke interventie daarbij past. Gratis, op deze pagina.</p>
+    <p class="mt-4 rounded-2xl border border-line bg-white p-4 text-sm text-ink-soft">{DISCLAIMER}</p>
+    <p class="mt-4 text-sm text-ink-soft">{timelineCountingNote}</p>
+    <p class="mt-4">Alleen de data, met een agenda-bestand, staan op de <a class="underline" href="/verzuim-tijdlijn">verzuim-tijdlijn</a>. Twijfelt u aan het dossier zelf, loop dan de <a class="underline" href="/loonsanctie-risicoscan">loonsanctie-risicoscan</a> na.</p>
+
+    <form class="mt-8 space-y-5 rounded-[2rem] border border-line bg-white/80 p-5" data-arbo-form>
+      <div>
+        <label class="block font-semibold text-green-950" for="eerste-ziektedag">Eerste ziektedag</label>
+        <input class="ap-field" id="eerste-ziektedag" max="2035-12-31" min="1990-01-01" name="datum" required type="date" />
+        <p class="mt-1 text-sm text-ink-soft">De dag waarop de ziekmelding inging. Niet de dag dat HR het later in het systeem zette, als die data verschillen.</p>
+      </div>
+
+      <fieldset>
+        <legend class="font-semibold text-green-950">Wat speelt er?</legend>
+        <p class="mt-1 text-sm text-ink-soft">Kies de situatie, niet een diagnose.</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {klachtOpties.map(([value, label], index) => (
+            <label class="ap-choice">
+              <input name="klacht" required={index === 0} type="radio" value={value} />
+              <span>{label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="font-semibold text-green-950">Verwachte duur</legend>
+        <p class="mt-1 text-sm text-ink-soft">Een inschatting is genoeg. Nog onbekend mag ook.</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {duurOpties.map(([value, label], index) => (
+            <label class="ap-choice">
+              <input name="duur" required={index === 0} type="radio" value={value} />
+              <span>{label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="font-semibold text-green-950">Werkt iemand nog?</legend>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <label class="ap-choice">
+            <input name="omvang" required type="radio" value="volledig" />
+            <span>Volledig ziek</span>
+          </label>
+          <label class="ap-choice">
+            <input name="omvang" type="radio" value="deels" />
+            <span>Deels ziek</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="font-semibold text-green-950">Al contact met de bedrijfsarts?</legend>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <label class="ap-choice">
+            <input name="bedrijfsarts" required type="radio" value="ja" />
+            <span>Ja</span>
+          </label>
+          <label class="ap-choice">
+            <input name="bedrijfsarts" type="radio" value="nee" />
+            <span>Nee</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="block font-semibold text-green-950">Functie, niet verplicht
+          <input class="ap-field font-normal" autocomplete="organization-title" maxlength="80" name="functie" />
+        </label>
+        <label class="block font-semibold text-green-950">Uren per week, niet verplicht
+          <input class="ap-field font-normal" maxlength="40" name="uren" />
+        </label>
+      </div>
+      <p class="text-sm text-ink-soft">Geen naam van de medewerker, geen BSN en geen diagnose.</p>
+      <Button data-cta="arbo-advies-bereken" type="submit">Toon het advies</Button>
+      <p class="text-sm" data-arbo-fout role="status"></p>
+    </form>
+
+    <section class="mt-8 scroll-mt-24" data-arbo-uit hidden tabindex="-1" aria-live="polite">
+      <h2 class="font-serif text-3xl text-green-950">Uw advies</h2>
+      <p class="mt-3" data-arbo-samenvatting></p>
+      <h3 class="mt-8 font-serif text-2xl text-green-950">Wat u nu doet</h3>
+      <ol class="mt-3 space-y-3" data-arbo-acties></ol>
+      <h3 class="mt-8 font-serif text-2xl text-green-950">Welke interventie past</h3>
+      <p class="mt-3" data-arbo-interventie-inleiding></p>
+      <div class="mt-3 space-y-3" data-arbo-interventies></div>
+
+      <form class="mt-8 space-y-3 rounded-[2rem] border border-line bg-white/80 p-5" data-cta="arbo-advies-mail" data-endpoint="/api/arbo-advies" data-kind="arbo-advies">
+        <h3 class="font-serif text-2xl text-green-950">Mail mij dit advies</h3>
+        <p>Niet verplicht. We mailen deze tekst één keer naar u en naar ons. Het blijft indicatief en is geen medisch advies.</p>
+        <label class="block">Naam<input class="ap-field" autocomplete="name" name="naam" required /></label>
+        <label class="block">E-mail<input class="ap-field" autocomplete="email" name="email" required type="email" /></label>
+        <input name="rapport" type="hidden" />
+        <label class="flex items-start gap-2 text-sm">
+          <input name="toestemming" required type="checkbox" value="ja" />
+          <span>Mail mij dit advies. <a class="underline" href="/privacy">Privacy</a></span>
+        </label>
+        <div class="absolute -left-[9999px]" aria-hidden="true">
+          <label>Website<input autocomplete="off" name="company_website" tabindex="-1" /></label>
+        </div>
+        <Button data-cta="arbo-advies-mail-knop" type="submit">Stuur het advies</Button>
+        <p class="text-sm" data-status role="status"></p>
+      </form>
+    </section>
+
+    <h2 class="mt-10 font-serif text-3xl text-green-950">Tijdlijn</h2>
+    <p class="mt-2 text-sm text-ink-soft" data-arbo-tijdlijn-hint>De data verschijnen zodra u de eerste ziektedag invult.</p>
+    <ol class="ap-timeline mt-4">
+      {timelineMilestones.map((item) => (
+        <li class="ap-timeline-item rounded-3xl border border-line bg-white/80 p-5" data-milestone={item.id}>
+          <p class="text-sm font-semibold uppercase tracking-wide text-ochre-800">{item.when}</p>
+          <h3 class="font-serif text-2xl text-green-950">{item.title}</h3>
+          <p class="text-sm text-ink-soft">{item.who}</p>
+          <p class="mt-2 font-semibold" data-date>Datum verschijnt na de eerste ziektedag.</p>
+          <p class="ap-status mt-2" data-status hidden></p>
+          <p class="mt-2 text-sm text-ink-soft">{item.detail}</p>
+          <p class="mt-2">{item.tip}</p>
+        </li>
+      ))}
+    </ol>
+
+    <h2 class="mt-10 font-serif text-3xl text-green-950">Bespreek dit advies</h2>
+    <p class="mt-2">De data zijn een geheugensteun. Een casemanager kan ze op uw dossiers bewaken. Het gesprek verplicht u tot niets.</p>
+    <PlanOfOfferte gesprekCta="arbo-advies-gesprek" offerteCta="arbo-advies-offerte" phoneCta="arbo-advies-bel" whatsappCta="arbo-advies-whatsapp" />
+
+    <h2 class="mt-10 font-serif text-3xl text-green-950">Bronnen</h2>
+    <ul class="mt-3 list-disc space-y-2 pl-5">
+      {timelineSources.map((source) => (
+        <li><a class="underline" href={source.url} rel="noopener">{source.title}</a>. {source.note}</li>
+      ))}
+    </ul>
+    <noscript><p class="mt-4">Het advies en de exacte data hebben JavaScript nodig. De stappen staan wel op deze pagina.</p></noscript>
+    <FaqList items={faq} title="Vragen over het advies" />
+  </article>
+  <CtaBand
+    title="Dit advies met iemand nalopen"
+    text="Een adviesgesprek duurt 30 minuten. U hoeft geen pakket af te nemen."
+    proof={false}
+    cta="arbo-advies-onder"
+    risk="Het gesprek verplicht u tot niets. Dit is geen offerte en geen medisch advies."
+  />
+</Base>
+
+<script>
+  import { leesArboInvoer, maakArboAdvies } from "../../lib/arbo-advies";
+  import { statusLabel } from "../../lib/verzuim-tools";
+  import { track } from "../../scripts/track";
+  import "../../scripts/forms.ts";
+
+  const form = document.querySelector<HTMLFormElement>("[data-arbo-form]");
+  const fout = document.querySelector<HTMLElement>("[data-arbo-fout]");
+  const uit = document.querySelector<HTMLElement>("[data-arbo-uit]");
+  const samenvatting = document.querySelector<HTMLElement>("[data-arbo-samenvatting]");
+  const acties = document.querySelector<HTMLElement>("[data-arbo-acties]");
+  const inleiding = document.querySelector<HTMLElement>("[data-arbo-interventie-inleiding]");
+  const interventies = document.querySelector<HTMLElement>("[data-arbo-interventies]");
+  const rapport = uit?.querySelector<HTMLInputElement>("[name=rapport]");
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form || !fout || !uit || !samenvatting || !acties || !inleiding || !interventies) return;
+    const data = Object.fromEntries(new FormData(form).entries());
+    const vandaag = new Date();
+    const vandaagDatum = new Date(vandaag.getFullYear(), vandaag.getMonth(), vandaag.getDate());
+    const gelezen = leesArboInvoer(
+      {
+        datum: String(data.datum ?? ""),
+        klacht: String(data.klacht ?? ""),
+        duur: String(data.duur ?? ""),
+        omvang: String(data.omvang ?? ""),
+        bedrijfsarts: String(data.bedrijfsarts ?? ""),
+        functie: String(data.functie ?? ""),
+        uren: String(data.uren ?? ""),
+      },
+      vandaagDatum,
+    );
+    if (!gelezen.ok) {
+      fout.textContent = gelezen.fout;
+      return;
+    }
+    fout.textContent = "";
+    const advies = maakArboAdvies(gelezen.invoer, vandaagDatum);
+    samenvatting.textContent = advies.samenvatting;
+    acties.replaceChildren();
+    for (const actie of advies.acties) {
+      const regel = document.createElement("li");
+      regel.className = "rounded-3xl border border-line bg-white/80 p-4";
+      const titel = document.createElement("p");
+      titel.className = "font-semibold text-green-950";
+      titel.textContent = actie.titel;
+      const tekst = document.createElement("p");
+      tekst.className = "mt-2";
+      tekst.textContent = actie.tekst;
+      regel.append(titel, tekst);
+      acties.append(regel);
+    }
+    inleiding.textContent = advies.interventieToelichting;
+    interventies.replaceChildren();
+    for (const item of advies.interventies) {
+      const kaart = document.createElement("article");
+      kaart.className = "rounded-3xl border border-line bg-white/80 p-4";
+      const titel = document.createElement("h4");
+      titel.className = "font-serif text-xl text-green-950";
+      titel.textContent = item.titel;
+      const tekst = document.createElement("p");
+      tekst.className = "mt-2";
+      tekst.textContent = item.tekst;
+      kaart.append(titel, tekst);
+      if (item.href) {
+        const link = document.createElement("a");
+        link.className = "mt-2 inline-block font-semibold underline";
+        link.href = item.href;
+        link.textContent = `Meer over ${item.titel.toLowerCase()}`;
+        kaart.append(link);
+      }
+      interventies.append(kaart);
+    }
+    for (const item of advies.tijdlijn.milestones) {
+      const rij = document.querySelector<HTMLElement>(`[data-milestone="${item.id}"]`);
+      const datum = rij?.querySelector<HTMLElement>("[data-date]");
+      const status = rij?.querySelector<HTMLElement>("[data-status]");
+      if (datum) datum.textContent = item.label;
+      if (status) {
+        status.hidden = false;
+        status.textContent = statusLabel[item.status];
+        status.classList.toggle("ap-status-past", item.status === "verstreken");
+      }
+    }
+    const hint = document.querySelector<HTMLElement>("[data-arbo-tijdlijn-hint]");
+    if (hint) hint.textContent = "De data horen bij de eerste ziektedag die u invulde.";
+    if (rapport) rapport.value = advies.rapport.slice(0, 8000);
+    uit.hidden = false;
+    const rustig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    uit.scrollIntoView({ behavior: rustig ? "auto" : "smooth", block: "start" });
+    uit.focus({ preventScroll: true });
+    track("calculator_result", { calculator: "arbo-advies" });
+  });
+</script>
