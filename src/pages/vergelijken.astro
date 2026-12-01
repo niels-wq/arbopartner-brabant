@@ -41,13 +41,17 @@ const disclaimer = disclaimerTekst();
   <div class="vgl-pagina mx-auto max-w-6xl px-4 pt-6">
     <h1 class="font-serif text-4xl text-green-950 md:text-5xl">Prijsvergelijker</h1>
     <p class="mt-4 max-w-3xl text-lg">
-      Voor werkgevers in Noord-Brabant met 35 tot 500 medewerkers. Vul eerst uw eigen bedrag in, of bekijk daaronder de openbare tarieven van aanbieders.
+      Voor werkgevers in Noord-Brabant met 35 tot 500 medewerkers.
       Ons basistarief voor casemanagement is {basis} per uur exclusief btw.
       Arbeidsdeskundig onderzoek loopt via Matchvermogen.
       Tweede spoor loopt via Best Match.
-      De <a class="underline" href="/tarieven">tarievenpagina</a> zet de uurblokken naast elkaar.
-      Uw percentage naast de CBS-cijfers staat bij <a class="underline" href="/tools/verzuim-vergelijken">verzuim vergelijken</a>.
     </p>
+    <nav class="ap-snel" aria-label="Op deze pagina">
+      <a href="#uw-bedrag">Interventies vergelijken (AD, spoor 2 e.d.)</a>
+      <a href="#openbare-tarieven">Arbodienst vergelijken</a>
+      <a href="#vgl-letop">Waar moet ik op letten</a>
+      <a href="#bulkvoordeel">Bulkvoordeel</a>
+    </nav>
 
     <section id="uw-bedrag" class="mt-8 scroll-mt-28">
       <h2 class="font-serif text-3xl text-green-950">Uw bedrag naast het richttarief</h2>
@@ -57,7 +61,7 @@ const disclaimer = disclaimerTekst();
     </section>
 
     <form id="vgl-form" class="mt-8 space-y-8" data-endpoint="/api/offerte" data-kind="offerte" data-cta="vergelijken-offerte">
-      <fieldset class="rounded-[2rem] border border-line bg-white/80 p-5">
+      <fieldset id="openbare-tarieven" class="scroll-mt-28 rounded-[2rem] border border-line bg-white/80 p-5">
         <legend class="px-1 font-serif text-2xl text-green-950">Uw situatie</legend>
         <div class="mt-4 grid gap-4 sm:grid-cols-2">
           <fieldset>
@@ -187,6 +191,7 @@ const disclaimer = disclaimerTekst();
       animation: none;
       opacity: 1;
       transform: none;
+      pointer-events: auto;
     }
     .vgl-letop {
       border: 3px solid #d8a03d;

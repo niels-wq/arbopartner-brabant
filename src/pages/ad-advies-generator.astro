@@ -1,4 +1,5 @@
 ---
+import { adTariefTekst } from "../lib/calc";
 import Base from "../layouts/Base.astro";
 import { crumbsLd, faqLd } from "../lib/schema";
 
@@ -6,7 +7,7 @@ const faqs = [
   { q: "Is dit een arbeidsdeskundig onderzoek?", a: "Nee. U krijgt een indicatief advies op basis van wat u invult. Een onderzoek is een gesprek en een rapport over de situatie van een medewerker." },
   { q: "Mag ik een diagnose invullen?", a: "Nee. Vul geen medische gegevens in en geen BSN. Beschrijf alleen wat iemand wel en niet kan in het werk." },
   { q: "Wanneer zie ik het advies?", a: "Pas nadat u een e-mailadres of telefoonnummer hebt ingevuld en het vinkje voor toestemming hebt aangezet." },
-  { q: "Wat kost dit?", a: "Het advies op deze pagina is vrijblijvend. Een arbeidsdeskundig onderzoek daarna is een aparte opdracht." },
+  { q: "Wat kost dit?", a: `Het advies op deze pagina is vrijblijvend. Een arbeidsdeskundig onderzoek daarna is een aparte opdracht. ${adTariefTekst()}` },
 ];
 
 const rubrieken = [

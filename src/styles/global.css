@@ -32,6 +32,58 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 8rem;
+  }
+}
+.ap-snel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.ap-snel a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border: 2px solid #145c45;
+  border-radius: 999px;
+  background: #fff;
+  color: #12382c;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.ap-snel a:hover,
+.ap-snel a:focus-visible {
+  background: #145c45;
+  color: #f4f1e8;
+  text-decoration: none;
+}
+@media (max-width: 767px) {
+  body:has(.vgl-pagina) .ap-sticky {
+    display: none;
+  }
+  body:has(.vgl-pagina) {
+    padding-bottom: calc(5.2rem + env(safe-area-inset-bottom));
+  }
+  body:has(.vgl-pagina) .ap-calc {
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+  body:has(.vgl-pagina) .ap-dock {
+    bottom: calc(4.6rem + env(safe-area-inset-bottom));
+  }
+}
+[data-interventie-check] button,
+[data-interventie-check] input,
+[data-interventie-check] select,
+[data-interventie-check] [data-uitkomst] {
+  scroll-margin-top: 6rem;
+  scroll-margin-bottom: 8rem;
 }
 
 body {

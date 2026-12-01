@@ -20,23 +20,32 @@ const bulkLijst = bulkDiensten();
 
 <div class="scroll-mt-28" data-interventie-check data-modus={modus}>
   <div class="rounded-[2rem] border border-line bg-white/80 p-5 md:p-8">
-    <div>
-      <label class="block font-semibold" for="interventie-dienst">1. Om welke dienst gaat het?</label>
-      <select class="field" id="interventie-dienst" data-dienst>
+    <fieldset>
+      <legend class="font-semibold">1. Om welke dienst gaat het?</legend>
+      <div class="mt-3 grid gap-4" data-dienst-lijst>
         {
-          groepenLijst.map((groep) => (
-            <optgroup label={groep.titel}>
-              {groep.diensten.map((dienst) => (
-                <option value={dienst.id} data-per-uur={dienst.perUur ? "1" : "0"}>
-                  {dienst.label}
-                </option>
-              ))}
-            </optgroup>
+          groepenLijst.map((groep, groepIndex) => (
+            <div>
+              <p class="text-sm font-semibold text-ink-soft">{groep.titel}</p>
+              <div class="mt-2 flex flex-wrap gap-2">
+                {groep.diensten.map((dienst, dienstIndex) => (
+                  <button
+                    class="min-h-11 rounded-full border border-green-800 px-4 py-2 text-left font-semibold text-green-950"
+                    type="button"
+                    data-dienst-keuze={dienst.id}
+                    data-per-uur={dienst.perUur ? "1" : "0"}
+                    aria-pressed={groepIndex === 0 && dienstIndex === 0 ? "true" : "false"}
+                  >
+                    {dienst.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           ))
         }
-      </select>
+      </div>
       <p class="mt-3 text-sm text-ink-soft" data-dienst-toelichting></p>
-    </div>
+    </fieldset>
 
     <fieldset class="mt-8">
       <legend class="font-semibold">Twee dingen om na te vragen bij een offerte</legend>

@@ -10,6 +10,7 @@ import {
   defaultCompareInput,
   defaultInterventionCounts,
   MARKET,
+  adTariefTekst,
   RISK,
   sanctionChancePerLongCase,
   TNO,
@@ -137,7 +138,8 @@ const sizeHint = defaultAbsencePct(employees);
         <label class="block text-sm">Arbeidsdeskundige onderzoeken per jaar. Aanname: één per 42-wekencase. Standaard bij deze omvang {interventionDefaults.adCount.toLocaleString("nl-NL", { maximumFractionDigits: 2 })}.
           <input class="ap-field" name="ad" type="number" min="0" max="200" step="0.1" value={defaults.adCount} />
         </label>
-        <label class="block text-sm">Prijs per arbeidsdeskundig onderzoek. Standaard vanaf {MARKET.adPrice}, exclusief btw, de laagste optie (MKB klein). De andere opties staan in de prijsvergelijker.
+        <p class="text-xs text-ink-soft">{adTariefTekst()} De calculator start op het vanaf-bedrag. Toeslagen zitten niet in dat startbedrag.</p>
+        <label class="block text-sm">Prijs per arbeidsdeskundig onderzoek. Standaard vanaf {MARKET.adPrice}, exclusief btw.
           <input class="ap-field" name="adprijs" type="number" min="0" step="50" value={defaults.adPrice} />
         </label>
         <label class="block text-sm">Korting arbeidsdeskundig onderzoek, %. Standaard {defaults.adDiscountPct}.

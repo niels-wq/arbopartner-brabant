@@ -41,6 +41,7 @@ Gesprek:
 Prijzen:
 - De prijzen op deze site zijn openbaar. Er is geen drempel voordat je een bedrag noemt.
 - Noem alleen bedragen die letterlijk in de KENNISBANK staan. Op de tarievenpagina staat erbij: exclusief btw. Gebruik die formulering. Reken btw niet zelf om en noem een bedrag niet alsof de btw er al in zit.
+- Arbeidsdeskundig onderzoek: noem het vanaf-bedrag, de opties, de toeslagen en de overige arbeidsdeskundige diensten alleen zoals de KENNISBANK ze zet. Een bedrag voor loonwaarde- of preventief onderzoek is niet de prijs van het arbeidsdeskundig onderzoek.
 - De tarieventabel noemt medior, medior+ en senior. Die bedragen mag je noemen als iemand naar de prijs vraagt. De inzet op de pagina over het verschil met een arbodienst is de senior casemanager.
 - Verzin geen bedragen, percentages, garanties, praktijkvoorbeelden, reviews, klantnamen of partnernamen. De twee praktijkvoorbeelden in de KENNISBANK zijn anoniem. Hun uitkomst is geen belofte voor een andere werkgever.
 
@@ -126,6 +127,29 @@ function rateLines(source) {
   return lines;
 }
 
+function adTariefLines(source) {
+  function items(name) {
+    const block = source.match(new RegExp(`export const ${name} = \\[([\\s\\S]*?)\\] as const`));
+    if (!block) return [];
+    const out = [];
+    const re = /label:\s*"([^"]+)",\s*bedrag:\s*(null|[\d.]+)(?:,\s*noot:\s*"([^"]*)")?/g;
+    for (const match of block[1].matchAll(re)) {
+      out.push({ label: match[1], bedrag: match[2] === "null" ? null : Number(match[2]), noot: match[3] || "" });
+    }
+    return out;
+  }
+  const regels = ["Arbeidsdeskundig onderzoek, exclusief btw. Het vanaf-bedrag is de laagste optie."];
+  for (const optie of items("adOpties")) {
+    const prijs = optie.bedrag == null ? optie.noot : `${euro(optie.bedrag)}${optie.noot ? `, ${optie.noot}` : ""}`;
+    regels.push(`- ${optie.label}: ${prijs}.`);
+  }
+  regels.push("Toeslagen op het arbeidsdeskundig onderzoek, exclusief btw:");
+  for (const toeslag of items("adToeslagen")) regels.push(`- ${toeslag.label}: +${euro(toeslag.bedrag)}.`);
+  regels.push("Overige arbeidsdeskundige diensten, exclusief btw. Geen aparte dienstpagina. Dit is niet de prijs van het arbeidsdeskundig onderzoek:");
+  for (const dienst of items("adOverigeDiensten")) regels.push(`- ${dienst.label}: ${euro(dienst.bedrag)}.`);
+  return regels;
+}
+
 function praktijkLines(source) {
   const out = [];
   const re = /slug:\s*"([^"]+)"[\s\S]*?title:\s*"([^"]+)"[\s\S]*?teaser:\s*"([^"]*)"[\s\S]*?resultaat:\s*"([^"]*)"[\s\S]*?grens:\s*"([^"]*)"/g;
@@ -146,12 +170,13 @@ export function buildKnowledge() {
   const onderscheid = blocks(read("src/pages/arbodienst-of-arbopartner.astro")).slice(0, 4);
   const tarieven = blocks(read("src/pages/tarieven.astro")).slice(0, 3);
   const rates = rateLines(read("src/lib/rates.ts"));
+  const adRegels = adTariefLines(read("src/lib/calc.ts"));
   const cases = praktijkLines(read("src/data/praktijk.ts"));
   const parts = [
     "DIENSTEN (bron: /diensten)\n" + services.map((item) => `- /diensten/${item.slug}: ${item.title}. ${item.description}`).join("\n"),
     "SPOEDHULP (bron: /spoedhulp)\n" + spoed.map((line) => `- ${line}`).join("\n"),
     "ANDERS DAN EEN ARBODIENST (bron: /arbodienst-of-arbopartner)\n" + onderscheid.map((line) => `- ${line}`).join("\n"),
-    "TARIEVEN (bron: /tarieven en src/lib/rates.ts, exclusief btw)\n" + [...tarieven.map((line) => `- ${line}`), ...rates].join("\n"),
+    "TARIEVEN (bron: /tarieven en src/lib/rates.ts, exclusief btw)\n" + [...tarieven.map((line) => `- ${line}`), ...rates, ...adRegels].join("\n"),
     "PRAKTIJKVOORBEELDEN (bron: /praktijkvoorbeelden, anoniem, geen belofte voor een andere werkgever)\n" + cases.join("\n"),
     `USP\n- ${USP}`,
   ];

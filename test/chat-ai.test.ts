@@ -345,6 +345,13 @@ describe("ai-chat", () => {
     assert.match(knowledge, /Gratis spoedscan van 30 minuten|spoedscan/i);
     assert.match(knowledge, /\/praktijkvoorbeelden\/fietsfabrikant-reorganisatie/);
     assert.match(knowledge, /\/praktijkvoorbeelden\/totaalanalyse-verzuim-erd/);
+    assert.match(knowledge, /1\.095,00/);
+    assert.match(knowledge, /1\.195,00/);
+    assert.match(knowledge, /tot 8% korting/);
+    assert.match(knowledge, /225,00/);
+    assert.match(knowledge, /Loonwaarde- of preventief onderzoek/);
+    assert.equal(knowledge.includes("1.191,40"), false);
+    assert.equal(knowledge.includes("1.099,40"), false);
     assert.match(knowledge, /112,50/);
     assert.match(knowledge, /exclusief btw/);
     assert.match(knowledge, /995,00|€\s?995/);

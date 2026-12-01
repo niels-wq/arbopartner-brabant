@@ -1,4 +1,5 @@
 import { site } from "../data/site.ts";
+import { euro } from "./format.ts";
 import {
   levels,
   monthlyCost,
@@ -254,10 +255,24 @@ export const RISK = {
  */
 /** Onze prijzen voor arbeidsdeskundig onderzoek, exclusief btw. De laagste optie is het vanaf-bedrag. */
 export const adOpties = [
-  { label: "MKB klein", bedrag: 1095, noot: "" },
-  { label: "MKB groot, tussenpersonen en stichtingen", bedrag: 1195, noot: "" },
-  { label: "50+ medewerkers", bedrag: 1191.4, noot: "inclusief 8% pilotkorting" },
-  { label: "Nieuwe stichting", bedrag: 1099.4, noot: "" },
+  { label: "MKB klein, minder dan 25 medewerkers", bedrag: 1095, noot: "" },
+  { label: "MKB groot, tussenpersoon of arbodienst", bedrag: 1195, noot: "" },
+  { label: "Vaste samenwerking, pilot of 50+ medewerkers", bedrag: null, noot: "tot 8% korting" },
+] as const;
+
+/** Toeslagen op het arbeidsdeskundig onderzoek, exclusief btw. */
+export const adToeslagen = [
+  { label: "Op locatie", bedrag: 225 },
+  { label: "Spoed of tolk", bedrag: 195 },
+] as const;
+
+/** Andere arbeidsdeskundige diensten, exclusief btw. Geen aparte dienstpagina. */
+export const adOverigeDiensten = [
+  { label: "Loonwaarde- of preventief onderzoek", bedrag: 1295 },
+  { label: "Addendum", bedrag: 899 },
+  { label: "Pro-forma bezwaar of slagingskansconsult", bedrag: 599 },
+  { label: "Bezwaar, herbeoordeling of beroep", bedrag: 1599 },
+  { label: "Hoorzitting", bedrag: 599 },
 ] as const;
 
 /** Tot 10% op de spoor 2-trajectprijs, of €200 à €400 per traject, afhankelijk van de trajectprijs. */
@@ -283,6 +298,21 @@ export const MARKET = {
   spoor2PerLongCase: 0.5,
   adPerLongCase: 1,
 } as const;
+
+function adRegel(label: string, bedrag: number | null, noot = ""): string {
+  if (bedrag == null) return `${label}: ${noot}`;
+  return noot ? `${label}: ${euro(bedrag)}, ${noot}` : `${label}: ${euro(bedrag)}`;
+}
+
+/** Zelfde tarieftekst voor vergelijker, calculators, FAQ en de chat. Exclusief btw. */
+export function adTariefTekst(): string {
+  const opties = adOpties.map((optie) => adRegel(optie.label, optie.bedrag, optie.noot)).join(". ");
+  const toeslagen = adToeslagen.map((item) => `${item.label} +${euro(item.bedrag)}`).join(", ");
+  const overig = adOverigeDiensten.map((item) => `${item.label} ${euro(item.bedrag)}`).join(", ");
+  const loonwaarde = adOverigeDiensten.find((item) => item.bedrag === 1295);
+  const nietAd = loonwaarde ? ` ${euro(loonwaarde.bedrag)} is de prijs van ${loonwaarde.label.toLowerCase()}, niet van het arbeidsdeskundig onderzoek.` : "";
+  return `Arbeidsdeskundig onderzoek vanaf ${euro(MARKET.adPrice)} exclusief btw. ${opties}. Toeslagen, exclusief btw: ${toeslagen}. Overige arbeidsdeskundige diensten, exclusief btw: ${overig}.${nietAd}`;
+}
 
 export function longCasesPerEmployee(): number {
   return RISK.week42Notifications2025 / RISK.employeeJobs2025;
@@ -702,7 +732,7 @@ export function compareEmployment(input: CompareInput): CompareResult {
     line(
       "Korting op arbeidsdeskundig onderzoek",
       adSaving,
-      `De calculator start op vanaf €${MARKET.adPrice}, exclusief btw. Dat is de laagste optie, MKB klein. De andere opties staan in de prijsvergelijker. Het aantal is een aanname: één onderzoek per dossier langer dan 42 weken. Arbopartner heeft arbeidsdeskundigen in huis via Matchvermogen.`,
+      `${adTariefTekst()} De calculator start op het vanaf-bedrag. Toeslagen zitten niet in dat startbedrag. Het aantal is een aanname: één onderzoek per dossier langer dan 42 weken. Arbopartner heeft arbeidsdeskundigen in huis via Matchvermogen.`,
       "direct",
       "hire",
     ),
@@ -913,7 +943,7 @@ export const compareSources = [
   {
     title: "Matchvermogen, prijs arbeidsdeskundig onderzoek",
     url: MARKET.adUrl,
-    note: "Vanaf €1.095 exclusief btw, de laagste optie (MKB klein). Daarnaast €1.195 voor MKB groot, tussenpersonen en stichtingen, €1.191,40 bij 50+ medewerkers inclusief 8% pilotkorting, en €1.099,40 voor een nieuwe stichting. De calculator start op het vanaf-bedrag. Het bedrag is aanpasbaar.",
+    note: `Vanaf €1.095 exclusief btw. ${adTariefTekst()} De calculator start op het vanaf-bedrag. Het bedrag is aanpasbaar.`,
   },
   {
     title: "STAVV, zzp-casemanager",

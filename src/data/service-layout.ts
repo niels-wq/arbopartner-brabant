@@ -1,3 +1,4 @@
+import { adTariefTekst } from "../lib/calc.ts";
 import { extraLayouts } from "./dienst-extra.ts";
 import { hrLayouts } from "./hr-projecten.ts";
 
@@ -163,7 +164,7 @@ export const serviceLayout: Record<string, ServiceLayout> = {
       { href: "/diensten/second-opinion-verzuim", label: "Second opinion verzuim" },
     ],
     priceKind: "ad",
-    priceNote: "Vanaf €1.095 exclusief btw, de laagste optie (MKB klein). De andere opties staan in de prijsvergelijker. De onderzoeker is niet dezelfde persoon als de begeleider.",
+    priceNote: `${adTariefTekst()} De onderzoeker is niet dezelfde persoon als de begeleider.`,
     reviewName: "Heidi Wichems",
   },
   "wia-begeleiding": {

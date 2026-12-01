@@ -5,6 +5,7 @@ import {
   compareEmployment,
   defaultCompareInput,
   MARKET,
+  adTariefTekst,
   type CompareInput,
   type CompareResult,
 } from "./calc.ts";
@@ -108,7 +109,7 @@ export function compareReportHtml(input: CompareInput, result: CompareResult, de
     <h3 class="mt-4 font-serif text-2xl text-green-950">Drie risicoposten van een interne casemanager</h3>
     <ol class="ap-risk-lines mt-2 max-w-3xl list-none space-y-2 text-sm">${orgList}</ol>
     <h3 class="mt-4 font-serif text-2xl text-green-950">Korting via Arbopartner</h3>
-    <p class="mt-2 max-w-3xl text-sm">Tot 10% korting op spoor 2 en tot 8% op arbeidsdeskundig onderzoek. De bedragen staan aan de Arbopartner-kant, als besparing op de marktprijs.</p>
+    <p class="mt-2 max-w-3xl text-sm">Tot 10% korting op spoor 2 en tot 8% op arbeidsdeskundig onderzoek. De bedragen staan aan de Arbopartner-kant, als besparing op de marktprijs. ${adTariefTekst()}</p>
     <ol class="ap-hire-lines mt-2 max-w-3xl list-none space-y-2 text-sm">${hireList}</ol>
     <details class="mt-4 max-w-3xl rounded-3xl border border-line p-4">
       <summary class="cursor-pointer font-semibold">Losse zzp’er, geen kolom in deze vergelijking</summary>
