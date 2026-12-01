@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import FaqList from "../components/FaqList.astro";
+import InterventieCheck from "../components/calculators/InterventieCheck.astro";
 import marktJson from "../data/vergelijking/markt-2026-11-30.json";
 import { places } from "../data/places";
 import { site } from "../data/site";
@@ -23,7 +24,7 @@ if (fouten.length) throw new Error(fouten.join(", "));
 
 const crumbs = [
   { name: "Home", path: "/" },
-  { name: "Vergelijken", path: "/vergelijken" },
+  { name: "Prijsvergelijker", path: "/vergelijken" },
 ];
 const faqs = vergelijkFaqs();
 const basis = euro(levels.medior.rates[10]);
@@ -32,19 +33,28 @@ const disclaimer = disclaimerTekst();
 ---
 
 <Base
-  title="Arbodienst, casemanagement, verzuimsysteem en interventies vergelijken"
-  description="Openbare tarieven van arbodienst, casemanagement, verzuimsystemen en interventies, voor Brabantse werkgevers met 35 tot 500 medewerkers. Indicatief, peildatum 30 november 2026."
+  title="Prijsvergelijker"
+  description="Vergelijk uw bedrag met het richttarief en met openbare tarieven van arbodienst, casemanagement, verzuimsystemen en interventies. Voor Brabantse werkgevers met 35 tot 500 medewerkers. Indicatie, peildatum 30 november 2026."
   jsonLd={[crumbsLd(crumbs), faqLd(faqs)]}
 >
   <Breadcrumbs crumbs={crumbs} />
   <div class="vgl-pagina mx-auto max-w-6xl px-4 pt-6">
-    <h1 class="font-serif text-4xl text-green-950 md:text-5xl">Arbodienst, casemanagement, verzuimsysteem en interventies vergelijken</h1>
+    <h1 class="font-serif text-4xl text-green-950 md:text-5xl">Prijsvergelijker</h1>
     <p class="mt-4 max-w-3xl text-lg">
-      Voor werkgevers in Noord-Brabant met 35 tot 500 medewerkers. U kiest een dienst of een interventie, en zet het aantal medewerkers en het verzuimpercentage erbij.
-      Ons basistarief voor casemanagement is {basis} per uur exclusief btw. Arbeidsdeskundig onderzoek en tweede spoor hebben een vanaf-tarief op de <a class="underline" href="/tools/prijsvergelijker">prijsvergelijker</a>. Daar legt u uw eigen bedrag naast het richttarief. Hier staan de openbare tarieven van aanbieders.
+      Voor werkgevers in Noord-Brabant met 35 tot 500 medewerkers. Vul eerst uw eigen bedrag in, of bekijk daaronder de openbare tarieven van aanbieders.
+      Ons basistarief voor casemanagement is {basis} per uur exclusief btw.
+      Arbeidsdeskundig onderzoek loopt via Matchvermogen.
+      Tweede spoor loopt via Best Match.
       De <a class="underline" href="/tarieven">tarievenpagina</a> zet de uurblokken naast elkaar.
       Uw percentage naast de CBS-cijfers staat bij <a class="underline" href="/tools/verzuim-vergelijken">verzuim vergelijken</a>.
     </p>
+
+    <section id="uw-bedrag" class="mt-8 scroll-mt-28">
+      <h2 class="font-serif text-3xl text-green-950">Uw bedrag naast het richttarief</h2>
+      <div class="mt-4">
+        <InterventieCheck modus="volledig" />
+      </div>
+    </section>
 
     <form id="vgl-form" class="mt-8 space-y-8" data-endpoint="/api/offerte" data-kind="offerte" data-cta="vergelijken-offerte">
       <fieldset class="rounded-[2rem] border border-line bg-white/80 p-5">
@@ -270,10 +280,27 @@ const disclaimer = disclaimerTekst();
       align-items: flex-start;
       gap: 0.5rem;
     }
-    .vgl-meer li span[aria-hidden] {
+    .vgl-meer li span[aria-hidden],
+    .vgl-aanbod li span[aria-hidden] {
       color: #145c45;
       font-weight: 700;
       line-height: 1.4;
+    }
+    .vgl-aanbod {
+      list-style: none;
+      margin: 0.75rem 0 0;
+      padding: 0.85rem 0.9rem;
+      display: grid;
+      gap: 0.55rem;
+      background: #fff;
+      border: 2px solid #d8a03d;
+      border-radius: 1rem;
+    }
+    .vgl-aanbod li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-weight: 650;
     }
     .vgl-cta-rij {
       display: flex;

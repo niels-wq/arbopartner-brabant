@@ -249,7 +249,7 @@ export function vergelijkFaqs(): { q: string; a: string }[] {
     },
     {
       q: "Wat als ik geen verzuimsysteem heb?",
-      a: "Dan leveren we arbeid.ai bij de begeleiding. Het tarief daarvan is niet openbaar. Op de pagina arbeid.ai staat wat het systeem doet.",
+      a: `Dan leveren we arbeid.ai bij de begeleiding, voor ${euro(ONS_VERZUIMSYSTEEM_PER_JAAR)} per medewerker per jaar. Het systeem is geheel AI-geautomatiseerd, met login, tracking en rapportages.`,
     },
   ];
 }
@@ -349,6 +349,12 @@ export const MIN_SCHATTING = 3;
 
 /** Alleen de weergave. De brondata blijven volledig. Eenheid: per medewerker per jaar. */
 export const ARBO_MINIMUM_PER_JAAR = 115;
+
+/** Door Niels bevestigd. Geen andere bedragen bij dit aanbod. */
+export const ONS_VERZUIMSYSTEEM_PER_JAAR = 10;
+export const INTERVENTIE_KORTING_TOT = 10;
+export const INTERVENTIE_VOORDEEL_VAN = 500;
+export const INTERVENTIE_VOORDEEL_TOT = 1000;
 
 export function onderArboDrempel(prijs: Prijs, dienst: DienstId): boolean {
   return dienst === "arbodienstverlening" && eenheidSoort(prijs.eenheid) === "jaar-mw" && prijs.bedrag < ARBO_MINIMUM_PER_JAAR;
@@ -535,7 +541,7 @@ function letOpPunten(dienst: DienstId): { intro: string; punten: LetOpPunt[] } {
         {
           titel: "Licentie of inzet",
           vraag: "Vraag of het bedrag een licentie per medewerker is, of de uren van een begeleider.",
-          bijOns: "Ontbreekt een verzuimsysteem, dan leveren we arbeid.ai bij de begeleiding. Een tarief voor arbeid.ai publiceren we niet.",
+          bijOns: `Ons verzuimsysteem kost ${euro(ONS_VERZUIMSYSTEEM_PER_JAAR)} per medewerker per jaar. Geheel AI-geautomatiseerd, met login, tracking en rapportages.`,
         },
         {
           titel: "Kosten per dossier",
@@ -618,16 +624,19 @@ export function renderResultaat(data: MarktData, invoer: VergelijkInvoer): strin
     iv.id,
   );
   const interventie = isInterventie(iv.id);
+  const naastConcurrent = interventie || iv.id === "verzuimsysteem";
   const kaarten = lijst.length
-    ? lijst.map((inzet) => kaartHtml(inzet, data, invoer, iv, interventie)).join("")
+    ? lijst.map((inzet) => kaartHtml(inzet, data, invoer, iv, naastConcurrent)).join("")
     : `<p>Geen aanbieders met deze filters.</p>`;
   const ons = interventie
     ? interventieKolomHtml(invoer)
-    : `<section class="vgl-ons">
+    : iv.id === "verzuimsysteem"
+      ? verzuimsysteemKolomHtml(invoer)
+      : `<section class="vgl-ons">
       <h2 class="font-serif text-3xl text-green-950">Ons tarief</h2>
       ${eigenHtml(invoer)}
     </section>`;
-  const markt = interventie
+  const markt = naastConcurrent
     ? `<section class="vgl-markt">
       <h2 class="text-lg font-semibold text-ink-soft">Openbare tarieven</h2>
       <div class="vgl-concurrenten mt-3">${kaarten}</div>
@@ -636,7 +645,7 @@ export function renderResultaat(data: MarktData, invoer: VergelijkInvoer): strin
       <h2 class="font-serif text-3xl text-green-950">Openbare tarieven</h2>
       <div class="mt-4 grid gap-4 md:grid-cols-2">${kaarten}</div>
     </section>`;
-  const naast = interventie ? `<div class="vgl-naast">${ons}${markt}</div>` : `${ons}${markt}`;
+  const naast = naastConcurrent ? `<div class="vgl-naast">${ons}${markt}</div>` : `${ons}${markt}`;
   return `<div class="space-y-8">
     <section>
       <h2 class="font-serif text-3xl text-green-950">${esc(kop.titel)}</h2>
@@ -710,21 +719,48 @@ function bandenHtml(iv: Interventie, data: MarktData): string {
   return `<section class="vgl-banden"><h2 class="font-serif text-3xl text-green-950">Bandbreedte</h2><p class="mt-2 max-w-3xl text-sm">Laag, midden en hoog komen uit de openbare prijzen van anderen. Ons tarief telt daar niet in mee.</p>${blokken.join("")}</section>`;
 }
 
+function onsAanbodHtml(): string {
+  const prijs = euro(ONS_VERZUIMSYSTEEM_PER_JAAR);
+  const van = euro(INTERVENTIE_VOORDEEL_VAN);
+  const tot = euro(INTERVENTIE_VOORDEEL_TOT);
+  const punten = [
+    `Verzuimsysteem voor een lage basisprijs: ${prijs} per medewerker per jaar, geheel AI-geautomatiseerd, met login, tracking en rapportages.`,
+    "Basisaansluiting arbodienstverlening.",
+    "Extra arbeidsdeskundige expertise.",
+    `Korting op interventies tot ${INTERVENTIE_KORTING_TOT}%, met een voordeel per traject van ${van} – ${tot} per jaar.`,
+    "Poortwachtergarantie.",
+  ];
+  return `<ul class="vgl-aanbod">${punten.map((punt) => `<li><span aria-hidden="true">✓</span><span>${esc(punt)}</span></li>`).join("")}</ul>`;
+}
+
+function verzuimsysteemKolomHtml(invoer: VergelijkInvoer): string {
+  const stuk = euro(ONS_VERZUIMSYSTEEM_PER_JAAR);
+  const totaal =
+    invoer.medewerkers != null
+      ? `<p class="mt-2 text-sm">${esc(stuk)} per medewerker per jaar × ${invoer.medewerkers} medewerkers = ${esc(euro(ONS_VERZUIMSYSTEEM_PER_JAAR * invoer.medewerkers))} per jaar. Indicatie, geen offerte.</p>`
+      : "";
+  return `<section class="vgl-ons vgl-eigen">
+    <p class="vgl-badge">Aanbevolen</p>
+    <h2 class="mt-3 font-serif text-3xl text-green-950">Arbopartner Brabant</h2>
+    <p class="vgl-arbeid mt-3 font-serif text-4xl font-semibold text-green-950">${esc(stuk)} per medewerker per jaar</p>
+    <p class="mt-2">Verzuimsysteem voor een lage basisprijs. Geheel AI-geautomatiseerd, met login, tracking en rapportages. Dat leveren we als <a class="underline" href="/arbeid-ai">arbeid.ai</a> bij de begeleiding.</p>
+    ${totaal}
+    <h3 class="mt-4 text-lg font-semibold">Wat wij meer doen</h3>
+    ${onsAanbodHtml()}
+  </section>`;
+}
+
 function eigenHtml(invoer: VergelijkInvoer): string {
   if (isInterventie(invoer.dienst)) return interventieKolomHtml(invoer);
   const uurBlok = uurBlokHtml(invoer);
-  if (invoer.dienst === "verzuimsysteem") {
-    return `<article class="mt-4 rounded-[2rem] border border-ochre-500 bg-white p-5">
-      <h3 class="font-serif text-2xl text-green-950">Arbopartner Brabant</h3>
-      <p class="vgl-arbeid mt-3 font-semibold">prijs niet openbaar</p>
-      <p class="mt-2">Hebt u geen verzuimsysteem, dan leveren we <a class="underline" href="/arbeid-ai">arbeid.ai</a> bij de begeleiding. Een tarief voor arbeid.ai publiceren we niet.</p>
-    </article>`;
-  }
+  if (invoer.dienst === "verzuimsysteem") return verzuimsysteemKolomHtml(invoer);
   if (invoer.dienst === "arbodienstverlening") {
     return `<article class="mt-4 rounded-[2rem] border border-ochre-500 bg-white p-5">
       <h3 class="font-serif text-2xl text-green-950">Arbopartner Brabant</h3>
       <p class="vgl-eigen-abo mt-3 font-semibold">prijs niet openbaar</p>
-      <p class="mt-2">Een bedrag per medewerker per jaar publiceren we niet.</p>
+      <p class="mt-2">Een bedrag per medewerker per jaar voor de arbodienst publiceren we niet.</p>
+      <h3 class="mt-4 text-lg font-semibold">Wat wij meer doen</h3>
+      ${onsAanbodHtml()}
       <h4 class="mt-4 font-semibold">Casemanagement per uur</h4>
       <p class="mt-2 text-sm">Dit is een uurtarief voor casemanagement, geen abonnement per medewerker.</p>
       ${uurBlok}
@@ -733,6 +769,8 @@ function eigenHtml(invoer: VergelijkInvoer): string {
   return `<article class="mt-4 rounded-[2rem] border border-ochre-500 bg-white p-5">
     <h3 class="font-serif text-2xl text-green-950">Arbopartner Brabant</h3>
     ${uurBlok}
+    <h3 class="mt-4 text-lg font-semibold">Wat wij meer doen</h3>
+    ${onsAanbodHtml()}
   </article>`;
 }
 
@@ -745,6 +783,7 @@ function interventieKolomHtml(invoer: VergelijkInvoer): string {
     <h2 class="mt-3 font-serif text-3xl text-green-950">Arbopartner Brabant</h2>
     ${interventieTariefHtml(invoer)}
     <h3 class="mt-4 text-lg font-semibold">Wat wij meer doen</h3>
+    ${onsAanbodHtml()}
     <ul class="vgl-meer mt-2">${punten}</ul>
     <div class="vgl-cta-rij">
       <a class="vgl-cta" href="#vgl-offerte" data-cta="vergelijken-interventie">Interventie aanvragen</a>
@@ -756,13 +795,13 @@ function interventieKolomHtml(invoer: VergelijkInvoer): string {
 function interventieTariefHtml(invoer: VergelijkInvoer): string {
   if (invoer.dienst === "arbeidsdeskundig-onderzoek") {
     return `<p class="vgl-eigen-interventie mt-3 font-serif text-4xl font-semibold text-green-950">Vanaf ${esc(euro(MARKET.adPrice))} per onderzoek, exclusief btw.</p>
-      <p class="mt-2">Bron: <a class="underline" href="/tools/prijsvergelijker">prijsvergelijker op deze site</a>. Hetzelfde vanaf-bedrag staat bij <a class="underline" href="/diensten/arbeidsdeskundig-onderzoek">arbeidsdeskundig onderzoek</a>.</p>
+      <p class="mt-2">Bron: <a class="underline" href="/vergelijken#uw-bedrag">prijsvergelijker op deze site</a>. Hetzelfde vanaf-bedrag staat bij <a class="underline" href="/diensten/arbeidsdeskundig-onderzoek">arbeidsdeskundig onderzoek</a>.</p>
       <p class="mt-2">De <a class="underline" href="/tarieven">tarievenpagina</a> noemt tot ${site.discount.arbeidsdeskundige}% korting voor klanten. Die korting zit niet in het vanaf-bedrag. De offerte bevestigt het percentage.</p>`;
   }
   if (invoer.dienst === "tweede-spoor") {
     return `<p class="vgl-eigen-interventie mt-3 font-serif text-4xl font-semibold text-green-950">Vanaf ${esc(euro(MARKET.spoor2Price))} per traject, exclusief btw.</p>
       <p class="mt-2">De band voor een modulair traject loopt tot ${esc(euro(spoor2BandTot))}. Een langer traject kan daarboven liggen. Voor een volledig traject publiceert deze site geen apart vanaf-bedrag.</p>
-      <p class="mt-2">Bron: <a class="underline" href="/tools/prijsvergelijker">prijsvergelijker op deze site</a>. Tweede spoor loopt via Best Match. Hetzelfde vanaf-bedrag staat bij <a class="underline" href="/diensten/tweede-spoor">tweede spoor</a>.</p>
+      <p class="mt-2">Bron: <a class="underline" href="/vergelijken#uw-bedrag">prijsvergelijker op deze site</a>. Tweede spoor loopt via Best Match. Hetzelfde vanaf-bedrag staat bij <a class="underline" href="/diensten/tweede-spoor">tweede spoor</a>.</p>
       <p class="mt-2">De <a class="underline" href="/tarieven">tarievenpagina</a> noemt tot ${site.discount.tweedeSpoor}% korting bij Best Match. Die korting zit niet in het vanaf-bedrag. De offerte bevestigt het percentage.</p>`;
   }
   return `<p class="vgl-aanvraag mt-3 font-serif text-4xl font-semibold text-green-950">op aanvraag</p>

@@ -17,7 +17,6 @@ const more = [
   { href: "/situaties", label: "Situaties" },
   { href: "/praktijkvoorbeelden", label: "Praktijkvoorbeelden" },
   { href: "/tools", label: "Tools" },
-  { href: "/vergelijken", label: "Vergelijken" },
   { href: "/loonsanctie-risicoscan", label: "Loonsanctie-risicoscan" },
   { href: "/verzuim-tijdlijn", label: "Verzuim-tijdlijn" },
   { href: "/tools/arbo-advies", label: "Arbo-adviesgenerator" },
@@ -48,6 +47,13 @@ const more = [
         <img class="site-logo" src="/logo-light.png?v=20261027" width="263" height="64" alt="Arbopartner Brabant, van Matchvermogen" />
       </a>
       <nav class="hidden items-center gap-3 text-sm font-semibold lg:flex" aria-label="Hoofdmenu">
+        <a class="ap-nav-check" data-cta="nav-interventie" href="/vergelijken">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M15.2 15.2 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          Prijzen vergelijken
+        </a>
         {links.map((link) => (
           link.href === "/diensten" ? (
             <details class="relative">
@@ -73,31 +79,24 @@ const more = [
         <details class="relative">
           <summary class="cursor-pointer list-none">Meer</summary>
           <div class="absolute right-0 z-50 mt-3 w-72 rounded-2xl border border-line bg-sand-50 p-3 text-green-950">
-            <a class="ap-menu-check mb-1 xl:hidden" data-cta="meer-interventie" href="/tools/prijsvergelijker">Interventieprijzen</a>
+            <a class="ap-menu-check mb-1 xl:hidden" data-cta="meer-interventie" href="/vergelijken">Prijzen vergelijken</a>
             {more.map((link) => (
               <a class="block py-2 font-semibold" href={link.href}>{link.label}</a>
             ))}
           </div>
         </details>
-        <a class="ap-nav-check" data-cta="nav-interventie" href="/tools/prijsvergelijker">
-          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2"></circle>
-            <path d="M15.2 15.2 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-          </svg>
-          Interventieprijzen
-        </a>
         <Inloggen cta="nav-inloggen" />
         <Button data-cta="nav-advies" href="/adviesgesprek">Adviesgesprek</Button>
       </nav>
       <details class="relative lg:hidden">
         <summary class="cursor-pointer list-none rounded-full border border-sand-100 px-3 py-2 text-sm font-semibold text-sand-50">Menu</summary>
         <div class="absolute -right-4 z-50 mt-2 max-h-[70vh] w-72 overflow-y-auto rounded-2xl border border-line bg-sand-50 p-4 text-green-950">
-          <a class="ap-menu-check" data-cta="menu-interventie" href="/tools/prijsvergelijker">
+          <a class="ap-menu-check" data-cta="menu-interventie" href="/vergelijken">
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2"></circle>
               <path d="M15.2 15.2 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
             </svg>
-            Interventieprijzen
+            Prijzen vergelijken
           </a>
           <Inloggen class="block" variant="ghost" cta="menu-inloggen" />
           <Button class="block" data-cta="menu-advies" href="/adviesgesprek">Adviesgesprek</Button>

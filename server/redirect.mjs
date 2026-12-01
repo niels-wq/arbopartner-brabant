@@ -18,7 +18,7 @@ export function bareHost(value) {
 export function legacyPath(pathname, search = "") {
   const query = !search ? "" : search.startsWith("?") ? search : `?${search}`;
   const path = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
-  if (path === "/tools/interventie-check") return `/tools/prijsvergelijker${query}`;
+  if (path === "/tools/interventie-check" || path === "/tools/prijsvergelijker") return `/vergelijken${query}`;
   return "";
 }
 
