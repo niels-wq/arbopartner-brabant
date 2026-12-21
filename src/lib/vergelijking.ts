@@ -4,8 +4,8 @@ import { euro } from "./format.ts";
 import { spoor2BandTot } from "./interventie-tarief.ts";
 import { levels, type LevelId } from "./rates.ts";
 
-export const PEILDATUM_ISO = "2026-11-30";
-export const PEILDATUM_TEKST = "30 november 2026";
+export const PEILDATUM_ISO = "2026-12-21";
+export const PEILDATUM_TEKST = "21 december 2026";
 
 export type DienstId =
   | "arbodienstverlening"
@@ -37,6 +37,8 @@ export type Prijs = {
   btw: string;
   tariefjaar: string;
   bron: string;
+  /** Wat de bron bij dit bedrag wel of niet inbegrepen noemt. Alleen letterlijke punten. */
+  bron_noemt?: string[];
 };
 
 export type AanbiederInzet = {
@@ -213,7 +215,7 @@ export function dienstTitel(dienst: DienstId): string {
 }
 
 export function disclaimerTekst(): string {
-  return `Peildatum ${PEILDATUM_TEKST}. De gegevens zijn indicatief en komen uit openbare bronnen. Per prijs staat de bron en de datum van raadpleging. De prijzen voor arbodienst, casemanagement en verzuimsysteem zijn geraadpleegd op 28 november 2026. Prijzen kunnen afwijken van de actuele tarieven en zijn geen offerte. De getoonde bandbreedte is een steekproef van openbaar gepubliceerde prijzen en geen landelijk marktgemiddelde. Prijs niet openbaar betekent dat de aanbieder op de geraadpleegde pagina's geen prijs noemt. Een bedrag met het label Geschat is die bandbreedte van andere openbare prijzen, niet de prijs van die aanbieder. Op aanvraag betekent dat deze site geen eigen tarief voor die interventie publiceert. Bedragen zijn exclusief btw, tenzij anders vermeld.`;
+  return `Peildatum ${PEILDATUM_TEKST}. De gegevens zijn indicatief en komen uit openbare bronnen. Per prijs staat de bron en de datum van raadpleging. De prijzen voor arbodienst, casemanagement en verzuimsysteem zijn geraadpleegd op 28 november 2026. Rienks Arbodienst, ArboBridge en Het 2e Spoor zijn geraadpleegd op 21 december 2026. Prijzen kunnen afwijken van de actuele tarieven en zijn geen offerte. De getoonde bandbreedte is een steekproef van openbaar gepubliceerde prijzen en geen landelijk marktgemiddelde. Prijs niet openbaar betekent dat de aanbieder op de geraadpleegde pagina's geen prijs noemt. Een bedrag met het label Geschat is die bandbreedte van andere openbare prijzen, niet de prijs van die aanbieder. Op aanvraag betekent dat deze site geen eigen tarief voor die interventie publiceert. Bedragen zijn exclusief btw, tenzij anders vermeld.`;
 }
 
 export function vergelijkFaqs(): { q: string; a: string }[] {
@@ -957,6 +959,9 @@ function dekkingHtml(prijs: Prijs, broers: Prijs[]): string {
       .map((ander) => `${ander.label}: ${bedragWeergave(ander.bedrag, ander.eenheid)} ${ander.eenheid}`)
       .join(". ");
     regels.push(["Apart geprijsd in dezelfde bron", zin]);
+  }
+  for (const zin of prijs.bron_noemt ?? []) {
+    regels.push(["Wel of niet inbegrepen", zin]);
   }
   const rijen = regels
     .map(([titel, zin]) => `<dt>${esc(titel)}</dt><dd>${esc(zin)}</dd>`)
