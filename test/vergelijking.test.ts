@@ -20,7 +20,7 @@ import {
   type VergelijkInvoer,
 } from "../src/lib/vergelijking.ts";
 
-const markt = JSON.parse(readFileSync("src/data/vergelijking/markt-2026-11-30.json", "utf8")) as MarktData;
+const markt = JSON.parse(readFileSync("src/data/vergelijking/markt-2026-12-21.json", "utf8")) as MarktData;
 
 function invoer(extra: Partial<VergelijkInvoer> = {}): VergelijkInvoer {
   return { ...standaardInvoer, ...extra };
@@ -40,9 +40,10 @@ function prijs(label: string, bedrag: number, eenheid: string): Prijs {
 
 test("de marktgegevens zijn compleet en zonder eigen groepsprijzen", () => {
   assert.deepEqual(controleerMarkt(markt), []);
-  assert.equal(markt.peildatum, "2026-11-30");
+  assert.equal(markt.peildatum, "2026-12-21");
   assert.match(markt.bronvermelding, /28 november 2026/);
   assert.match(markt.bronvermelding, /30 november 2026/);
+  assert.match(markt.bronvermelding, /21 december 2026/);
   assert.equal(JSON.stringify(markt).includes('"bm"'), false);
   for (const iv of markt.interventies) {
     for (const inzet of iv.aanbieders) {
@@ -108,6 +109,24 @@ test("arbodienst toont openbare jaarbedragen en laat onduidelijke periodes met r
   assert.equal(arboBanden.find((band) => band.id === "middelste_pakket")?.laag, 116.61);
   assert.equal(arboBanden.find((band) => band.id === "middelste_pakket")?.n, 4);
   assert.equal(arboBanden.find((band) => band.id === "hoogste_pakket")?.laag, 148);
+  assert.equal(arboBanden.find((band) => band.id === "hoogste_pakket")?.n, 7);
+  assert.equal(arboBanden.find((band) => band.id === "hoogste_pakket")?.midden, 181.5);
+  assert.match(html, /Rienks Arbodienst/);
+  assert.match(html, /180,04/);
+  assert.match(html, /Verzuimpert/);
+  assert.match(html, /ArboBridge/);
+  assert.match(html, /139,00/);
+  assert.match(html, /199,00/);
+  assert.match(html, /149,00/);
+  assert.match(html, /600,00/);
+  assert.match(html, /750,00/);
+  assert.equal(html.includes("31,91"), false);
+  assert.equal(html.includes("Bridge Start"), false);
+  assert.equal(html.includes("Ten Brinke"), false);
+  const spoorHtml = renderResultaat(markt, invoer({ dienst: "tweede-spoor" }));
+  assert.match(spoorHtml, /Het 2e Spoor/);
+  assert.match(spoorHtml, /1\.559,00/);
+  assert.match(spoorHtml, /10% korting op arbeidsdeskundig onderzoek/);
   assert.match(html, /Hier moet u echt op letten/);
   assert.match(html, /No-show/);
   assert.ok(html.indexOf("vgl-letop") < html.indexOf("vgl-banden"));
@@ -190,7 +209,7 @@ test("de offerte gebruikt het bestaande formulier en de pagina blijft in het men
   assert.match(pagina, /name="toestemming"/);
   assert.match(pagina, /href="\/privacy"/);
   assert.match(pagina, /Vraag een vrijblijvende offerte aan/);
-  assert.match(pagina, /30 november 2026/);
+  assert.match(pagina, /21 december 2026/);
   assert.match(disclaimerTekst(), /indicatief/);
   assert.match(disclaimerTekst(), /openbare bronnen/);
   assert.match(pagina, /vgl-pagina/);
@@ -402,7 +421,7 @@ test("een ontbrekende prijs wordt een gelabelde bandbreedte, of blijft niet open
   assert.match(hcc, /176,00/);
   assert.match(hcc, /159,90/);
   assert.equal(hcc.includes("105,00"), false);
-  assert.match(hcc, /30 november 2026/);
+  assert.match(hcc, /21 december 2026/);
   assert.doesNotMatch(hcc, /font-serif text-3xl/);
   assert.equal(html.includes("Callo"), false);
   assert.equal(html.includes("callo.nl"), false);
