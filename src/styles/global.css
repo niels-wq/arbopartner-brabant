@@ -884,8 +884,48 @@ p:has(> :is(
   margin-top: var(--spacing-cta);
 }
 @media (max-width: 767px) {
+  main {
+    padding-left: 3.35rem;
+    padding-right: 4.6rem;
+  }
+  main .grid > * {
+    min-width: 0;
+  }
   body {
     padding-bottom: calc(6.8rem + env(safe-area-inset-bottom));
+  }
+  body:has(.ap-offer-bar) .ap-sticky {
+    display: none;
+  }
+  body:has(.ap-offer-bar) .ap-offer-bar {
+    bottom: 0;
+  }
+  body:has(.ap-offer-bar) {
+    padding-bottom: calc(5.4rem + env(safe-area-inset-bottom));
+  }
+  .ap-calc {
+    left: 0.28rem;
+    width: 2.65rem;
+    height: 2.65rem;
+  }
+  .ap-dock {
+    right: 0.28rem;
+  }
+  .ap-icon,
+  .ap-contact summary {
+    width: 2.65rem;
+    min-width: 2.65rem;
+    height: 2.65rem;
+    min-height: 2.65rem;
+    padding: 0;
+  }
+  .ap-contact summary {
+    font-size: 0;
+  }
+  .ap-contact summary::after {
+    content: "Tel";
+    font-size: 0.72rem;
+    font-weight: 700;
   }
   .ap-sticky {
     position: fixed;
@@ -1486,11 +1526,11 @@ main a.underline {
     font-size: 0.92rem;
     line-height: 1.25;
   }
-  body:has(.ap-offer-bar) {
-    padding-bottom: calc(12.6rem + env(safe-area-inset-bottom));
-  }
   body:has(.ap-offer-bar) .ap-calc,
   body:has(.ap-offer-bar) .ap-dock {
-    bottom: calc(12.8rem + env(safe-area-inset-bottom));
+    bottom: calc(5.6rem + env(safe-area-inset-bottom));
+  }
+  body:has(.ap-offer-bar) .ap-dock {
+    bottom: calc(8.4rem + env(safe-area-inset-bottom));
   }
 }
